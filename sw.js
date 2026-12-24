@@ -1,5 +1,5 @@
 /* Yosemite Winter Run — service worker: offline app shell + map tiles */
-var VERSION = "yose-v1";
+var VERSION = "yose-v3";
 
 var CORE = [
   "./", "index.html", "css/styles.css", "js/app.js", "manifest.webmanifest", "icon.svg",
@@ -55,13 +55,15 @@ self.addEventListener("fetch", function (e) {
     return;
   }
 
-  // same-origin: cache-first, then network; navigations fall back to index
+  // same-origin: network-first (always get latest when online), cache fallback offline
   e.respondWith(
-    caches.match(req).then(function (hit) {
-      return hit || fetch(req).then(function (res) {
-        return caches.open(VERSION).then(function (c) { c.put(req, res.clone()); return res; });
-      }).catch(function () {
-        if (req.mode === "navigate") return caches.match("index.html");
+    fetch(req).then(function (res) {
+      var copy = res.clone();
+      caches.open(VERSION).then(function (c) { c.put(req, copy); });
+      return res;
+    }).catch(function () {
+      return caches.match(req).then(function (hit) {
+        return hit || (req.mode === "navigate" ? caches.match("index.html") : undefined);
       });
     })
   );
