@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yosemite Winter Run · Dec 2026</title>
+<meta name="description" content="A 4-person winter weekend to Yosemite, built around first light at Tunnel View. Map, routes, stops, and live park conditions.">
+<meta name="theme-color" content="#0f2a35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-xwE/Az9zrjBIphAcBb3F6JVqxf46+CDLwfLMHloNu6KEQCAWi6HcDUbeOfBIptF7tcCzusKFjFw2yuvEpDL9wQ==" crossorigin="">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Yosemite National Park · Winter</span>
+    <h1>The Tunnel View Run</h1>
+    <p class="sub">A four-person winter weekend from Fremont, built around first light at Tunnel View.</p>
+    <div class="chips">
+      <span class="chip">📅 Fri Dec 25 – Sun Dec 27, 2026</span>
+      <span class="chip">🏨 Base: Oakhurst</span>
+      <span class="chip">🚗 Camry AWD + chains</span>
+    </div>
+    <div class="crew" id="crew"></div>
+  </div>
+  <svg class="ridge" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 60 L0 34 L90 14 L160 38 L250 8 L340 40 L430 18 L520 44 L620 20 L720 46 L720 60 Z"/>
+  </svg>
+</header>
+
+<main>
+  <!-- THE DECISION -->
+  <section class="wrap">
+    <div class="decision">
+      <span class="big">🏔️ Leave Christmas evening — that's the whole trick.</span>
+      <p>To stand at <b>Tunnel View at first light Saturday</b>, you have to already be in Oakhurst. So drive up <b>Friday Dec 25 evening</b> and sleep there. A Saturday-morning start from Fremont can't make it — you'd need to leave around 2:30&nbsp;AM.</p>
+    </div>
+  </section>
+
+  <!-- QUICK FACTS -->
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker"><span class="eyebrow">Know before you go</span><h2>Quick facts</h2></div>
+      <div class="facts">
+        <div class="fact"><span class="lbl">Park reservation</span><span class="val no">Not required (2026)</span><small>Just $35 / vehicle at the gate</small></div>
+        <div class="fact"><span class="lbl">Tire chains</span><span class="val">Must carry — even AWD</span><small>Verify all 4 tires are real snow / M+S</small></div>
+        <div class="fact"><span class="lbl">Sunrise / Sunset</span><span class="val">7:02 AM / 4:55 PM</span><small>Short days — move early</small></div>
+        <div class="fact"><span class="lbl">Gas</span><span class="val">Fill in Oakhurst</span><small>No gas in Yosemite Valley</small></div>
+      </div>
+      <div class="alert">
+        <span class="mk">⛓️</span>
+        <div>
+          <h3>The chain rule that catches people</h3>
+          <p>In any chain-control zone (common on Hwy 41, Nov–Mar), <b>every vehicle must carry chains, including AWD.</b> You skip <i>installing</i> at level R-2 only if all four tires are genuine snow / M+S tires — all-season tires don't count. At R-3, everyone installs. Fines run up to $5,000.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="wrap">
+    <div class="kicker"><span class="eyebrow">Every stop, mapped</span><h2>The route</h2></div>
+    <p class="lede muted">Tap any marker for a photo, the details, and a one-tap link to open it in Google or Apple Maps. Use the buttons to filter by day.</p>
+    <div class="map-filters" id="mapFilters">
+      <button data-day="all" aria-pressed="true">All stops</button>
+      <button data-day="drive" aria-pressed="false">🚗 Drive</button>
+      <button data-day="sat" aria-pressed="false">Sat 26</button>
+      <button data-day="sun" aria-pressed="false">Sun 27</button>
+    </div>
+    <div id="map" role="application" aria-label="Map of trip stops"></div>
+    <div class="offline">
+      <h3>📶 Make it work offline</h3>
+      <p class="muted">Cell signal in the park is patchy to none. Download the area <b>before you leave Oakhurst</b> while you still have wifi:</p>
+      <div class="offline-btns">
+        <a class="btn" href="https://www.google.com/maps/@37.73,-119.63,11z" target="_blank" rel="noopener">Google Maps — download area<small>In the app: tap your profile → Offline maps → Select your own map</small></a>
+        <a class="btn" href="https://www.nps.gov/subjects/digital/nps-apps.htm" target="_blank" rel="noopener">NPS app — download Yosemite<small>Official park maps + trails, fully offline</small></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY BY DAY -->
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker"><span class="eyebrow">The plan</span><h2>Day by day</h2></div>
+      <div class="tabs" role="tablist" aria-label="Choose a day">
+        <button role="tab" aria-selected="true" data-day="fri">Fri 25</button>
+        <button role="tab" aria-selected="false" data-day="sat">Sat 26 ★</button>
+        <button role="tab" aria-selected="false" data-day="sun">Sun 27</button>
+      </div>
+      <div id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="wrap">
+    <div class="kicker"><span class="eyebrow">What you'll see</span><h2>The stops</h2></div>
+    <p class="lede muted">Tap a photo to open it full-screen.</p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- SEQUOIA -->
+  <section class="band">
+    <div class="wrap">
+      <div class="kicker"><span class="eyebrow">The tempting detour</span><h2>Sequoia? Not this trip.</h2></div>
+      <div class="verdict">
+        <h3>Skip Sequoia — keep it Yosemite-only</h3>
+        <p>Oakhurst → General Sherman is about <span class="num">126 mi</span>, and in winter that's a realistic <span class="num">3.5–4 hrs each way</span> (the final climb alone is 130 curves + 12 switchbacks). That's <span class="num">7–8 hrs of driving</span> plus 2–3 hrs in the park — a 10–11 hour day that eats all of Saturday, the only full day you have. Save Sequoia for a dedicated 2+ day trip from Three Rivers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE CONDITIONS -->
+  <section class="wrap" id="live">
+    <div class="kicker"><span class="eyebrow">Check the morning you drive</span><h2>🚦 Live conditions &amp; warnings</h2></div>
+    <p class="lede muted">Winter conditions change hourly and none of it can be known in advance — open these the morning you head up. (They need signal, so check in Oakhurst before the climb.)</p>
+    <div class="live-grid" id="liveGrid"></div>
+    <p class="updated muted" id="updated"></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Built for Praneeth, Gandhi, Sreshta &amp; Saikrishna. Drive safe. ❄️</p>
+    <p class="muted small">Itinerary from official NPS Yosemite sources · photos via Wikimedia Commons · map © OpenStreetMap contributors · verify live conditions day-of.</p>
+    <button class="tbtn" id="themeBtn" type="button">Toggle theme</button>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-BwHfrr4c9kmRkLw6iXFdzcdWV/PGkVgiIyIWLLlTSXzWQzxuSg4DiQUCpauz/EWjgk5TYQqX/kvn9pG1NpYfqg==" crossorigin=""></script>
+<script src="js/app.js"></script>
+</body>
+</html>
