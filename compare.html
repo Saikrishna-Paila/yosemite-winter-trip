@@ -9,90 +9,125 @@
   :root{--bg:#0e171c;--fg:#e7eef2;--muted:#9fb0b9;--line:#2a3b44;--surface:#16232a;--teal:#4cb6d4}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.5}
-  .wrap{max-width:860px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-left,0)) 28px}
+  .wrap{max-width:900px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-left,0)) 28px}
   h1{font-family:Georgia,serif;font-size:1.5rem;margin:.2rem 0}
-  p.sub{color:var(--muted);margin:.2rem 0 1rem;font-size:.95rem}
-  #map{height:64vh;min-height:380px;border-radius:14px;border:1px solid var(--line);z-index:0}
+  p.sub{color:var(--muted);margin:.2rem 0 .8rem;font-size:.95rem}
+  #map{height:62vh;min-height:380px;border-radius:14px;border:1px solid var(--line);z-index:0}
+  .filters{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+  .filters button{font:600 .8rem/1 ui-monospace,monospace;padding:.5rem .8rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+  .filters button[aria-pressed="true"]{background:var(--teal);color:#07222b;border-color:var(--teal)}
   .np{width:16px;height:16px;border-radius:50%;background:var(--teal);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.6);font:600 9px/1 ui-monospace,monospace;color:#07222b;display:flex;align-items:center;justify-content:center}
-  .hp{width:30px;height:30px;border-radius:50% 50% 50% 2px;transform:rotate(45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.6)}
-  .hp b{transform:rotate(-45deg);display:block;text-align:center;line-height:24px;color:#fff;font:700 15px/24px system-ui}
+  .hp{width:28px;height:28px;border-radius:50% 50% 50% 2px;transform:rotate(45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+  .hp b{transform:rotate(-45deg);display:block;text-align:center;line-height:22px;color:#fff;font:700 13px/22px system-ui}
+  .hdot{width:15px;height:15px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.6)}
   .end{width:22px;height:22px;border-radius:50%;background:#f0c020;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.6)}
-  .cards{display:grid;grid-template-columns:1fr;gap:.7rem;margin-top:1rem}
-  @media(min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
-  .card{background:var(--surface);border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:.8rem .9rem}
-  .card h3{margin:0 0 .3rem;font-size:1rem}
-  .card .row{display:flex;justify-content:space-between;font-size:.86rem;padding:.15rem 0;border-bottom:1px dotted var(--line)}
-  .card .row b{font-variant-numeric:tabular-nums}
-  .card .note{color:var(--muted);font-size:.8rem;margin-top:.45rem}
-  .best{font-size:.72rem;font-weight:700;color:#2f9e6f;text-transform:uppercase;letter-spacing:.05em}
-  .legend{display:flex;flex-wrap:wrap;gap:.8rem;margin:.7rem 0 0;font-size:.82rem;color:var(--muted)}
-  .legend span{display:inline-flex;align-items:center;gap:.4rem}
+  .emj{width:24px;height:24px;border-radius:50%;background:var(--surface);border:1px solid #fff;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+  .legend{display:flex;flex-wrap:wrap;gap:.7rem;margin:.6rem 0;font-size:.8rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:.35rem}
   .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+  .cards{display:grid;grid-template-columns:1fr;gap:.6rem;margin-top:1rem}
+  @media(min-width:640px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--surface);border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:.75rem .85rem}
+  .card h3{margin:0;font-size:.98rem}
+  .card .tn{color:var(--muted);font-size:.8rem;margin-bottom:.35rem}
+  .card .row{display:flex;justify-content:space-between;font-size:.84rem;padding:.12rem 0}
+  .card .row b{font-variant-numeric:tabular-nums}
+  .pick{font-size:.68rem;font-weight:700;color:#f0c020;text-transform:uppercase;letter-spacing:.05em}
   a.back{color:var(--teal);font-size:.85rem;text-decoration:none}
+  .note{color:var(--muted);font-size:.8rem;margin-top:.5rem}
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="back" href="index.html">← back to the trip page</a>
-  <h1>🏨 3 hotels vs. our plan</h1>
-  <p class="sub">Teal dots = our Saturday stops. ⭐ gold = where Saturday ends (Sentinel Bridge, sunset). The 3 big pins are the hotel choices — dashed lines show the drive from the day's end to each.</p>
+  <h1>🏨 Hotels, food &amp; gas vs. our plan</h1>
+  <p class="sub">Teal dots = Saturday stops · ⭐ gold = where Saturday ends (sunset). Hotel pins are color-coded by road. Use the buttons to show food 🍴 and gas ⛽ near each place.</p>
+  <div class="filters" id="filters">
+    <button data-layer="hotels" aria-pressed="true">🏨 Hotels</button>
+    <button data-layer="stops" aria-pressed="true">📍 Stops</button>
+    <button data-layer="food" aria-pressed="false">🍴 Food</button>
+    <button data-layer="gas" aria-pressed="false">⛽ Gas</button>
+  </div>
   <div id="map"></div>
   <div class="legend">
-    <span><span class="dot" style="background:#4cb6d4"></span> Plan stops</span>
-    <span><span class="dot" style="background:#f0c020"></span> Day ends here (Sat sunset)</span>
-    <span><span class="dot" style="background:#e07a3c"></span> Southgate (Oakhurst)</span>
-    <span><span class="dot" style="background:#2f9e6f"></span> Cedar Lodge (El Portal)</span>
-    <span><span class="dot" style="background:#8a63d2"></span> Groveland</span>
+    <span><span class="dot" style="background:#4cb6d4"></span> Stops</span>
+    <span><span class="dot" style="background:#f0c020"></span> Day ends (sunset)</span>
+    <span><span class="dot" style="background:#2f9e6f"></span> Hwy 140 (El Portal–Mariposa)</span>
+    <span><span class="dot" style="background:#e07a3c"></span> Hwy 41 (Oakhurst)</span>
+    <span><span class="dot" style="background:#8a63d2"></span> Hwy 120 (Groveland)</span>
   </div>
   <div class="cards" id="cards"></div>
+  <p class="note">Prices are rough — confirm live and book for Sat Dec 26. “→ Valley” is the drive from the hotel to the Valley floor each day (dawn Tunnel View is a bit less). Gas: there is <b>no gas inside Yosemite Valley</b> — fill up in your hotel town or at Crane Flat / Wawona.</p>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 var stops=[
- {n:3,name:"Tunnel View",lat:37.7155,lng:-119.6773},
- {n:4,name:"Bridalveil Fall",lat:37.7166,lng:-119.6509},
- {n:5,name:"El Capitan Meadow",lat:37.7225,lng:-119.6200},
- {n:6,name:"Chapel",lat:37.7389,lng:-119.5936},
- {n:7,name:"Cook's Meadow",lat:37.7462,lng:-119.5905},
- {n:8,name:"Lower Yosemite Fall",lat:37.7566,lng:-119.5967},
- {n:9,name:"Valley Lodge",lat:37.7441,lng:-119.5987},
- {n:10,name:"Mirror Lake",lat:37.7497,lng:-119.5560}
+ {n:3,name:"Tunnel View",lat:37.7155,lng:-119.6773},{n:4,name:"Bridalveil Fall",lat:37.7166,lng:-119.6509},
+ {n:5,name:"El Capitan Meadow",lat:37.7225,lng:-119.6200},{n:6,name:"Chapel",lat:37.7389,lng:-119.5936},
+ {n:7,name:"Cook's Meadow",lat:37.7462,lng:-119.5905},{n:8,name:"Lower Yosemite Fall",lat:37.7566,lng:-119.5967},
+ {n:9,name:"Valley Lodge",lat:37.7441,lng:-119.5987},{n:10,name:"Mirror Lake",lat:37.7497,lng:-119.5560}
 ];
-var dayEnd={name:"Sentinel Bridge (Sat sunset ends here)",lat:37.7449,lng:-119.5869};
+var dayEnd={name:"Sentinel Bridge — Sat sunset ends here",lat:37.7449,lng:-119.5869};
 var hotels=[
- {name:"Yosemite Southgate",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3375,lng:-119.6440,toValley:"~1h20",toTunnel:"~1h10",fromHome:"~4–4.5 hr",note:"Budget ✓ · chain-prone Chinquapin climb",best:""},
- {name:"Cedar Lodge",town:"El Portal · Hwy 140",color:"#2f9e6f",lat:37.6760,lng:-119.7780,toValley:"~35 min",toTunnel:"~45 min",fromHome:"~4 hr",note:"Safest winter road · closest to Valley",best:"Closest to the stops"},
- {name:"Groveland hotels",town:"Groveland · Hwy 120",color:"#8a63d2",lat:37.8375,lng:-120.2340,toValley:"~1h40",toTunnel:"~1h25",fromHome:"~2.5–3 hr",note:"Shortest from home · nice lodges over budget",best:"Closest to Fremont"}
+ {name:"Cedar Lodge",town:"El Portal · Hwy 140",color:"#2f9e6f",lat:37.6760,lng:-119.7780,price:"~$120–180",fromHome:"~175 mi · ~3h45",toValley:"~35 min",pick:1,note:"Closest to the Valley"},
+ {name:"Yosemite Bug",town:"Midpines · Hwy 140",color:"#2f9e6f",lat:37.5255,lng:-119.9205,price:"~$100–150",fromHome:"~150 mi · ~3h",toValley:"~50 min"},
+ {name:"Mariposa Lodge",town:"Mariposa · Hwy 140",color:"#2f9e6f",lat:37.4857,lng:-119.9660,price:"~$80–120",fromHome:"~145 mi · ~2h50",toValley:"~1h10"},
+ {name:"Mother Lode Lodge",town:"Mariposa · Hwy 140",color:"#2f9e6f",lat:37.4840,lng:-119.9690,price:"~$75–110",fromHome:"~145 mi · ~2h50",toValley:"~1h10"},
+ {name:"Yosemite Southgate",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3375,lng:-119.6440,price:"~$130–180",fromHome:"~170 mi · ~3h40",toValley:"~1h20",pick:1,note:"Your original pick · suites sleep 4"},
+ {name:"Oakhurst Lodge",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3270,lng:-119.6500,price:"~$110–160",fromHome:"~170 mi · ~3h40",toValley:"~1h20"},
+ {name:"Yosemite Sierra Inn",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3300,lng:-119.6460,price:"~$100–150",fromHome:"~170 mi · ~3h40",toValley:"~1h20"},
+ {name:"Hotel Charlotte",town:"Groveland · Hwy 120",color:"#8a63d2",lat:37.8375,lng:-120.2335,price:"~$140–190",fromHome:"~120 mi · ~2h45",toValley:"~1h40",pick:1,note:"Closest to Fremont"},
+ {name:"Yosemite Westgate",town:"Buck Meadows · Hwy 120",color:"#8a63d2",lat:37.8140,lng:-120.0960,price:"~$120–180",fromHome:"~125 mi · ~2h50",toValley:"~1h20"}
+];
+var gas=[
+ {name:"Gas — Oakhurst (Hwy 41)",lat:37.3290,lng:-119.6475},{name:"Gas — Mariposa (Hwy 140)",lat:37.4875,lng:-119.9695},
+ {name:"Gas — El Portal (Yosemite View)",lat:37.6805,lng:-119.7725},{name:"Gas — Groveland (Hwy 120)",lat:37.8365,lng:-120.2310},
+ {name:"Gas — Crane Flat (in park, Hwy 120)",lat:37.7566,lng:-119.8003},{name:"Gas — Wawona (in park, Hwy 41)",lat:37.5370,lng:-119.6560}
+];
+var food=[
+ {name:"Judy's Donuts, Oakhurst (opens ~5 AM)",lat:37.3305,lng:-119.6505},{name:"Starbucks, Oakhurst",lat:37.3330,lng:-119.6460},
+ {name:"Sugar Pine Cafe, Mariposa",lat:37.4845,lng:-119.9665},{name:"Happy Burger, Mariposa",lat:37.4915,lng:-119.9725},
+ {name:"Yosemite View Lodge Grill, El Portal",lat:37.6800,lng:-119.7730},{name:"Mountain Sage Cafe, Groveland (~7 AM)",lat:37.8378,lng:-120.2325},
+ {name:"Base Camp Eatery — Valley Lodge (in park)",lat:37.7441,lng:-119.5987},{name:"Village Store / Degnan's (in park)",lat:37.7478,lng:-119.5872}
 ];
 
 var map=L.map('map',{scrollWheelZoom:false});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:16,attribution:'&copy; OpenStreetMap'}).addTo(map);
 
-var pts=[];
-stops.forEach(function(s){
- L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',html:'<div class="np">'+s.n+'</div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map).bindTooltip(s.n+'. '+s.name);
- pts.push([s.lat,s.lng]);
-});
-L.marker([dayEnd.lat,dayEnd.lng],{icon:L.divIcon({className:'',html:'<div class="end"></div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map).bindTooltip('⭐ '+dayEnd.name,{permanent:false});
-pts.push([dayEnd.lat,dayEnd.lng]);
+var L_stops=L.layerGroup(),L_hotels=L.layerGroup(),L_gas=L.layerGroup(),L_food=L.layerGroup();
+var bounds=[];
+
+stops.forEach(function(s){ L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',html:'<div class="np">'+s.n+'</div>',iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip(s.n+'. '+s.name).addTo(L_stops); bounds.push([s.lat,s.lng]); });
+L.marker([dayEnd.lat,dayEnd.lng],{icon:L.divIcon({className:'',html:'<div class="end"></div>',iconSize:[22,22],iconAnchor:[11,11]})}).bindTooltip('⭐ '+dayEnd.name).addTo(L_stops); bounds.push([dayEnd.lat,dayEnd.lng]);
 
 hotels.forEach(function(h){
- L.marker([h.lat,h.lng],{icon:L.divIcon({className:'',html:'<div class="hp" style="background:'+h.color+'"><b>H</b></div>',iconSize:[30,30],iconAnchor:[15,28]})}).addTo(map)
-   .bindTooltip(h.name+' ('+h.town+')',{permanent:false})
-   .bindPopup('<b>'+h.name+'</b><br>'+h.town+'<br>→ Valley: '+h.toValley+'<br>→ Tunnel View (dawn): '+h.toTunnel+'<br>From Fremont: '+h.fromHome);
- L.polyline([[dayEnd.lat,dayEnd.lng],[h.lat,h.lng]],{color:h.color,weight:3,opacity:.7,dashArray:'5 8'}).addTo(map).bindTooltip('Day-end → '+h.name+': '+h.toValley);
- pts.push([h.lat,h.lng]);
+ var icon = h.pick
+   ? L.divIcon({className:'',html:'<div class="hp" style="background:'+h.color+'"><b>H</b></div>',iconSize:[28,28],iconAnchor:[14,26]})
+   : L.divIcon({className:'',html:'<div class="hdot" style="background:'+h.color+'"></div>',iconSize:[15,15],iconAnchor:[8,8]});
+ L.marker([h.lat,h.lng],{icon:icon}).bindTooltip(h.name+' — '+h.price,{direction:'top'})
+   .bindPopup('<b>'+h.name+'</b><br>'+h.town+'<br>'+h.price+'<br>→ Valley: '+h.toValley).addTo(L_hotels);
+ bounds.push([h.lat,h.lng]);
+});
+gas.forEach(function(g){ L.marker([g.lat,g.lng],{icon:L.divIcon({className:'',html:'<div class="emj">⛽</div>',iconSize:[24,24],iconAnchor:[12,12]})}).bindTooltip(g.name).addTo(L_gas); });
+food.forEach(function(f){ L.marker([f.lat,f.lng],{icon:L.divIcon({className:'',html:'<div class="emj">🍴</div>',iconSize:[24,24],iconAnchor:[12,12]})}).bindTooltip(f.name).addTo(L_food); });
+
+L_hotels.addTo(map); L_stops.addTo(map);
+map.fitBounds(L.latLngBounds(bounds).pad(0.12));
+
+var groups={hotels:L_hotels,stops:L_stops,gas:L_gas,food:L_food};
+document.getElementById('filters').addEventListener('click',function(e){
+ var b=e.target.closest('button'); if(!b) return;
+ var k=b.getAttribute('data-layer'), on=b.getAttribute('aria-pressed')==='true';
+ b.setAttribute('aria-pressed', on?'false':'true');
+ if(on) map.removeLayer(groups[k]); else groups[k].addTo(map);
 });
 
-map.fitBounds(L.latLngBounds(pts).pad(0.12));
-
 document.getElementById('cards').innerHTML=hotels.map(function(h){
- return '<div class="card" style="border-left-color:'+h.color+'">'+(h.best?'<div class="best">'+h.best+'</div>':'')+
- '<h3>'+h.name+'</h3><div style="color:var(--muted);font-size:.82rem;margin-bottom:.3rem">'+h.town+'</div>'+
+ return '<div class="card" style="border-left-color:'+h.color+'">'+(h.pick?'<div class="pick">★ '+h.note+'</div>':'')+
+ '<h3>'+h.name+'</h3><div class="tn">'+h.town+'</div>'+
+ '<div class="row"><span>Price</span><b>'+h.price+'</b></div>'+
  '<div class="row"><span>From Fremont</span><b>'+h.fromHome+'</b></div>'+
- '<div class="row"><span>→ Valley (evening)</span><b>'+h.toValley+'</b></div>'+
- '<div class="row"><span>→ Tunnel View (dawn)</span><b>'+h.toTunnel+'</b></div>'+
- '<div class="note">'+h.note+'</div></div>';
+ '<div class="row"><span>→ Valley</span><b>'+h.toValley+'</b></div></div>';
 }).join('');
 </script>
 </body>
