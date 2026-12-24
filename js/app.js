@@ -290,6 +290,8 @@
     jmark(J.south, "🚪", "South · Hwy 41 (used at night → hotel)", "right");
     jmark(J.oakhurst, "🏨", "Oakhurst — our hotel (sleep)", "bottom");
     jmark(J.tunnel, "📷", "Tunnel View → then the Valley", "top");
+    jmark(J.merced, "⛽", "Fuel — Merced", "bottom");
+    jmark(J.mariposa, "🍳", "Breakfast — Mariposa", "bottom");
     // Day-1 route: Fremont → Hwy 140 → Arch Rock → up to Tunnel View → down to Oakhurst
     var jline = L.polyline([J.fremont, J.merced, J.mariposa, J.archrock, J.tunnel, J.oakhurst], { color: teal2, weight: 4, opacity: .85, dashArray: "6 9" }).addTo(jm);
     if (L.polylineDecorator && L.Symbol && L.Symbol.arrowHead) {
@@ -304,6 +306,36 @@
       { t: "🏨 Oakhurst (sleep)", c: "hotel" }, { t: "Valley (Sun)", c: "park" }, { t: "🏠 Home Sun PM", c: "home" }
     ];
     flowEl.innerHTML = steps.map(function (s, i) { return '<span class="step ' + s.c + '">' + s.t + "</span>" + (i < steps.length - 1 ? '<span class="arrow">→</span>' : ""); }).join("");
+  }
+
+  /* ---------- Full flow list (below the first map) ---------- */
+  var ffEl = document.getElementById("fullflow");
+  if (ffEl) {
+    var FLOW = [
+      { day: "sat", icon: "🏠", t: "Leave home — Fremont, 6:00 AM" },
+      { icon: "⛽", t: "Fuel stop — Merced (Hwy 140)" },
+      { icon: "🍳", t: "Breakfast — Mariposa (~8:30 AM)" },
+      { icon: "🚪", t: "Arch Rock entrance — $35, enter from the west" },
+      { icon: "📷", t: "1 · Tunnel View — first stop (~11 AM)" },
+      { icon: "💧", t: "2 · Bridalveil Fall — 0.5 mi walk" },
+      { icon: "🏔️", t: "3 · El Capitan Meadow" },
+      { icon: "🍴", t: "Lunch — Yosemite Valley Lodge" },
+      { icon: "🌲", t: "4 · Cook's Meadow + Lower Yosemite Fall — 1 mi loops" },
+      { icon: "⛪", t: "5 · Chapel + Swinging Bridge" },
+      { icon: "📸", t: "6 · Sentinel Bridge — SUNSET (~4:55 PM)" },
+      { icon: "🏨", t: "Drive to Hampton Inn, Oakhurst (~1h20) — check in, dinner" },
+      { day: "sun", icon: "🥞", t: "Breakfast at hotel + check out (~8:15 AM)" },
+      { icon: "🚪", t: "Back up Hwy 41 → into the Valley" },
+      { icon: "🥾", t: "TREK — Vernal Fall footbridge (1.6 mi) or Mirror Lake (2 mi)", trek: true },
+      { icon: "🏠", t: "Drive home — Fremont by ~5–6 PM" }
+    ];
+    var curDay = "", out = "";
+    FLOW.forEach(function (f) {
+      if (f.day && f.day !== curDay) { curDay = f.day; out += '<li class="daydiv">' + (f.day === "sat" ? "Saturday Dec 26" : "Sunday Dec 27") + "</li>"; }
+      var cls = (curDay === "sun" ? "sun " : "") + (f.trek ? "trek" : "");
+      out += '<li class="' + cls.trim() + '"><span class="fi">' + f.icon + '</span><span class="ft">' + f.t + "</span></li>";
+    });
+    ffEl.innerHTML = out;
   }
 
   /* ---------- Theme toggle ---------- */
