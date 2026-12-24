@@ -147,42 +147,33 @@
 
   /* ---------- Timeline ---------- */
   var DAYS = {
-    fri: {
-      title: "Friday Dec 25", tag: "Christmas · drive up",
-      note: "Many Oakhurst spots close on Christmas Day — eat and fuel up in Fremont before you roll.",
-      items: [
-        { t: "Before leaving", d: "<b>Fuel + eat in Fremont</b>", s: "Christmas closures likely in Oakhurst." },
-        { t: "~5:00–6:00 PM", d: "<b>Depart Fremont</b>", s: "I-580 → I-205 → CA-99 S → CA-41 N. Watch for tule fog on CA-99.", dist: "~167 mi to Oakhurst" },
-        { t: "~9:00–10:30 PM", d: "<b>Arrive Oakhurst — Southgate Hotel</b>", s: "Budget 4–4.5 hrs. Top off gas if open, then sleep.", jump: "oakhurst", dist: "4–4.5 hr drive" }
-      ]
-    },
     sat: {
-      title: "Saturday Dec 26", tag: "The big day",
-      note: "Dawn at Tunnel View, then a slow loop through the Valley floor chasing light.",
+      title: "Saturday Dec 26", tag: "Drive in · afternoon loop · sunset",
+      note: "Leave Fremont at 6 AM via Hwy 140 (lowest-snow route in). Arrive midday, loop the Valley floor, finish at Tunnel View + Sentinel Bridge for sunset.",
       items: [
-        { t: "~5:30 AM", d: "<b>Roll out of Oakhurst</b>", s: "Tank already full — no gas in the Valley.", jump: "oakhurst" },
-        { t: "~5:45–7:00 AM", d: "<b>Drive Hwy 41 → South Entrance ($35) → Tunnel View</b>", s: "Slow on the dark, icy climb.", jump: "south-entrance", dist: "~41 mi · 1h15–1h30" },
-        { t: "~6:45–7:00 AM", d: "<b>Tunnel View — first light ☀️</b>", s: "Cameras out before the glow.", jump: "tunnel-view", dist: "arrive — start of the loop" },
-        { t: "~7:45–8:30 AM", d: "<b>Bridalveil Fall</b>", s: "0.5 mi walk RT. Icy — wear traction.", jump: "bridalveil", dist: "~3 mi from Tunnel View" },
-        { t: "~8:30–9:15 AM", d: "<b>El Capitan Meadow</b>", s: "Roadside. Morning light on El Cap.", jump: "el-capitan", dist: "~2 mi · 5 min" },
-        { t: "~9:15–10:00 AM", d: "<b>Chapel + Swinging Bridge</b>", s: "Short walk on Southside Dr.", jump: "chapel", dist: "~2.5 mi · 7 min" },
-        { t: "~10:00–11:00 AM", d: "<b>Cook's Meadow Loop</b>", s: "Flat 1-mi loop — Yosemite Falls + Half Dome.", jump: "cooks-meadow", dist: "~1 mi · 4 min" },
-        { t: "~11:00–12:00", d: "<b>Lower Yosemite Fall</b>", s: "Easy 1-mi loop walk.", jump: "lower-yosemite", dist: "~1 mi · 4 min" },
-        { t: "~12:00–1:00 PM", d: "<b>Lunch — Valley Lodge</b>", s: "Base Camp Eatery / Mountain Room.", jump: "lodge", dist: "~0.5 mi · 2 min" },
-        { t: "~1:00–3:00 PM", d: "<b>Pick one: Mirror Lake or Vernal Fall footbridge</b>", s: "Mirror: easy 2-mi walk. Vernal: 1.6-mi climb, microspikes.", jump: "mirror-lake", dist: "~3 mi · 8 min" },
-        { t: "~3:30–4:55 PM", d: "<b>Sentinel Bridge at sunset 📸</b>", s: "Half Dome reflection in the Merced.", jump: "sentinel", dist: "~2 mi · 6 min" },
-        { t: "Evening", d: "<b>Curry Village ice rink (optional)</b>", s: "Then drive back to Oakhurst — careful on the dark descent.", jump: "ice-rink", dist: "~1.5 mi · 5 min" }
+        { t: "6:00 AM", d: "<b>Depart Fremont</b>", s: "I-580 → I-205 → CA-99 S → CA-140 E (Merced → Mariposa → El Portal). Lowest-elevation, least chain-prone way in.", dist: "~165 mi · ~4 hr" },
+        { t: "~8:00–8:30 AM", d: "<b>Coffee + breakfast stop</b>", s: "Merced or Mariposa on Hwy 140 — last easy food, and fuel up (no gas in the Valley).", dist: "fuel here" },
+        { t: "~10:30–11:00 AM", d: "<b>Enter Yosemite Valley ($35)</b>", s: "Arch Rock entrance on Hwy 140. Carry chains — they can be required any time.", jump: "el-capitan", dist: "arrive — start exploring" },
+        { t: "~11:00 AM–12:00", d: "<b>El Capitan Meadow</b>", s: "Roadside — the 3,000 ft face of El Cap. Great first stop.", jump: "el-capitan", dist: "valley floor" },
+        { t: "~12:00–1:00 PM", d: "<b>Lunch — Valley Lodge</b>", s: "Base Camp Eatery / Mountain Room, open year-round.", jump: "lodge", dist: "~2 mi · 6 min" },
+        { t: "~1:00–2:00 PM", d: "<b>Cook's Meadow + Lower Yosemite Fall</b>", s: "Two flat easy loops — Yosemite Falls + Half Dome views.", jump: "cooks-meadow", dist: "~1 mi · 4 min" },
+        { t: "~2:00–3:00 PM", d: "<b>Chapel + Swinging Bridge</b>", s: "Short walk on Southside Dr.", jump: "chapel", dist: "~1.5 mi · 5 min" },
+        { t: "~3:00–3:45 PM", d: "<b>Bridalveil Fall</b>", s: "0.5 mi walk RT. Icy — wear traction.", jump: "bridalveil", dist: "~2.5 mi · 7 min" },
+        { t: "~3:45–4:30 PM", d: "<b>Tunnel View — golden hour ☀️</b>", s: "El Capitan, Half Dome and Bridalveil in one frame.", jump: "tunnel-view", dist: "~2 mi · 6 min" },
+        { t: "~4:30–4:55 PM", d: "<b>Sentinel Bridge at sunset 📸</b>", s: "Half Dome reflection in the Merced — best in winter.", jump: "sentinel", dist: "~2 mi · 6 min" },
+        { t: "Evening", d: "<b>Check in + optional ice rink</b>", s: "Drive to your Hwy 140 hotel. Curry Village rink (Half Dome view) if you still have energy.", jump: "ice-rink", dist: "~30–45 min to hotel" }
       ]
     },
     sun: {
-      title: "Sunday Dec 27", tag: "Short morning → home",
-      note: "One firm rule: be off the mountain section before dark.",
+      title: "Sunday Dec 27", tag: "Dawn Tunnel View → home",
+      note: "The iconic first-light shot, then an easy drive home with lots of buffer for Monday.",
       items: [
-        { t: "~7:00 AM", d: "<b>Sunrise re-shoot</b>", s: "Anything cloudy Saturday, or a second Tunnel View.", jump: "tunnel-view" },
-        { t: "~9:00–12:00", d: "<b>Final Valley stops / breakfast</b>", s: "Pack up; you'll fuel in Oakhurst on the way out." },
-        { t: "~1:30–2:00 PM", d: "<b>Leave Yosemite Valley</b>", s: "Clears the Chinquapin descent in daylight — your biggest safety margin.", dist: "~41 mi to Oakhurst" },
-        { t: "~3:00 PM", d: "<b>Oakhurst — fuel up</b>", s: "Last chance before the valley highways.", jump: "oakhurst", dist: "~1h15 down Hwy 41" },
-        { t: "~7:00–7:30 PM", d: "<b>Home in Fremont</b>", s: "Ahead of Monday's meeting.", dist: "~167 mi · 4.5–5 hr" }
+        { t: "~6:00 AM", d: "<b>Leave the hotel for dawn</b>", s: "Head back up Hwy 140 in the dark — drive slow for ice.", dist: "~30–45 min to Tunnel View" },
+        { t: "~6:45–7:00 AM", d: "<b>Tunnel View — first light ☀️</b>", s: "Be parked before the glow. The money shot.", jump: "tunnel-view", dist: "arrive before sunrise" },
+        { t: "~7:30–9:00 AM", d: "<b>Mirror Lake or more Valley</b>", s: "Easy paved walk below Half Dome, or re-shoot anything cloudy Saturday.", jump: "mirror-lake", dist: "~3 mi · 8 min" },
+        { t: "~9:00–11:00 AM", d: "<b>Breakfast + last stops</b>", s: "Warm up at Valley Lodge, pack up.", jump: "lodge" },
+        { t: "~11:30 AM–12:00", d: "<b>Leave the park</b>", s: "Fuel in El Portal / Mariposa on Hwy 140.", dist: "~165 mi home" },
+        { t: "~4:00–5:00 PM", d: "<b>Home in Fremont</b>", s: "Easy evening, ready for Monday's meeting.", dist: "~4 hr · back by evening" }
       ]
     }
   };
