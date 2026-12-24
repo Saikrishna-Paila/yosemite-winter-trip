@@ -87,17 +87,26 @@
       markers[s.id] = m;
     });
 
-    // Saturday driving/walking route through the Valley, in order
+    var teal = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#0f6e8c";
+    function byId(id) { return STOPS.filter(function (x) { return x.id === id; })[0]; }
+
+    // Saturday Valley loop (solid line, in visiting order 3 -> 13)
     var order = ["tunnel-view", "bridalveil", "el-capitan", "chapel", "cooks-meadow", "lower-yosemite", "lodge", "mirror-lake", "sentinel", "ice-rink"];
-    var pts = order.map(function (id) { var s = STOPS.filter(function (x) { return x.id === id; })[0]; return [s.lat, s.lng]; });
-    var satLine = L.polyline(pts, { color: teal, weight: 3, opacity: .7 }).addTo(map);
+    var pts = order.map(function (id) { var s = byId(id); return [s.lat, s.lng]; });
+    var satLine = L.polyline(pts, { color: teal, weight: 4, opacity: .85 }).addTo(map);
 
-    // Approach drive (dashed): South Entrance -> Tunnel View
-    var se = STOPS.filter(function (x) { return x.id === "south-entrance"; })[0];
-    var tv = STOPS.filter(function (x) { return x.id === "tunnel-view"; })[0];
-    var driveLine = L.polyline([[se.lat, se.lng], [tv.lat, tv.lng]], { color: teal, weight: 2.5, opacity: .6, dashArray: "6 8" }).addTo(map);
+    // Approach drive (dashed line): Oakhurst -> South Entrance -> Tunnel View
+    var drivePts = ["oakhurst", "south-entrance", "tunnel-view"].map(function (id) { var s = byId(id); return [s.lat, s.lng]; });
+    var driveLine = L.polyline(drivePts, { color: teal, weight: 3, opacity: .55, dashArray: "4 9" }).addTo(map);
 
-    map.fitBounds(satLine.getBounds().pad(0.35));
+    // Direction arrows along each route (needs the polylineDecorator plugin)
+    var decSat = null, decDrive = null;
+    if (L.polylineDecorator && L.Symbol && L.Symbol.arrowHead) {
+      decSat = L.polylineDecorator(satLine, { patterns: [{ offset: 22, repeat: 70, symbol: L.Symbol.arrowHead({ pixelSize: 12, polygon: true, pathOptions: { stroke: false, fillColor: teal, fillOpacity: 1 } }) }] }).addTo(map);
+      decDrive = L.polylineDecorator(driveLine, { patterns: [{ offset: 16, repeat: 60, symbol: L.Symbol.arrowHead({ pixelSize: 10, polygon: true, pathOptions: { stroke: false, fillColor: teal, fillOpacity: .85 } }) }] }).addTo(map);
+    }
+
+    map.fitBounds(satLine.getBounds().pad(0.3));
 
     // Filters
     var filterEl = document.getElementById("mapFilters");
@@ -111,8 +120,11 @@
           var m = markers[s.id];
           if (show) { m.addTo(map); } else { map.removeLayer(m); }
         });
-        driveLine.setStyle({ opacity: (day === "all" || day === "drive") ? .6 : 0 });
-        satLine.setStyle({ opacity: (day === "all" || day === "sat") ? .7 : 0 });
+        var showDrive = (day === "all" || day === "drive"), showSat = (day === "all" || day === "sat");
+        driveLine.setStyle({ opacity: showDrive ? .55 : 0 });
+        satLine.setStyle({ opacity: showSat ? .85 : 0 });
+        if (decSat) { showSat ? map.addLayer(decSat) : map.removeLayer(decSat); }
+        if (decDrive) { showDrive ? map.addLayer(decDrive) : map.removeLayer(decDrive); }
       });
     }
   }
