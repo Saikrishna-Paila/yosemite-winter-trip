@@ -22,6 +22,8 @@
   .hdot{width:15px;height:15px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.6)}
   .end{width:22px;height:22px;border-radius:50%;background:#f0c020;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.6)}
   .emj{width:24px;height:24px;border-radius:50%;background:var(--surface);border:1px solid #fff;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+  .leaflet-tooltip.dlbl{background:#102027;color:#fff;border:1px solid #fff;border-radius:7px;font:700 .72rem/1 ui-monospace,monospace;padding:3px 7px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .leaflet-tooltip.dlbl::before{display:none}
   .legend{display:flex;flex-wrap:wrap;gap:.7rem;margin:.6rem 0;font-size:.8rem;color:var(--muted)}
   .legend span{display:inline-flex;align-items:center;gap:.35rem}
   .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
@@ -110,6 +112,14 @@ hotels.forEach(function(h){
 });
 gas.forEach(function(g){ L.marker([g.lat,g.lng],{icon:L.divIcon({className:'',html:'<div class="emj">⛽</div>',iconSize:[24,24],iconAnchor:[12,12]})}).bindTooltip(g.name).addTo(L_gas); });
 food.forEach(function(f){ L.marker([f.lat,f.lng],{icon:L.divIcon({className:'',html:'<div class="emj">🍴</div>',iconSize:[24,24],iconAnchor:[12,12]})}).bindTooltip(f.name).addTo(L_food); });
+
+// dashed line + distance label from day-end to each main pick (drive back after sunset)
+hotels.forEach(function(h){
+ if(!h.pick) return;
+ L.polyline([[dayEnd.lat,dayEnd.lng],[h.lat,h.lng]],{color:h.color,weight:3,opacity:.75,dashArray:'5 8'})
+  .bindTooltip(h.toValley,{permanent:true,direction:'center',className:'dlbl'})
+  .addTo(L_hotels);
+});
 
 L_hotels.addTo(map); L_stops.addTo(map);
 map.fitBounds(L.latLngBounds(bounds).pad(0.12));
