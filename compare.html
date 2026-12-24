@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hotel compare — Yosemite</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root{--bg:#0e171c;--fg:#e7eef2;--muted:#9fb0b9;--line:#2a3b44;--surface:#16232a;--teal:#4cb6d4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.5}
+  .wrap{max-width:860px;margin:0 auto;padding:16px max(14px,env(safe-area-inset-left,0)) 28px}
+  h1{font-family:Georgia,serif;font-size:1.5rem;margin:.2rem 0}
+  p.sub{color:var(--muted);margin:.2rem 0 1rem;font-size:.95rem}
+  #map{height:64vh;min-height:380px;border-radius:14px;border:1px solid var(--line);z-index:0}
+  .np{width:16px;height:16px;border-radius:50%;background:var(--teal);border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.6);font:600 9px/1 ui-monospace,monospace;color:#07222b;display:flex;align-items:center;justify-content:center}
+  .hp{width:30px;height:30px;border-radius:50% 50% 50% 2px;transform:rotate(45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+  .hp b{transform:rotate(-45deg);display:block;text-align:center;line-height:24px;color:#fff;font:700 15px/24px system-ui}
+  .end{width:22px;height:22px;border-radius:50%;background:#f0c020;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.6)}
+  .cards{display:grid;grid-template-columns:1fr;gap:.7rem;margin-top:1rem}
+  @media(min-width:620px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--surface);border:1px solid var(--line);border-left-width:6px;border-radius:12px;padding:.8rem .9rem}
+  .card h3{margin:0 0 .3rem;font-size:1rem}
+  .card .row{display:flex;justify-content:space-between;font-size:.86rem;padding:.15rem 0;border-bottom:1px dotted var(--line)}
+  .card .row b{font-variant-numeric:tabular-nums}
+  .card .note{color:var(--muted);font-size:.8rem;margin-top:.45rem}
+  .best{font-size:.72rem;font-weight:700;color:#2f9e6f;text-transform:uppercase;letter-spacing:.05em}
+  .legend{display:flex;flex-wrap:wrap;gap:.8rem;margin:.7rem 0 0;font-size:.82rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:.4rem}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+  a.back{color:var(--teal);font-size:.85rem;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← back to the trip page</a>
+  <h1>🏨 3 hotels vs. our plan</h1>
+  <p class="sub">Teal dots = our Saturday stops. ⭐ gold = where Saturday ends (Sentinel Bridge, sunset). The 3 big pins are the hotel choices — dashed lines show the drive from the day's end to each.</p>
+  <div id="map"></div>
+  <div class="legend">
+    <span><span class="dot" style="background:#4cb6d4"></span> Plan stops</span>
+    <span><span class="dot" style="background:#f0c020"></span> Day ends here (Sat sunset)</span>
+    <span><span class="dot" style="background:#e07a3c"></span> Southgate (Oakhurst)</span>
+    <span><span class="dot" style="background:#2f9e6f"></span> Cedar Lodge (El Portal)</span>
+    <span><span class="dot" style="background:#8a63d2"></span> Groveland</span>
+  </div>
+  <div class="cards" id="cards"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+var stops=[
+ {n:3,name:"Tunnel View",lat:37.7155,lng:-119.6773},
+ {n:4,name:"Bridalveil Fall",lat:37.7166,lng:-119.6509},
+ {n:5,name:"El Capitan Meadow",lat:37.7225,lng:-119.6200},
+ {n:6,name:"Chapel",lat:37.7389,lng:-119.5936},
+ {n:7,name:"Cook's Meadow",lat:37.7462,lng:-119.5905},
+ {n:8,name:"Lower Yosemite Fall",lat:37.7566,lng:-119.5967},
+ {n:9,name:"Valley Lodge",lat:37.7441,lng:-119.5987},
+ {n:10,name:"Mirror Lake",lat:37.7497,lng:-119.5560}
+];
+var dayEnd={name:"Sentinel Bridge (Sat sunset ends here)",lat:37.7449,lng:-119.5869};
+var hotels=[
+ {name:"Yosemite Southgate",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3375,lng:-119.6440,toValley:"~1h20",toTunnel:"~1h10",fromHome:"~4–4.5 hr",note:"Budget ✓ · chain-prone Chinquapin climb",best:""},
+ {name:"Cedar Lodge",town:"El Portal · Hwy 140",color:"#2f9e6f",lat:37.6760,lng:-119.7780,toValley:"~35 min",toTunnel:"~45 min",fromHome:"~4 hr",note:"Safest winter road · closest to Valley",best:"Closest to the stops"},
+ {name:"Groveland hotels",town:"Groveland · Hwy 120",color:"#8a63d2",lat:37.8375,lng:-120.2340,toValley:"~1h40",toTunnel:"~1h25",fromHome:"~2.5–3 hr",note:"Shortest from home · nice lodges over budget",best:"Closest to Fremont"}
+];
+
+var map=L.map('map',{scrollWheelZoom:false});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:16,attribution:'&copy; OpenStreetMap'}).addTo(map);
+
+var pts=[];
+stops.forEach(function(s){
+ L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',html:'<div class="np">'+s.n+'</div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map).bindTooltip(s.n+'. '+s.name);
+ pts.push([s.lat,s.lng]);
+});
+L.marker([dayEnd.lat,dayEnd.lng],{icon:L.divIcon({className:'',html:'<div class="end"></div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map).bindTooltip('⭐ '+dayEnd.name,{permanent:false});
+pts.push([dayEnd.lat,dayEnd.lng]);
+
+hotels.forEach(function(h){
+ L.marker([h.lat,h.lng],{icon:L.divIcon({className:'',html:'<div class="hp" style="background:'+h.color+'"><b>H</b></div>',iconSize:[30,30],iconAnchor:[15,28]})}).addTo(map)
+   .bindTooltip(h.name+' ('+h.town+')',{permanent:false})
+   .bindPopup('<b>'+h.name+'</b><br>'+h.town+'<br>→ Valley: '+h.toValley+'<br>→ Tunnel View (dawn): '+h.toTunnel+'<br>From Fremont: '+h.fromHome);
+ L.polyline([[dayEnd.lat,dayEnd.lng],[h.lat,h.lng]],{color:h.color,weight:3,opacity:.7,dashArray:'5 8'}).addTo(map).bindTooltip('Day-end → '+h.name+': '+h.toValley);
+ pts.push([h.lat,h.lng]);
+});
+
+map.fitBounds(L.latLngBounds(pts).pad(0.12));
+
+document.getElementById('cards').innerHTML=hotels.map(function(h){
+ return '<div class="card" style="border-left-color:'+h.color+'">'+(h.best?'<div class="best">'+h.best+'</div>':'')+
+ '<h3>'+h.name+'</h3><div style="color:var(--muted);font-size:.82rem;margin-bottom:.3rem">'+h.town+'</div>'+
+ '<div class="row"><span>From Fremont</span><b>'+h.fromHome+'</b></div>'+
+ '<div class="row"><span>→ Valley (evening)</span><b>'+h.toValley+'</b></div>'+
+ '<div class="row"><span>→ Tunnel View (dawn)</span><b>'+h.toTunnel+'</b></div>'+
+ '<div class="note">'+h.note+'</div></div>';
+}).join('');
+</script>
+</body>
+</html>
