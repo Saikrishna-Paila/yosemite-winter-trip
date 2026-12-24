@@ -47,28 +47,17 @@
       blurb: "Outdoor skating with a Half Dome view and a fire pit. A fun way to close the day before driving back to Oakhurst.", walk: "Sessions incl. 7:00–9:30 PM. Call (209) 372-8210." }
   ];
 
-  // Winter photos hotlinked from Wikimedia Commons (CC/public domain, CORS-enabled).
-  var IMG = {
-    "tunnel-view.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Winter_Morning_Sunrise_Tunnel_View_Yosemite_Valley_-_Yosemite_National_Park_%285763418254%29.jpg/1000px-Winter_Morning_Sunrise_Tunnel_View_Yosemite_Valley_-_Yosemite_National_Park_%285763418254%29.jpg",
-    "yosemite-falls.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Yosemite_Falls_in_Winter_%288187670742%29.jpg/1000px-Yosemite_Falls_in_Winter_%288187670742%29.jpg",
-    "lower-yosemite-fall.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Lower_Yosemite_Fall_Frozen_%2846651707392%29.jpg/1000px-Lower_Yosemite_Fall_Frozen_%2846651707392%29.jpg",
-    "mirror-lake.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Mirror_Lake%2C_Yosemite_-_Flickr_-_Stanislav_Sedov.jpg/1000px-Mirror_Lake%2C_Yosemite_-_Flickr_-_Stanislav_Sedov.jpg",
-    "half-dome.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Last_Bits_Of_Sunset_On_Half_Dome_%2871889879%29.jpeg/1000px-Last_Bits_Of_Sunset_On_Half_Dome_%2871889879%29.jpeg",
-    "valley-winter.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/%28Yosemite_Valley_in_Winter%29_%2816884736057%29.jpg/1000px-%28Yosemite_Valley_in_Winter%29_%2816884736057%29.jpg",
-    "bridalveil.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Bridalveil_waterfall%2C_Yosemite_National_Park.jpg/1000px-Bridalveil_waterfall%2C_Yosemite_National_Park.jpg",
-    "chapel.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Yosemite_Valley_Chapel_-_Flickr_-_puliarf.jpg/1000px-Yosemite_Valley_Chapel_-_Flickr_-_puliarf.jpg",
-    "vernal-fall.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Vernal_Fall%2C_Yosemite_NP%2C_CA%2C_US_-_Diliff.jpg/1000px-Vernal_Fall%2C_Yosemite_NP%2C_CA%2C_US_-_Diliff.jpg",
-    "el-capitan.jpg": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/El_Capitan_en_Californie.jpg/1000px-El_Capitan_en_Californie.jpg"
-  };
+  // Winter photos (Wikimedia Commons, CC / public domain) bundled locally in /images.
   var gmaps = function (s) { return "https://www.google.com/maps/dir/?api=1&destination=" + s.lat + "," + s.lng; };
   var amaps = function (s) { return "https://maps.apple.com/?daddr=" + s.lat + "," + s.lng + "&dirflg=d"; };
-  var imgPath = function (s) { return IMG[s.img] || ("images/" + s.img); };
+  var imgPath = function (s) { return "images/" + s.img; };
 
   /* ---------- Map ---------- */
   var map, markers = {};
   if (window.L && document.getElementById("map")) {
     map = L.map("map", { scrollWheelZoom: false }).setView([37.735, -119.62], 11);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    // Single-host tile URL (no {s}) so cached tiles match for offline use.
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 17,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
@@ -250,6 +239,61 @@
   }
   var upd = document.getElementById("updated");
   if (upd) upd.textContent = "This page is a planning guide — it does not pull live data. Always confirm through the official links above the morning you drive.";
+
+  /* ---------- Offline (service worker + tile prefetch) ---------- */
+  var saveBtn = document.getElementById("saveOffline");
+  var saveSub = document.getElementById("saveSub");
+  var prog = document.getElementById("offlineProg");
+  var progBar = document.getElementById("progBar");
+  var progTxt = document.getElementById("progTxt");
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+    try {
+      if (localStorage.getItem("yose-offline") === "done" && saveBtn) {
+        saveBtn.innerHTML = "✅ Saved for offline<small>Tap to refresh the saved copy</small>";
+      }
+    } catch (e) {}
+  } else if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.innerHTML = "Offline saving not supported<small>Use the Google Maps / NPS downloads below</small>";
+  }
+
+  if (saveBtn && "serviceWorker" in navigator) {
+    saveBtn.addEventListener("click", function () {
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = "⏳ Saving… keep this page open<small>Downloading map tiles — stay on wifi</small>";
+      if (prog) prog.hidden = false;
+      navigator.serviceWorker.register("sw.js").then(function () {
+        return navigator.serviceWorker.ready;
+      }).then(function (reg) {
+        var target = reg.active || navigator.serviceWorker.controller;
+        if (!target) { throw new Error("no active worker"); }
+        var ch = new MessageChannel();
+        ch.port1.onmessage = function (ev) {
+          var d = ev.data || {};
+          if (d.type === "PREFETCH_PROGRESS") {
+            var pct = Math.round(d.done / d.total * 100);
+            if (progBar) progBar.style.width = pct + "%";
+            if (progTxt) progTxt.textContent = pct + "% (" + d.done + "/" + d.total + ")";
+          } else if (d.type === "PREFETCH_DONE") {
+            if (progBar) progBar.style.width = "100%";
+            if (progTxt) progTxt.textContent = "Done — " + d.total + " tiles saved";
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = "✅ Saved for offline<small>You can open this with no signal now</small>";
+            try { localStorage.setItem("yose-offline", "done"); } catch (e) {}
+          }
+        };
+        target.postMessage({ type: "PREFETCH" }, [ch.port2]);
+      }).catch(function () {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = "⚠️ Couldn't save — try again on wifi<small>Or use the Google Maps / NPS downloads below</small>";
+        if (prog) prog.hidden = true;
+      });
+    });
+  }
 
   /* ---------- Theme toggle ---------- */
   var root = document.documentElement, tb = document.getElementById("themeBtn");
