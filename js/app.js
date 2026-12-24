@@ -272,6 +272,35 @@
     }
   }
 
+  /* ---------- Journey overview map (Fremont → Oakhurst → Yosemite) ---------- */
+  if (window.L && document.getElementById("journeymap")) {
+    var jm = L.map("journeymap", { scrollWheelZoom: false });
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 14, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(jm);
+    var teal2 = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#0f6e8c";
+    var J = { fremont: [37.5205, -121.9340], madera: [36.9613, -120.0607], oakhurst: [37.3277, -119.6457], south: [37.5109, -119.6333], tunnel: [37.7155, -119.6773] };
+    function jmark(ll, emoji, label) {
+      L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="emj">' + emoji + "</div>", iconSize: [26, 26], iconAnchor: [13, 13] }) })
+        .addTo(jm).bindTooltip(label, { permanent: true, direction: "right", offset: [10, 0], className: "maplbl" });
+    }
+    jmark(J.fremont, "🏠", "Fremont — start (6 AM)");
+    jmark(J.oakhurst, "🏨", "Oakhurst — hotel (pass through + sleep)");
+    jmark(J.south, "🚪", "South Entrance ($35)");
+    jmark(J.tunnel, "📷", "Tunnel View / Valley");
+    var jline = L.polyline([J.fremont, J.madera, J.oakhurst, J.south, J.tunnel], { color: teal2, weight: 4, opacity: .8, dashArray: "6 9" }).addTo(jm);
+    if (L.polylineDecorator && L.Symbol && L.Symbol.arrowHead) {
+      L.polylineDecorator(jline, { patterns: [{ offset: 20, repeat: 60, symbol: L.Symbol.arrowHead({ pixelSize: 11, polygon: true, pathOptions: { stroke: false, fillColor: teal2, fillOpacity: 1 } }) }] }).addTo(jm);
+    }
+    jm.fitBounds(jline.getBounds().pad(0.15));
+  }
+  var flowEl = document.getElementById("flow");
+  if (flowEl) {
+    var steps = [
+      { t: "🏠 Fremont 6 AM", c: "home" }, { t: "Oakhurst (pass through)", c: "hotel" }, { t: "Yosemite — Sat", c: "park" },
+      { t: "🏨 Oakhurst (sleep)", c: "hotel" }, { t: "Yosemite — Sun", c: "park" }, { t: "🏠 Home Sun PM", c: "home" }
+    ];
+    flowEl.innerHTML = steps.map(function (s, i) { return '<span class="step ' + s.c + '">' + s.t + "</span>" + (i < steps.length - 1 ? '<span class="arrow">→</span>' : ""); }).join("");
+  }
+
   /* ---------- Theme toggle ---------- */
   var root = document.documentElement, tb = document.getElementById("themeBtn");
   try { var saved = localStorage.getItem("yose-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}

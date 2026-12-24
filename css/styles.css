@@ -132,9 +132,17 @@ section { padding-block: 2.4rem; }
 }
 .map-filters button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
 #map { height: 62vh; min-height: 360px; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow); z-index: 0; }
+#journeymap { height: 56vh; min-height: 340px; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow); z-index: 0; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: 1rem; }
+.flow .step { font-family: var(--f-mono); font-size: .76rem; padding: .4rem .7rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
+.flow .step.home { border-color: var(--accent); color: var(--accent); }
+.flow .step.hotel { border-color: var(--warn); color: var(--warn); }
+.flow .step.park { border-color: var(--good); color: var(--good); }
+.flow .arrow { color: var(--muted); font-family: var(--f-mono); }
 /* numbered map pins */
 .np { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; border: 3px solid #fff; box-shadow: 0 1px 5px rgba(0,0,0,.5); font-family: var(--f-mono); font-size: .82rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
 .np.star { background: var(--warn); width: 32px; height: 32px; font-size: .9rem; }
+.emj { width: 26px; height: 26px; border-radius: 50%; background: var(--surface); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 1px 5px rgba(0,0,0,.5); }
 .leaflet-tooltip.maplbl { background: rgba(255,255,255,.94); color: #1c2b33; border: 1px solid var(--accent); border-radius: 7px; font-family: var(--f-body); font-size: .72rem; font-weight: 600; padding: 2px 6px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
 .leaflet-tooltip.maplbl::before { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .leaflet-tooltip.maplbl { background: rgba(22,35,42,.95); color: #e7eef2; } }
