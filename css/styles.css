@@ -139,6 +139,14 @@ section { padding-block: 2.4rem; }
 .leaflet-tooltip.maplbl::before { display: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .leaflet-tooltip.maplbl { background: rgba(22,35,42,.95); color: #e7eef2; } }
 :root[data-theme="dark"] .leaflet-tooltip.maplbl { background: rgba(22,35,42,.95); color: #e7eef2; }
+/* numbered legend under the map */
+.legend { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .45rem .9rem; }
+@media (max-width: 460px) { .legend { grid-template-columns: 1fr; } }
+.legend li { display: flex; align-items: center; gap: .6rem; font-size: .9rem; min-width: 0; }
+.legend .lnum { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--f-mono); font-size: .75rem; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.legend .lnum.star { background: var(--warn); }
+.legend a { color: var(--fg); text-decoration: none; border-bottom: 1px dotted var(--line); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.legend a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 .leaflet-popup-content-wrapper { border-radius: 12px; }
 .leaflet-popup-content { margin: 0; width: 230px !important; }
 .pop img { width: 100%; height: 118px; object-fit: cover; border-radius: 12px 12px 0 0; }

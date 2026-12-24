@@ -75,7 +75,7 @@
       var star = /★/.test(s.time);
       s.num = num;
       var m = L.marker([s.lat, s.lng], { icon: pin(num, star) }).addTo(map);
-      m.bindTooltip(num + ". " + s.name, { permanent: true, direction: "right", offset: [12, 0], className: "maplbl" });
+      m.bindTooltip(num + ". " + s.name, { direction: "top", offset: [0, -12], className: "maplbl" });
       var html =
         '<div class="pop"><img src="' + imgPath(s) + '" alt="' + s.name + '" loading="lazy">' +
         '<div class="pb"><span class="pt">' + s.time + "</span>" +
@@ -89,6 +89,15 @@
 
     var teal = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#0f6e8c";
     function byId(id) { return STOPS.filter(function (x) { return x.id === id; })[0]; }
+
+    // Numbered legend below the map (number ↔ name, always readable)
+    var legEl = document.getElementById("maplegend");
+    if (legEl) {
+      legEl.innerHTML = STOPS.map(function (s) {
+        return '<li><span class="lnum' + (/★/.test(s.time) ? " star" : "") + '">' + s.num + "</span>" +
+          '<a href="#" data-jump="' + s.id + '">' + s.name + "</a></li>";
+      }).join("");
+    }
 
     // Saturday Valley loop (solid line, in visiting order 3 -> 13)
     var order = ["tunnel-view", "bridalveil", "el-capitan", "chapel", "cooks-meadow", "lower-yosemite", "lodge", "mirror-lake", "sentinel", "ice-rink"];
