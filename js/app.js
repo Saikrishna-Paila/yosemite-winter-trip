@@ -132,6 +132,32 @@
 
     // Saturday route (BLUE) — home → pitstop → entrance → valley stops → hotel
     var satLine = L.polyline([W.home, W.oakdale, W.bigoakflat, ll("tunnel-view"), ll("bridalveil"), ll("el-capitan"), ll("lodge"), ll("cooks-meadow"), ll("lower-yosemite"), ll("chapel"), ll("sentinel"), ll("ice-rink"), W.hotel], { color: BLUE, weight: 4, opacity: .9 }).addTo(map);
+
+    // Distance + time label on each blue segment (4th field = valley leg, shown only when zoomed in)
+    var SAT_LEGS = [
+      [W.home, W.oakdale, "~88 mi · 1h30"],
+      [W.oakdale, W.bigoakflat, "~45 mi · 1h15"],
+      [W.bigoakflat, ll("tunnel-view"), "~24 mi · 50 min"],
+      [ll("tunnel-view"), ll("bridalveil"), "~2 mi · 6 min", 1],
+      [ll("bridalveil"), ll("el-capitan"), "~3 mi · 7 min", 1],
+      [ll("el-capitan"), ll("lodge"), "~3 mi · 8 min", 1],
+      [ll("lodge"), ll("cooks-meadow"), "~1 mi · 4 min", 1],
+      [ll("cooks-meadow"), ll("lower-yosemite"), "~0.5 mi · 3 min", 1],
+      [ll("lower-yosemite"), ll("chapel"), "~1.5 mi · 5 min", 1],
+      [ll("chapel"), ll("sentinel"), "~1 mi · 4 min", 1],
+      [ll("sentinel"), ll("ice-rink"), "~2 mi · 7 min", 1],
+      [ll("ice-rink"), W.hotel, "~45 mi · 1h20"]
+    ];
+    var satLblMajor = L.layerGroup(), satLblValley = L.layerGroup();
+    SAT_LEGS.forEach(function (lg) {
+      var mid = [(lg[0][0] + lg[1][0]) / 2, (lg[0][1] + lg[1][1]) / 2];
+      var mk = L.marker(mid, { icon: L.divIcon({ className: "", html: '<div class="seglbl">' + lg[2] + "</div>", iconSize: [1, 1] }), interactive: false, keyboard: false });
+      (lg[3] ? satLblValley : satLblMajor).addLayer(mk);
+    });
+    satLblMajor.addTo(map);
+    function updSegZoom() { if (map.getZoom() >= 12) { if (!map.hasLayer(satLblValley)) satLblValley.addTo(map); } else if (map.hasLayer(satLblValley)) { map.removeLayer(satLblValley); } }
+    map.on("zoomend", updSegZoom); setTimeout(updSegZoom, 120);
+
     // Sunday route (RED) — hotel → Valley → trek → home
     var sunLine = L.polyline([W.hotel, ll("tunnel-view"), ll("mirror-lake"), ll("vernal"), W.home], { color: RED, weight: 4, opacity: .9 }).addTo(map);
 
@@ -157,6 +183,7 @@
         var showSat = (day === "all" || day === "drive" || day === "sat"), showSun = (day === "all" || day === "sun");
         satLine.setStyle({ opacity: showSat ? .9 : 0 });
         sunLine.setStyle({ opacity: showSun ? .9 : 0 });
+        if (showSat) { satLblMajor.addTo(map); updSegZoom(); } else { map.removeLayer(satLblMajor); map.removeLayer(satLblValley); }
       });
     }
   }
