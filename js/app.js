@@ -104,9 +104,11 @@
     var pts = order.map(function (id) { var s = byId(id); return [s.lat, s.lng]; });
     var satLine = L.polyline(pts, { color: teal, weight: 4, opacity: .85 }).addTo(map);
 
-    // Approach drive (dashed line): Oakhurst -> South Entrance -> Tunnel View
-    var drivePts = ["oakhurst", "south-entrance", "tunnel-view"].map(function (id) { var s = byId(id); return [s.lat, s.lng]; });
-    var driveLine = L.polyline(drivePts, { color: teal, weight: 3, opacity: .55, dashArray: "4 9" }).addTo(map);
+    // Approach from home: west via Hwy 140 / Arch Rock → Tunnel View
+    var archRock = [37.6830, -119.7320];
+    var tvS = byId("tunnel-view");
+    var driveLine = L.polyline([archRock, [tvS.lat, tvS.lng]], { color: teal, weight: 3, opacity: .6, dashArray: "4 9" }).addTo(map);
+    driveLine.bindTooltip("← from home · Arch Rock (Hwy 140)", { permanent: true, direction: "center", className: "maplbl" });
 
     // Direction arrows along each route (needs the polylineDecorator plugin)
     var decSat = null, decDrive = null;
@@ -115,7 +117,7 @@
       decDrive = L.polylineDecorator(driveLine, { patterns: [{ offset: 16, repeat: 60, symbol: L.Symbol.arrowHead({ pixelSize: 10, polygon: true, pathOptions: { stroke: false, fillColor: teal, fillOpacity: .85 } }) }] }).addTo(map);
     }
 
-    map.fitBounds(satLine.getBounds().pad(0.3));
+    map.fitBounds(L.latLngBounds(satLine.getLatLngs().concat([archRock])).pad(0.2));
 
     // Filters
     var filterEl = document.getElementById("mapFilters");
@@ -151,9 +153,9 @@
       title: "Saturday Dec 26", tag: "Drive in · Tunnel View first · sunset",
       note: "Leave Fremont at 6 AM. Drive straight to Tunnel View as your first stop (the iconic welcome), then work down the Valley floor and finish at Sentinel Bridge for sunset.",
       items: [
-        { t: "6:00 AM", d: "<b>Depart Fremont</b>", s: "Hwy 99 S → Hwy 41 N through Oakhurst (past the hotel). Carry chains — Hwy 41 over Chinquapin is chain-prone.", dist: "~170 mi · ~4–4.5 hr" },
-        { t: "~8:30–9:00 AM", d: "<b>Coffee + breakfast + fuel</b>", s: "Madera / Oakhurst on Hwy 41 — last easy food and gas (no gas in the Valley).", dist: "fuel here" },
-        { t: "~10:45–11:00 AM", d: "<b>South Entrance ($35) → up to Tunnel View</b>", s: "Carry chains — they can be required any time.", jump: "south-entrance", dist: "arrive" },
+        { t: "6:00 AM", d: "<b>Depart Fremont</b>", s: "Hwy 99 → Hwy 140 (Merced → Mariposa → El Portal) to Arch Rock — the safest, ~1h-faster winter route in.", dist: "~155 mi · ~4 hr" },
+        { t: "~8:30–9:00 AM", d: "<b>Coffee + breakfast + fuel</b>", s: "Merced or Mariposa on Hwy 140 — last easy food and gas (no gas in the Valley).", dist: "fuel here" },
+        { t: "~10:45–11:00 AM", d: "<b>Arch Rock entrance ($35) → 15 min up to Tunnel View</b>", s: "Enter from the west, then drive up Wawona Rd to Tunnel View. Carry chains.", dist: "arrive" },
         { t: "~11:00–11:45 AM", d: "<b>① FIRST STOP — Tunnel View ☀️</b>", s: "The iconic welcome: El Capitan, Half Dome & Bridalveil in one frame. Midday light is still gorgeous and winter crowds are light.", jump: "tunnel-view", dist: "first stop" },
         { t: "~11:45 AM–12:15", d: "<b>Bridalveil Fall</b>", s: "Right below Tunnel View. 0.5 mi walk RT, icy — wear traction.", jump: "bridalveil", dist: "~2 mi · 6 min" },
         { t: "~12:15–1:15 PM", d: "<b>Lunch — Valley Lodge</b>", s: "Base Camp Eatery / Mountain Room, open year-round.", jump: "lodge", dist: "~5 mi · 12 min" },
@@ -161,7 +163,7 @@
         { t: "~2:00–3:00 PM", d: "<b>Cook's Meadow + Lower Yosemite Fall</b>", s: "Two flat easy loops — Yosemite Falls + Half Dome.", jump: "cooks-meadow", dist: "~2 mi · 6 min" },
         { t: "~3:00–3:45 PM", d: "<b>Chapel + Swinging Bridge</b>", s: "Short walk on Southside Dr.", jump: "chapel", dist: "~1 mi · 4 min" },
         { t: "~3:45–4:55 PM", d: "<b>Sentinel Bridge at sunset 📸</b>", s: "Half Dome reflection in the Merced — best in winter.", jump: "sentinel", dist: "~1.5 mi · 5 min" },
-        { t: "~5:00–6:15 PM", d: "<b>Drive to Hampton Inn, Oakhurst — check in</b>", s: "~1h down Hwy 41 (dark, drive slow). Dinner in Oakhurst. Optional: Curry Village ice rink first, but that means a later dark drive.", jump: "ice-rink", dist: "~1h to hotel" }
+        { t: "~5:00–6:20 PM", d: "<b>Drive to Hampton Inn, Oakhurst — check in</b>", s: "Up Wawona Rd past Tunnel View, over Chinquapin, down Hwy 41 to Oakhurst (~1h20, dark — drive slow). Dinner in Oakhurst. Optional: Curry Village ice rink first, but that means a later dark drive.", jump: "ice-rink", dist: "~1h20 to hotel" }
       ]
     },
     sun: {
