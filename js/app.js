@@ -277,28 +277,29 @@
     var jm = L.map("journeymap", { scrollWheelZoom: false });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 14, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(jm);
     var teal2 = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#0f6e8c";
-    var J = { fremont: [37.5205, -121.9340], madera: [36.9613, -120.0607], bigoakflat: [37.8017, -119.8730], archrock: [37.6830, -119.7320], south: [37.5109, -119.6333], oakhurst: [37.3277, -119.6457], tunnel: [37.7155, -119.6773] };
+    var J = { fremont: [37.5205, -121.9340], merced: [37.3022, -120.4830], mariposa: [37.4857, -119.9660], bigoakflat: [37.8017, -119.8730], archrock: [37.6830, -119.7320], south: [37.5109, -119.6333], oakhurst: [37.3277, -119.6457], tunnel: [37.7155, -119.6773] };
     function jmark(ll, emoji, label, dir) {
       L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="emj">' + emoji + "</div>", iconSize: [26, 26], iconAnchor: [13, 13] }) })
         .addTo(jm).bindTooltip(label, { permanent: true, direction: dir || "right", className: "maplbl" });
     }
     jmark(J.fremont, "🏠", "Fremont — start", "left");
-    jmark(J.bigoakflat, "🚪", "Big Oak Flat · Hwy 120 — ~3 hr (nearest)", "top");
-    jmark(J.archrock, "🚪", "Arch Rock · Hwy 140 — ~4 hr (safest road)", "right");
-    jmark(J.south, "🚪", "South Entrance · Hwy 41 — ~4.5 hr ★ OURS", "right");
-    jmark(J.oakhurst, "🏨", "Oakhurst — our hotel", "bottom");
-    jmark(J.tunnel, "📷", "Tunnel View / Valley", "top");
-    var jline = L.polyline([J.fremont, J.madera, J.oakhurst, J.south, J.tunnel], { color: teal2, weight: 4, opacity: .8, dashArray: "6 9" }).addTo(jm);
+    jmark(J.bigoakflat, "🚪", "Big Oak Flat · Hwy 120 — ~3 hr", "top");
+    jmark(J.archrock, "🚪", "★ Arch Rock · Hwy 140 — ~4 hr (OUR way in, safest)", "left");
+    jmark(J.south, "🚪", "South · Hwy 41 (used at night → hotel)", "right");
+    jmark(J.oakhurst, "🏨", "Oakhurst — our hotel (sleep)", "bottom");
+    jmark(J.tunnel, "📷", "Tunnel View → then the Valley", "top");
+    // Day-1 route: Fremont → Hwy 140 → Arch Rock → up to Tunnel View → down to Oakhurst
+    var jline = L.polyline([J.fremont, J.merced, J.mariposa, J.archrock, J.tunnel, J.oakhurst], { color: teal2, weight: 4, opacity: .85, dashArray: "6 9" }).addTo(jm);
     if (L.polylineDecorator && L.Symbol && L.Symbol.arrowHead) {
-      L.polylineDecorator(jline, { patterns: [{ offset: 20, repeat: 60, symbol: L.Symbol.arrowHead({ pixelSize: 11, polygon: true, pathOptions: { stroke: false, fillColor: teal2, fillOpacity: 1 } }) }] }).addTo(jm);
+      L.polylineDecorator(jline, { patterns: [{ offset: 18, repeat: 55, symbol: L.Symbol.arrowHead({ pixelSize: 11, polygon: true, pathOptions: { stroke: false, fillColor: teal2, fillOpacity: 1 } }) }] }).addTo(jm);
     }
     jm.fitBounds(jline.getBounds().pad(0.15));
   }
   var flowEl = document.getElementById("flow");
   if (flowEl) {
     var steps = [
-      { t: "🏠 Fremont 6 AM", c: "home" }, { t: "Oakhurst (pass through)", c: "hotel" }, { t: "Yosemite — Sat", c: "park" },
-      { t: "🏨 Oakhurst (sleep)", c: "hotel" }, { t: "Yosemite — Sun", c: "park" }, { t: "🏠 Home Sun PM", c: "home" }
+      { t: "🏠 Fremont 6 AM", c: "home" }, { t: "🚪 Arch Rock · Hwy 140", c: "park" }, { t: "📷 Tunnel View → Valley (Sat)", c: "park" },
+      { t: "🏨 Oakhurst (sleep)", c: "hotel" }, { t: "Valley (Sun)", c: "park" }, { t: "🏠 Home Sun PM", c: "home" }
     ];
     flowEl.innerHTML = steps.map(function (s, i) { return '<span class="step ' + s.c + '">' + s.t + "</span>" + (i < steps.length - 1 ? '<span class="arrow">→</span>' : ""); }).join("");
   }
