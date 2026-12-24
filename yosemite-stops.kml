@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+  <name>Yosemite Winter Run — Dec 2026</name>
+  <description>All stops for our 4-person winter weekend. Open in Google Maps or Apple Maps; works offline once saved.</description>
+  <Style id="stop"><IconStyle><color>ff8c6e0f</color><scale>1.1</scale></IconStyle></Style>
+  <Style id="route"><LineStyle><color>ff8c6e0f</color><width>4</width></LineStyle></Style>
+
+  <Placemark><name>Yosemite Southgate Hotel (base)</name><description>Oakhurst base — sleep here Fri, fuel up (no gas in the Valley).</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.6460,37.3344,0</coordinates></Point></Placemark>
+  <Placemark><name>South Entrance (Hwy 41)</name><description>Pay $35 entry here; chain controls most likely on this stretch.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.6333,37.5109,0</coordinates></Point></Placemark>
+  <Placemark><name>Tunnel View ★</name><description>Sat ~6:45-7:00 AM — first light. El Capitan, Half Dome, Bridalveil Fall.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.6773,37.7155,0</coordinates></Point></Placemark>
+  <Placemark><name>Bridalveil Fall</name><description>Sat ~7:45 AM — 0.5 mi walk RT, icy (wear traction).</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.6509,37.7166,0</coordinates></Point></Placemark>
+  <Placemark><name>El Capitan Meadow</name><description>Sat ~8:30 AM — roadside, morning light on El Cap.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.6200,37.7225,0</coordinates></Point></Placemark>
+  <Placemark><name>Yosemite Chapel &amp; Swinging Bridge</name><description>Sat ~9:15 AM — short walk, Southside Dr.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.5936,37.7389,0</coordinates></Point></Placemark>
+  <Placemark><name>Cook's Meadow Loop</name><description>Sat ~10:00 AM — flat 1-mi loop, Yosemite Falls + Half Dome.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.5905,37.7462,0</coordinates></Point></Placemark>
+  <Placemark><name>Lower Yosemite Fall</name><description>Sat ~11:00 AM — easy 1-mi loop walk.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.5967,37.7566,0</coordinates></Point></Placemark>
+  <Placemark><name>Yosemite Valley Lodge (lunch)</name><description>Sat ~12:00 PM — Base Camp Eatery / Mountain Room, open year-round.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.5987,37.7441,0</coordinates></Point></Placemark>
+  <Placemark><name>Mirror Lake</name><description>Sat ~1:00 PM — ~2-mi paved walk below Half Dome.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.5560,37.7497,0</coordinates></Point></Placemark>
+  <Placemark><name>Vernal Fall Footbridge (alt)</name><description>Sat ~1:00 PM — 1.6-mi climb RT, microspikes. Park at Curry Village.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.5490,37.7276,0</coordinates></Point></Placemark>
+  <Placemark><name>Sentinel Bridge (sunset) ★</name><description>Sat ~3:30-4:55 PM — Half Dome reflection in the Merced.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.5869,37.7449,0</coordinates></Point></Placemark>
+  <Placemark><name>Curry Village Ice Rink</name><description>Sat evening (optional) — skating with Half Dome view.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.5728,37.7380,0</coordinates></Point></Placemark>
+
+  <Placemark><name>Saturday route</name><styleUrl>#route</styleUrl><LineString><tessellate>1</tessellate><coordinates>
+    -119.6773,37.7155,0 -119.6509,37.7166,0 -119.6200,37.7225,0 -119.5936,37.7389,0 -119.5905,37.7462,0 -119.5967,37.7566,0 -119.5987,37.7441,0 -119.5560,37.7497,0 -119.5869,37.7449,0 -119.5728,37.7380,0
+  </coordinates></LineString></Placemark>
+</Document>
+</kml>

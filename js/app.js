@@ -250,59 +250,14 @@
   var upd = document.getElementById("updated");
   if (upd) upd.textContent = "This page is a planning guide — it does not pull live data. Always confirm through the official links above the morning you drive.";
 
-  /* ---------- Offline (service worker + tile prefetch) ---------- */
-  var saveBtn = document.getElementById("saveOffline");
-  var saveSub = document.getElementById("saveSub");
-  var prog = document.getElementById("offlineProg");
-  var progBar = document.getElementById("progBar");
-  var progTxt = document.getElementById("progTxt");
-
+  /* ---------- Clean up the old offline service worker (feature removed) ---------- */
   if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
-    });
-    try {
-      if (localStorage.getItem("yose-offline") === "done" && saveBtn) {
-        saveBtn.innerHTML = "✅ Saved for offline<small>Tap to refresh the saved copy</small>";
-      }
-    } catch (e) {}
-  } else if (saveBtn) {
-    saveBtn.disabled = true;
-    saveBtn.innerHTML = "Offline saving not supported<small>Use the Google Maps / NPS downloads below</small>";
-  }
-
-  if (saveBtn && "serviceWorker" in navigator) {
-    saveBtn.addEventListener("click", function () {
-      saveBtn.disabled = true;
-      saveBtn.innerHTML = "⏳ Saving… keep this page open<small>Downloading map tiles — stay on wifi</small>";
-      if (prog) prog.hidden = false;
-      navigator.serviceWorker.register("sw.js").then(function () {
-        return navigator.serviceWorker.ready;
-      }).then(function (reg) {
-        var target = reg.active || navigator.serviceWorker.controller;
-        if (!target) { throw new Error("no active worker"); }
-        var ch = new MessageChannel();
-        ch.port1.onmessage = function (ev) {
-          var d = ev.data || {};
-          if (d.type === "PREFETCH_PROGRESS") {
-            var pct = Math.round(d.done / d.total * 100);
-            if (progBar) progBar.style.width = pct + "%";
-            if (progTxt) progTxt.textContent = pct + "% (" + d.done + "/" + d.total + ")";
-          } else if (d.type === "PREFETCH_DONE") {
-            if (progBar) progBar.style.width = "100%";
-            if (progTxt) progTxt.textContent = "Done — " + d.total + " tiles saved";
-            saveBtn.disabled = false;
-            saveBtn.innerHTML = "✅ Saved for offline<small>You can open this with no signal now</small>";
-            try { localStorage.setItem("yose-offline", "done"); } catch (e) {}
-          }
-        };
-        target.postMessage({ type: "PREFETCH" }, [ch.port2]);
-      }).catch(function () {
-        saveBtn.disabled = false;
-        saveBtn.innerHTML = "⚠️ Couldn't save — try again on wifi<small>Or use the Google Maps / NPS downloads below</small>";
-        if (prog) prog.hidden = true;
-      });
-    });
+    navigator.serviceWorker.getRegistrations().then(function (regs) {
+      regs.forEach(function (r) { r.unregister(); });
+    }).catch(function () {});
+    if (window.caches && caches.keys) {
+      caches.keys().then(function (ks) { ks.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+    }
   }
 
   /* ---------- Theme toggle ---------- */
