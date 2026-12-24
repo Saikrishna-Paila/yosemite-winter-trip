@@ -131,7 +131,7 @@
     }
 
     // Saturday route (BLUE) — home → pitstop → entrance → valley stops → hotel
-    var satLine = L.polyline([W.home, W.oakdale, W.bigoakflat, ll("tunnel-view"), ll("bridalveil"), ll("el-capitan"), ll("lodge"), ll("cooks-meadow"), ll("lower-yosemite"), ll("chapel"), ll("sentinel"), W.hotel], { color: BLUE, weight: 4, opacity: .9 }).addTo(map);
+    var satLine = L.polyline([W.home, W.oakdale, W.bigoakflat, ll("tunnel-view"), ll("bridalveil"), ll("el-capitan"), ll("lodge"), ll("cooks-meadow"), ll("lower-yosemite"), ll("chapel"), ll("sentinel"), ll("ice-rink"), W.hotel], { color: BLUE, weight: 4, opacity: .9 }).addTo(map);
     // Sunday route (RED) — hotel → Valley → trek → home
     var sunLine = L.polyline([W.hotel, ll("tunnel-view"), ll("mirror-lake"), ll("vernal"), W.home], { color: RED, weight: 4, opacity: .9 }).addTo(map);
 
