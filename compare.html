@@ -24,6 +24,9 @@
   .emj{width:24px;height:24px;border-radius:50%;background:var(--surface);border:1px solid #fff;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 1px 4px rgba(0,0,0,.6)}
   .leaflet-tooltip.dlbl{background:#102027;color:#fff;border:1px solid #fff;border-radius:7px;font:700 .72rem/1 ui-monospace,monospace;padding:3px 7px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
   .leaflet-tooltip.dlbl::before{display:none}
+  a.card{text-decoration:none;color:inherit;display:block}
+  a.card:hover{border-color:var(--teal)}
+  .card .bk{margin-top:.55rem;font:600 .82rem/1 Inter,system-ui,sans-serif;color:var(--teal)}
   .legend{display:flex;flex-wrap:wrap;gap:.7rem;margin:.6rem 0;font-size:.8rem;color:var(--muted)}
   .legend span{display:inline-flex;align-items:center;gap:.35rem}
   .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
@@ -83,6 +86,11 @@ var hotels=[
  {name:"Hotel Charlotte",town:"Groveland · Hwy 120",color:"#8a63d2",lat:37.8375,lng:-120.2335,price:"~$140–190",fromHome:"~120 mi · ~2h45",toValley:"~1h40",pick:1,note:"Closest to Fremont"},
  {name:"Yosemite Westgate",town:"Buck Meadows · Hwy 120",color:"#8a63d2",lat:37.8140,lng:-120.0960,price:"~$120–180",fromHome:"~125 mi · ~2h50",toValley:"~1h20"}
 ];
+function bookLink(h){
+ if(h.name==="Cedar Lodge") return "https://www.booking.com/hotel/us/cedar-lodge.html?checkin=2026-12-26&checkout=2026-12-27&group_adults=4&no_rooms=1";
+ if(h.name==="Yosemite Southgate") return "https://www.airbnb.com/rooms/1247946657710638463?adults=4&check_in=2026-12-26&check_out=2026-12-27&guests=4";
+ return "https://www.booking.com/searchresults.html?ss="+encodeURIComponent(h.name+" "+h.town.split(" · ")[0])+"&checkin=2026-12-26&checkout=2026-12-27&group_adults=4&no_rooms=1";
+}
 var gas=[
  {name:"Gas — Oakhurst (Hwy 41)",lat:37.3290,lng:-119.6475},{name:"Gas — Mariposa (Hwy 140)",lat:37.4875,lng:-119.9695},
  {name:"Gas — El Portal (Yosemite View)",lat:37.6805,lng:-119.7725},{name:"Gas — Groveland (Hwy 120)",lat:37.8365,lng:-120.2310},
@@ -109,7 +117,7 @@ hotels.forEach(function(h){
    ? L.divIcon({className:'',html:'<div class="hp" style="background:'+h.color+'"><b>H</b></div>',iconSize:[28,28],iconAnchor:[14,26]})
    : L.divIcon({className:'',html:'<div class="hdot" style="background:'+h.color+'"></div>',iconSize:[15,15],iconAnchor:[8,8]});
  L.marker([h.lat,h.lng],{icon:icon}).bindTooltip(h.name+' — '+h.price,{direction:'top'})
-   .bindPopup('<b>'+h.name+'</b><br>'+h.town+'<br>'+h.price+'<br>→ Valley: '+h.toValley).addTo(L_hotels);
+   .bindPopup('<b>'+h.name+'</b><br>'+h.town+'<br>'+h.price+'<br>→ Valley: '+h.toValley+'<br><a href="'+bookLink(h)+'" target="_blank" rel="noopener" style="color:#0f6e8c;font-weight:700">Book / View →</a>').addTo(L_hotels);
  bounds.push([h.lat,h.lng]);
 });
 gas.forEach(function(g){ L.marker([g.lat,g.lng],{icon:L.divIcon({className:'',html:'<div class="emj">⛽</div>',iconSize:[24,24],iconAnchor:[12,12]})}).bindTooltip(g.name).addTo(L_gas); });
@@ -137,11 +145,12 @@ document.getElementById('filters').addEventListener('click',function(e){
 document.getElementById('cards').innerHTML=hotels.map(function(h){
  var tag = h.pick ? '<div class="pick">★ '+(h.live?'LIVE $ · ':'')+h.note+'</div>'
    : (h.live ? '<div class="pick" style="color:#e24d8f">✓ LIVE PRICE'+(h.note?' · '+h.note:'')+'</div>' : '');
- return '<div class="card" style="border-left-color:'+h.color+'">'+tag+
+ return '<a class="card" href="'+bookLink(h)+'" target="_blank" rel="noopener" style="border-left-color:'+h.color+'">'+tag+
  '<h3>'+h.name+'</h3><div class="tn">'+h.town+'</div>'+
  '<div class="row"><span>Price</span><b>'+h.price+'</b></div>'+
  '<div class="row"><span>From Fremont</span><b>'+h.fromHome+'</b></div>'+
- '<div class="row"><span>→ Valley</span><b>'+h.toValley+'</b></div></div>';
+ '<div class="row"><span>→ Valley</span><b>'+h.toValley+'</b></div>'+
+ '<div class="bk">Book / View →</div></a>';
 }).join('');
 </script>
 </body>
