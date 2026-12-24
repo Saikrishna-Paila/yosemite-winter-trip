@@ -105,10 +105,10 @@
     var satLine = L.polyline(pts, { color: teal, weight: 4, opacity: .85 }).addTo(map);
 
     // Approach from home: west via Hwy 140 / Arch Rock → Tunnel View
-    var archRock = [37.6830, -119.7320];
+    var bigOakFlat = [37.8017, -119.8730];
     var tvS = byId("tunnel-view");
-    var driveLine = L.polyline([archRock, [tvS.lat, tvS.lng]], { color: teal, weight: 3, opacity: .6, dashArray: "4 9" }).addTo(map);
-    driveLine.bindTooltip("← from home · Arch Rock (Hwy 140)", { permanent: true, direction: "center", className: "maplbl" });
+    var driveLine = L.polyline([bigOakFlat, [tvS.lat, tvS.lng]], { color: teal, weight: 3, opacity: .6, dashArray: "4 9" }).addTo(map);
+    driveLine.bindTooltip("← from home · Big Oak Flat (Hwy 120)", { permanent: true, direction: "center", className: "maplbl" });
 
     // Direction arrows along each route (needs the polylineDecorator plugin)
     var decSat = null, decDrive = null;
@@ -117,7 +117,7 @@
       decDrive = L.polylineDecorator(driveLine, { patterns: [{ offset: 16, repeat: 60, symbol: L.Symbol.arrowHead({ pixelSize: 10, polygon: true, pathOptions: { stroke: false, fillColor: teal, fillOpacity: .85 } }) }] }).addTo(map);
     }
 
-    map.fitBounds(L.latLngBounds(satLine.getLatLngs().concat([archRock])).pad(0.2));
+    map.fitBounds(L.latLngBounds(satLine.getLatLngs().concat([bigOakFlat])).pad(0.2));
 
     // Filters
     var filterEl = document.getElementById("mapFilters");
@@ -153,9 +153,9 @@
       title: "Saturday Dec 26", tag: "Drive in · Tunnel View first · sunset",
       note: "Leave Fremont at 6 AM. Drive straight to Tunnel View as your first stop (the iconic welcome), then work down the Valley floor and finish at Sentinel Bridge for sunset.",
       items: [
-        { t: "6:00 AM", d: "<b>Depart Fremont</b>", s: "Hwy 99 → Hwy 140 (Merced → Mariposa → El Portal) to Arch Rock — the safest, ~1h-faster winter route in.", dist: "~155 mi · ~4 hr" },
-        { t: "~8:30–9:00 AM", d: "<b>Coffee + breakfast + fuel</b>", s: "Merced or Mariposa on Hwy 140 — last easy food and gas (no gas in the Valley).", dist: "fuel here" },
-        { t: "~10:45–11:00 AM", d: "<b>Arch Rock entrance ($35) → 15 min up to Tunnel View</b>", s: "Enter from the west, then drive up Wawona Rd to Tunnel View. Carry chains.", dist: "arrive" },
+        { t: "6:00 AM", d: "<b>Depart Fremont</b>", s: "I-580 → I-205 → Hwy 120 E (Manteca → Oakdale → Groveland) to Big Oak Flat — the fastest way in. Carry chains (Priest Grade can be chain-controlled).", dist: "~165 mi · ~3h10" },
+        { t: "~7:45–8:30 AM", d: "<b>Coffee + breakfast + fuel</b>", s: "Oakdale on Hwy 120 — last easy food/gas town (also Groveland, closer to the park). No gas in the Valley.", dist: "fuel here" },
+        { t: "~9:50–10:15 AM", d: "<b>Big Oak Flat entrance ($35) → down to the Valley, up to Tunnel View</b>", s: "Enter from the NW. Carry chains — they can be required any time.", dist: "arrive ~9:50" },
         { t: "~11:00–11:45 AM", d: "<b>① FIRST STOP — Tunnel View ☀️</b>", s: "The iconic welcome: El Capitan, Half Dome & Bridalveil in one frame. Midday light is still gorgeous and winter crowds are light.", jump: "tunnel-view", dist: "first stop" },
         { t: "~11:45 AM–12:15", d: "<b>Bridalveil Fall</b>", s: "Right below Tunnel View. 0.5 mi walk RT, icy — wear traction.", jump: "bridalveil", dist: "~2 mi · 6 min" },
         { t: "~12:15–1:15 PM", d: "<b>Lunch — Valley Lodge</b>", s: "Base Camp Eatery / Mountain Room, open year-round.", jump: "lodge", dist: "~5 mi · 12 min" },
@@ -279,21 +279,21 @@
     var jm = L.map("journeymap", { scrollWheelZoom: false });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 14, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(jm);
     var teal2 = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#0f6e8c";
-    var J = { fremont: [37.5205, -121.9340], merced: [37.3022, -120.4830], mariposa: [37.4857, -119.9660], bigoakflat: [37.8017, -119.8730], archrock: [37.6830, -119.7320], south: [37.5109, -119.6333], oakhurst: [37.3277, -119.6457], tunnel: [37.7155, -119.6773] };
+    var J = { fremont: [37.5205, -121.9340], oakdale: [37.7666, -120.8470], groveland: [37.8375, -120.2335], bigoakflat: [37.8017, -119.8730], archrock: [37.6830, -119.7320], south: [37.5109, -119.6333], oakhurst: [37.3277, -119.6457], tunnel: [37.7155, -119.6773] };
     function jmark(ll, emoji, label, dir) {
       L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="emj">' + emoji + "</div>", iconSize: [26, 26], iconAnchor: [13, 13] }) })
         .addTo(jm).bindTooltip(label, { permanent: true, direction: dir || "right", className: "maplbl" });
     }
-    jmark(J.fremont, "🏠", "Fremont — start", "left");
-    jmark(J.bigoakflat, "🚪", "Big Oak Flat · Hwy 120 — ~3 hr", "top");
-    jmark(J.archrock, "🚪", "★ Arch Rock · Hwy 140 — ~4 hr (OUR way in, safest)", "left");
-    jmark(J.south, "🚪", "South · Hwy 41 (used at night → hotel)", "right");
-    jmark(J.oakhurst, "🏨", "Oakhurst — our hotel (sleep)", "bottom");
+    jmark(J.fremont, "🏠", "Fremont — start (6 AM)", "left");
+    jmark(J.oakdale, "⛽", "Oakdale — fuel + breakfast (Hwy 120)", "top");
+    jmark(J.groveland, "🍴", "Groveland — last food/gas before park", "top");
+    jmark(J.bigoakflat, "🚪", "★ Big Oak Flat · Hwy 120 — ~3 hr (OUR way, fastest)", "right");
+    jmark(J.archrock, "🚪", "Arch Rock · Hwy 140 — ~4 hr (snow backup)", "right");
+    jmark(J.south, "🚪", "South · Hwy 41 (hotel side / night)", "right");
     jmark(J.tunnel, "📷", "Tunnel View → then the Valley", "top");
-    jmark(J.merced, "⛽", "Fuel — Merced", "bottom");
-    jmark(J.mariposa, "🍳", "Breakfast — Mariposa", "bottom");
+    jmark(J.oakhurst, "🏨", "Oakhurst — our hotel (sleep)", "bottom");
     // Day-1 route: Fremont → Hwy 140 → Arch Rock → up to Tunnel View → down to Oakhurst
-    var jline = L.polyline([J.fremont, J.merced, J.mariposa, J.archrock, J.tunnel, J.oakhurst], { color: teal2, weight: 4, opacity: .85, dashArray: "6 9" }).addTo(jm);
+    var jline = L.polyline([J.fremont, J.oakdale, J.groveland, J.bigoakflat, J.tunnel, J.oakhurst], { color: teal2, weight: 4, opacity: .85, dashArray: "6 9" }).addTo(jm);
     if (L.polylineDecorator && L.Symbol && L.Symbol.arrowHead) {
       L.polylineDecorator(jline, { patterns: [{ offset: 18, repeat: 55, symbol: L.Symbol.arrowHead({ pixelSize: 11, polygon: true, pathOptions: { stroke: false, fillColor: teal2, fillOpacity: 1 } }) }] }).addTo(jm);
     }
@@ -302,7 +302,7 @@
   var flowEl = document.getElementById("flow");
   if (flowEl) {
     var steps = [
-      { t: "🏠 Fremont 6 AM", c: "home" }, { t: "🚪 Arch Rock · Hwy 140", c: "park" }, { t: "📷 Tunnel View → Valley (Sat)", c: "park" },
+      { t: "🏠 Fremont 6 AM", c: "home" }, { t: "⛽ Oakdale (food)", c: "hotel" }, { t: "🚪 Big Oak Flat · Hwy 120", c: "park" }, { t: "📷 Tunnel View → Valley (Sat)", c: "park" },
       { t: "🏨 Oakhurst (sleep)", c: "hotel" }, { t: "Valley (Sun)", c: "park" }, { t: "🏠 Home Sun PM", c: "home" }
     ];
     flowEl.innerHTML = steps.map(function (s, i) { return '<span class="step ' + s.c + '">' + s.t + "</span>" + (i < steps.length - 1 ? '<span class="arrow">→</span>' : ""); }).join("");
@@ -313,8 +313,8 @@
   if (ffEl) {
     var FLOW = [
       { day: "sat", n: "1", icon: "🏠", t: "Leave home — Fremont, 6:00 AM" },
-      { icon: "⛽", t: "Pitstop — fuel + breakfast (Merced / Mariposa, ~8:30 AM)" },
-      { n: "2", icon: "🚪", t: "Arch Rock entrance — $35 (west gate)" },
+      { icon: "⛽", t: "Pitstop — fuel + breakfast at Oakdale (Hwy 120, ~7:45 AM)" },
+      { n: "2", icon: "🚪", t: "Big Oak Flat entrance — $35 (Hwy 120, NW)" },
       { n: "3", icon: "📷", t: "Tunnel View — first park stop (~11 AM)" },
       { n: "4", icon: "💧", t: "Bridalveil Fall — 0.5 mi walk" },
       { n: "5", icon: "🏔️", t: "El Capitan Meadow" },
