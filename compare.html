@@ -74,12 +74,12 @@ var stops=[
 ];
 var dayEnd={name:"Sentinel Bridge — Sat sunset ends here",lat:37.7449,lng:-119.5869};
 var hotels=[
- {name:"Cedar Lodge",town:"El Portal · Hwy 140",color:"#2f9e6f",lat:37.6760,lng:-119.7780,price:"~$120–180",fromHome:"~175 mi · ~3h45",toValley:"~35 min",pick:1,note:"Closest to the Valley"},
+ {name:"Cedar Lodge",town:"El Portal · Hwy 140",color:"#2f9e6f",lat:37.6760,lng:-119.7780,price:"$247 (was $288)",fromHome:"~175 mi · ~3h45",toValley:"~35 min",pick:1,live:1,note:"Closest to the Valley · no breakfast listed"},
  {name:"Yosemite Bug",town:"Midpines · Hwy 140",color:"#2f9e6f",lat:37.5255,lng:-119.9205,price:"~$100–150",fromHome:"~150 mi · ~3h",toValley:"~50 min"},
  {name:"Mariposa Lodge",town:"Mariposa · Hwy 140",color:"#2f9e6f",lat:37.4857,lng:-119.9660,price:"~$80–120",fromHome:"~145 mi · ~2h50",toValley:"~1h10"},
  {name:"Mother Lode Lodge",town:"Mariposa · Hwy 140",color:"#2f9e6f",lat:37.4840,lng:-119.9690,price:"~$75–110",fromHome:"~145 mi · ~2h50",toValley:"~1h10"},
  {name:"Hampton Inn Oakhurst",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3310,lng:-119.6400,price:"$153 · breakfast",fromHome:"~170 mi · ~3h40",toValley:"~1h20",pick:1,live:1,bf:1,note:"BEST VALUE + breakfast · 8.8★ · pool"},
- {name:"Fairfield Inn & Suites",town:"Oakhurst · Hwy 41",color:"#e24d8f",lat:37.3345,lng:-119.6415,price:"$185 · breakfast",fromHome:"~170 mi · ~3h40",toValley:"~1h20",live:1,bf:1,note:"Hot breakfast · few rooms left"},
+ {name:"Fairfield Inn & Suites",town:"Oakhurst · Hwy 41 · by Marriott",color:"#e24d8f",lat:37.3345,lng:-119.6415,price:"$185 · breakfast",fromHome:"~170 mi · ~3h40",toValley:"~1h20",pick:1,live:1,bf:1,note:"Marriott · hot breakfast · few rooms left"},
  {name:"Yosemite Southgate",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3380,lng:-119.6450,price:"$202 fully refundable",fromHome:"~170 mi · ~3h40",toValley:"~1h20",live:1,note:"Pool + spa · 3.5★ · no breakfast"},
  {name:"Oakhurst Lodge",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3265,lng:-119.6505,price:"~$110–160",fromHome:"~170 mi · ~3h40",toValley:"~1h20"},
  {name:"Yosemite Sierra Inn",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3235,lng:-119.6470,price:"~$100–150",fromHome:"~170 mi · ~3h40",toValley:"~1h20"}
@@ -125,7 +125,7 @@ food.forEach(function(f){ L.marker([f.lat,f.lng],{icon:L.divIcon({className:'',h
 hotels.forEach(function(h){
  if(!h.pick) return;
  L.polyline([[dayEnd.lat,dayEnd.lng],[h.lat,h.lng]],{color:h.color,weight:3,opacity:.75,dashArray:'5 8'})
-  .bindTooltip(h.toValley,{permanent:true,direction:'center',className:'dlbl'})
+  .bindTooltip(h.name.split(' ')[0]+' '+h.toValley,{permanent:true,direction:'center',className:'dlbl'})
   .addTo(L_hotels);
 });
 
