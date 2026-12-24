@@ -70,10 +70,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 var stops=[
- {n:3,name:"Tunnel View",lat:37.7155,lng:-119.6773},{n:4,name:"Bridalveil Fall",lat:37.7166,lng:-119.6509},
- {n:5,name:"El Capitan Meadow",lat:37.7225,lng:-119.6200},{n:6,name:"Chapel",lat:37.7389,lng:-119.5936},
- {n:7,name:"Cook's Meadow",lat:37.7462,lng:-119.5905},{n:8,name:"Lower Yosemite Fall",lat:37.7566,lng:-119.5967},
- {n:9,name:"Valley Lodge",lat:37.7441,lng:-119.5987},{n:10,name:"Mirror Lake",lat:37.7497,lng:-119.5560}
+ {n:3,name:"Tunnel View",lat:37.7155,lng:-119.6773,img:"tunnel-view.jpg"},{n:4,name:"Bridalveil Fall",lat:37.7166,lng:-119.6509,img:"bridalveil.jpg"},
+ {n:5,name:"El Capitan Meadow",lat:37.7225,lng:-119.6200,img:"el-capitan.jpg"},{n:6,name:"Chapel",lat:37.7389,lng:-119.5936,img:"chapel.jpg"},
+ {n:7,name:"Cook's Meadow",lat:37.7462,lng:-119.5905,img:"yosemite-falls.jpg"},{n:8,name:"Lower Yosemite Fall",lat:37.7566,lng:-119.5967,img:"lower-yosemite-fall.jpg"},
+ {n:9,name:"Valley Lodge",lat:37.7441,lng:-119.5987,img:"valley-winter.jpg"},{n:10,name:"Mirror Lake",lat:37.7497,lng:-119.5560,img:"mirror-lake.jpg"}
 ];
 var dayEnd={name:"Sentinel Bridge — Sat sunset ends here",lat:37.7449,lng:-119.5869};
 var hotels=[
@@ -84,6 +84,7 @@ var hotels=[
  {name:"Oakhurst Lodge",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3265,lng:-119.6505,price:"~$110–160",fromHome:"~170 mi · ~3h40",toValley:"~1h20"},
  {name:"Yosemite Sierra Inn",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3235,lng:-119.6470,price:"~$100–150",fromHome:"~170 mi · ~3h40",toValley:"~1h20"}
 ];
+function placeLink(name){ return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(name.replace(/^Gas — /,"gas station ")); }
 function bookLink(h){
  if(h.name==="Cedar Lodge") return "https://www.booking.com/hotel/us/cedar-lodge.html?checkin=2026-12-26&checkout=2026-12-27&group_adults=4&no_rooms=1";
  if(h.name==="Yosemite Southgate") return "https://www.airbnb.com/rooms/1247946657710638463?adults=4&check_in=2026-12-26&check_out=2026-12-27&guests=4";
@@ -107,7 +108,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:16,attribu
 var L_stops=L.layerGroup(),L_hotels=L.layerGroup(),L_gas=L.layerGroup(),L_food=L.layerGroup();
 var bounds=[];
 
-stops.forEach(function(s){ L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',html:'<div class="np">'+s.n+'</div>',iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip(s.n+'. '+s.name).addTo(L_stops); bounds.push([s.lat,s.lng]); });
+stops.forEach(function(s){ L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',html:'<div class="np">'+s.n+'</div>',iconSize:[16,16],iconAnchor:[8,8]})}).bindTooltip(s.n+'. '+s.name).bindPopup('<img src="images/'+s.img+'" alt="'+s.name+'" style="width:210px;height:116px;object-fit:cover;border-radius:10px 10px 0 0;display:block"><div style="padding:6px 2px 2px;font-weight:600;font-family:Inter,sans-serif">'+s.n+'. '+s.name+'</div>').addTo(L_stops); bounds.push([s.lat,s.lng]); });
 L.marker([dayEnd.lat,dayEnd.lng],{icon:L.divIcon({className:'',html:'<div class="end"></div>',iconSize:[22,22],iconAnchor:[11,11]})}).bindTooltip('⭐ '+dayEnd.name).addTo(L_stops); bounds.push([dayEnd.lat,dayEnd.lng]);
 
 hotels.forEach(function(h){
@@ -120,8 +121,8 @@ hotels.forEach(function(h){
    .bindPopup('<b>'+h.name+'</b><br>'+h.town+'<br>'+h.price+'<br>→ Valley: '+h.toValley+'<br><a href="'+bookLink(h)+'" target="_blank" rel="noopener" style="color:#0f6e8c;font-weight:700">Book / View →</a>').addTo(L_hotels);
  bounds.push([h.lat,h.lng]);
 });
-gas.forEach(function(g){ L.marker([g.lat,g.lng],{icon:L.divIcon({className:'',html:'<div class="emj">⛽</div>',iconSize:[24,24],iconAnchor:[12,12]})}).bindTooltip(g.name).addTo(L_gas); });
-food.forEach(function(f){ L.marker([f.lat,f.lng],{icon:L.divIcon({className:'',html:'<div class="emj">🍴</div>',iconSize:[24,24],iconAnchor:[12,12]})}).bindTooltip(f.name).addTo(L_food); });
+gas.forEach(function(g){ L.marker([g.lat,g.lng],{icon:L.divIcon({className:'',html:'<div class="emj">⛽</div>',iconSize:[24,24],iconAnchor:[12,12]})}).bindTooltip(g.name).bindPopup('<b>'+g.name+'</b><br><a href="'+placeLink(g.name)+'" target="_blank" rel="noopener" style="color:#0f6e8c;font-weight:700">Open in Google Maps →</a>').addTo(L_gas); });
+food.forEach(function(f){ L.marker([f.lat,f.lng],{icon:L.divIcon({className:'',html:'<div class="emj">🍴</div>',iconSize:[24,24],iconAnchor:[12,12]})}).bindTooltip(f.name).bindPopup('<b>'+f.name+'</b><br><a href="'+placeLink(f.name)+'" target="_blank" rel="noopener" style="color:#0f6e8c;font-weight:700">Open in Google Maps →</a>').addTo(L_food); });
 
 // dashed line + distance label from day-end to each main pick (drive back after sunset)
 // two labeled distance lines: El Portal (Hwy 140) and the Oakhurst cluster (Hwy 41)
