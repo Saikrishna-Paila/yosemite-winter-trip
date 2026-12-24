@@ -62,85 +62,91 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
-    var ICONS = { "tunnel-view": "📷", "bridalveil": "💧", "el-capitan": "🏔️", "chapel": "⛪", "cooks-meadow": "🌲", "lower-yosemite": "💦", "lodge": "🍴", "mirror-lake": "🪞", "vernal": "🥾", "sentinel": "📸", "ice-rink": "⛸️" };
-    function pin(em, star) {
-      return L.divIcon({
-        className: "",
-        html: '<div class="emj' + (star ? " star" : "") + '">' + em + "</div>",
-        iconSize: [28, 28], iconAnchor: [14, 14]
-      });
-    }
+    var BLUE = "#2f6fe0", RED = "#e23b3b";  // Saturday = blue, Sunday = red
+    function byId(id) { return STOPS.filter(function (x) { return x.id === id; })[0]; }
+    function ll(id) { var s = byId(id); return [s.lat, s.lng]; }
+    var bounds = [];
 
-    var nCount = 0;
-    STOPS.forEach(function (s) {
-      if (s.wp) { s.num = null; return; }  // skip waypoints (hotel / south entrance) on the valley map
-      nCount++;
-      s.num = nCount;
-      var star = /★/.test(s.time);
-      var em = ICONS[s.id] || "📍";
-      var m = L.marker([s.lat, s.lng], { icon: pin(em, star) }).addTo(map);
-      m.bindTooltip(nCount + ". " + em + " " + s.name, { direction: "top", offset: [0, -14], className: "maplbl" });
-      var html =
-        '<div class="pop"><img src="' + imgPath(s) + '" alt="' + s.name + '" loading="lazy">' +
-        '<div class="pb"><span class="pt">' + s.time + "</span>" +
-        "<h4>" + nCount + ". " + em + " " + s.name + "</h4><p>" + s.blurb + "</p>" +
-        '<div class="plinks"><a href="' + gmaps(s) + '" target="_blank" rel="noopener">Google Maps</a>' +
-        '<a href="' + amaps(s) + '" target="_blank" rel="noopener">Apple Maps</a></div></div></div>';
-      m.bindPopup(html);
-      m._days = s.days;
-      markers[s.id] = m;
+    // Waypoint LOGOS (home, pitstop, entrance, hotel) — icons, not numbered
+    var W = { home: [37.5205, -121.9340], oakdale: [37.7666, -120.8470], bigoakflat: [37.8017, -119.8730], hotel: [37.3344, -119.6460] };
+    [
+      { ll: W.home, em: "🏠", name: "Home — Fremont (leave 6 AM)" },
+      { ll: W.oakdale, em: "⛽", name: "Pitstop — Oakdale (fuel + breakfast)" },
+      { ll: W.bigoakflat, em: "🚪", name: "Big Oak Flat entrance ($35)" },
+      { ll: W.hotel, em: "🏨", name: "Hampton Inn, Oakhurst (sleep)" }
+    ].forEach(function (w) {
+      L.marker(w.ll, { icon: L.divIcon({ className: "", html: '<div class="emj">' + w.em + "</div>", iconSize: [28, 28], iconAnchor: [14, 14] }) })
+        .addTo(map).bindTooltip(w.name, { direction: "top", className: "maplbl" });
+      bounds.push(w.ll);
     });
 
-    var teal = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#0f6e8c";
-    function byId(id) { return STOPS.filter(function (x) { return x.id === id; })[0]; }
+    // Numbered Yosemite stops — BLUE = Saturday, RED = Sunday
+    var VALLEY = [
+      { id: "tunnel-view", n: 1, day: "sat", star: true },
+      { id: "bridalveil", n: 2, day: "sat", walk: true },
+      { id: "el-capitan", n: 3, day: "sat" },
+      { id: "lodge", n: 4, day: "sat" },
+      { id: "cooks-meadow", n: 5, day: "sat", walk: true },
+      { id: "lower-yosemite", n: 6, day: "sat", walk: true },
+      { id: "chapel", n: 7, day: "sat" },
+      { id: "sentinel", n: 8, day: "sat", star: true },
+      { id: "ice-rink", n: 9, day: "sat" },
+      { id: "mirror-lake", n: 10, day: "sun", walk: true },
+      { id: "vernal", n: 11, day: "sun", walk: true }
+    ];
+    function numIcon(n, color, star) {
+      return L.divIcon({ className: "", html: '<div class="np" style="background:' + color + ';border-color:#fff;' + (star ? "box-shadow:0 0 0 3px " + color + "66,0 1px 4px rgba(0,0,0,.5);width:32px;height:32px;" : "") + '">' + n + "</div>", iconSize: star ? [32, 32] : [28, 28], iconAnchor: star ? [16, 16] : [14, 14] });
+    }
+    VALLEY.forEach(function (v) {
+      var s = byId(v.id); if (!s) return;
+      s.num = v.n;
+      var color = v.day === "sun" ? RED : BLUE;
+      var m = L.marker([s.lat, s.lng], { icon: numIcon(v.n, color, v.star) }).addTo(map);
+      m.bindTooltip(v.n + ". " + s.name + (v.walk ? " 🥾" : ""), { direction: "top", offset: [0, -14], className: "maplbl" });
+      m.bindPopup('<div class="pop"><img src="' + imgPath(s) + '" alt="' + s.name + '" loading="lazy"><div class="pb"><span class="pt">' + s.time + '</span><h4>' + v.n + ". " + s.name + '</h4><p>' + s.blurb + '</p><div class="plinks"><a href="' + gmaps(s) + '" target="_blank" rel="noopener">Google Maps</a><a href="' + amaps(s) + '" target="_blank" rel="noopener">Apple Maps</a></div></div></div>');
+      m._day = v.day;
+      markers[s.id] = m;
+      bounds.push([s.lat, s.lng]);
+      if (v.walk) { L.polyline([[s.lat, s.lng], [s.lat + 0.004, s.lng + 0.004]], { color: color, weight: 2, opacity: .85, dashArray: "2 5" }).addTo(map); }
+    });
 
-    // Numbered legend below the map (number ↔ name, always readable)
+    // Legend — numbered, blue = Sat / red = Sun, 🥾 = walk
     var legEl = document.getElementById("maplegend");
     if (legEl) {
-      legEl.innerHTML = STOPS.filter(function (s) { return !s.wp; }).map(function (s) {
-        return '<li><span class="lnum' + (/★/.test(s.time) ? " star" : "") + '">' + s.num + "</span>" +
-          '<a href="#" data-jump="' + s.id + '">' + (ICONS[s.id] || "") + " " + s.name + "</a></li>";
+      legEl.innerHTML = VALLEY.map(function (v) {
+        var s = byId(v.id), color = v.day === "sun" ? RED : BLUE;
+        return '<li><span class="lnum" style="background:' + color + '">' + v.n + "</span>" +
+          '<a href="#" data-jump="' + v.id + '">' + s.name + (v.walk ? " 🥾" : "") + (v.day === "sun" ? " · Sun" : "") + "</a></li>";
       }).join("");
     }
 
-    // Saturday Valley loop (solid line, in visiting order 3 -> 13)
-    var order = ["tunnel-view", "bridalveil", "el-capitan", "chapel", "cooks-meadow", "lower-yosemite", "lodge", "mirror-lake", "sentinel", "ice-rink"];
-    var pts = order.map(function (id) { var s = byId(id); return [s.lat, s.lng]; });
-    var satLine = L.polyline(pts, { color: teal, weight: 4, opacity: .85 }).addTo(map);
+    // Saturday route (BLUE) — home → pitstop → entrance → valley stops → hotel
+    var satLine = L.polyline([W.home, W.oakdale, W.bigoakflat, ll("tunnel-view"), ll("bridalveil"), ll("el-capitan"), ll("lodge"), ll("cooks-meadow"), ll("lower-yosemite"), ll("chapel"), ll("sentinel"), W.hotel], { color: BLUE, weight: 4, opacity: .9 }).addTo(map);
+    // Sunday route (RED) — hotel → Valley → trek → home
+    var sunLine = L.polyline([W.hotel, ll("tunnel-view"), ll("mirror-lake"), ll("vernal"), W.home], { color: RED, weight: 4, opacity: .9 }).addTo(map);
 
-    // Approach from home: west via Hwy 140 / Arch Rock → Tunnel View
-    var bigOakFlat = [37.8017, -119.8730];
-    var tvS = byId("tunnel-view");
-    var driveLine = L.polyline([bigOakFlat, [tvS.lat, tvS.lng]], { color: teal, weight: 3, opacity: .6, dashArray: "4 9" }).addTo(map);
-    driveLine.bindTooltip("← from home · Big Oak Flat (Hwy 120)", { permanent: true, direction: "center", className: "maplbl" });
-
-    // Direction arrows along each route (needs the polylineDecorator plugin)
-    var decSat = null, decDrive = null;
     if (L.polylineDecorator && L.Symbol && L.Symbol.arrowHead) {
-      decSat = L.polylineDecorator(satLine, { patterns: [{ offset: 22, repeat: 70, symbol: L.Symbol.arrowHead({ pixelSize: 12, polygon: true, pathOptions: { stroke: false, fillColor: teal, fillOpacity: 1 } }) }] }).addTo(map);
-      decDrive = L.polylineDecorator(driveLine, { patterns: [{ offset: 16, repeat: 60, symbol: L.Symbol.arrowHead({ pixelSize: 10, polygon: true, pathOptions: { stroke: false, fillColor: teal, fillOpacity: .85 } }) }] }).addTo(map);
+      L.polylineDecorator(satLine, { patterns: [{ offset: 18, repeat: 60, symbol: L.Symbol.arrowHead({ pixelSize: 11, polygon: true, pathOptions: { stroke: false, fillColor: BLUE, fillOpacity: 1 } }) }] }).addTo(map);
+      L.polylineDecorator(sunLine, { patterns: [{ offset: 18, repeat: 60, symbol: L.Symbol.arrowHead({ pixelSize: 11, polygon: true, pathOptions: { stroke: false, fillColor: RED, fillOpacity: 1 } }) }] }).addTo(map);
     }
 
-    map.fitBounds(L.latLngBounds(satLine.getLatLngs().concat([bigOakFlat])).pad(0.2));
+    map.fitBounds(L.latLngBounds(bounds).pad(0.12));
 
-    // Filters
+    // Filters (All / Sat / Sun)
     var filterEl = document.getElementById("mapFilters");
     if (filterEl) {
       filterEl.addEventListener("click", function (e) {
         var btn = e.target.closest("button"); if (!btn) return;
         var day = btn.getAttribute("data-day");
         filterEl.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
-        STOPS.forEach(function (s) {
-          var m = markers[s.id];
-          if (!m) return;
-          var show = day === "all" || s.days.indexOf(day) > -1;
+        VALLEY.forEach(function (v) {
+          var m = markers[v.id]; if (!m) return;
+          var show = (day === "all" || day === "drive" || v.day === day);
           if (show) { m.addTo(map); } else { map.removeLayer(m); }
         });
-        var showDrive = (day === "all" || day === "drive"), showSat = (day === "all" || day === "sat");
-        driveLine.setStyle({ opacity: showDrive ? .55 : 0 });
-        satLine.setStyle({ opacity: showSat ? .85 : 0 });
-        if (decSat) { showSat ? map.addLayer(decSat) : map.removeLayer(decSat); }
-        if (decDrive) { showDrive ? map.addLayer(decDrive) : map.removeLayer(decDrive); }
+        var showSat = (day === "all" || day === "drive" || day === "sat"), showSun = (day === "all" || day === "sun");
+        satLine.setStyle({ opacity: showSat ? .9 : 0 });
+        sunLine.setStyle({ opacity: showSun ? .9 : 0 });
       });
     }
   }
@@ -313,35 +319,6 @@
     flowEl.innerHTML = steps.map(function (s, i) { return '<span class="step ' + s.c + '">' + s.t + "</span>" + (i < steps.length - 1 ? '<span class="arrow">→</span>' : ""); }).join("");
   }
 
-  /* ---------- Full flow list (below the first map) ---------- */
-  var ffEl = document.getElementById("fullflow");
-  if (ffEl) {
-    var FLOW = [
-      { day: "sat", n: "1", icon: "🏠", t: "Leave home — Fremont, 6:00 AM" },
-      { icon: "⛽", t: "Pitstop — fuel + breakfast at Oakdale (Hwy 120, ~7:45 AM)" },
-      { n: "2", icon: "🚪", t: "Big Oak Flat entrance — $35 (Hwy 120, NW)" },
-      { n: "3", icon: "📷", t: "Tunnel View — first park stop (~11 AM)" },
-      { n: "4", icon: "💧", t: "Bridalveil Fall — 0.5 mi walk" },
-      { n: "5", icon: "🏔️", t: "El Capitan Meadow" },
-      { n: "6", icon: "🍴", t: "Lunch — Yosemite Valley Lodge" },
-      { n: "7", icon: "🌲", t: "Cook's Meadow + Lower Yosemite Fall — 1 mi loops" },
-      { n: "8", icon: "⛪", t: "Chapel + Swinging Bridge" },
-      { n: "9", icon: "📸", t: "Sentinel Bridge — SUNSET (~4:55 PM)" },
-      { n: "10", icon: "🏨", t: "Hampton Inn, Oakhurst (~1h20) — check in, dinner" },
-      { day: "sun", n: "11", icon: "🥞", t: "Breakfast at hotel + check out (~8:15 AM)" },
-      { n: "12", icon: "🚪", t: "Back up Hwy 41 → into the Valley" },
-      { n: "13", icon: "🥾", t: "TREK — Vernal Fall footbridge (1.6 mi) or Mirror Lake (2 mi)", trek: true },
-      { n: "14", icon: "🏠", t: "Drive home — Fremont by ~5–6 PM" }
-    ];
-    var curDay = "", out = "";
-    FLOW.forEach(function (f) {
-      if (f.day && f.day !== curDay) { curDay = f.day; out += '<li class="daydiv">' + (f.day === "sat" ? "Saturday Dec 26" : "Sunday Dec 27") + "</li>"; }
-      var cls = (curDay === "sun" ? "sun " : "") + (f.trek ? "trek" : "");
-      var dot = f.n ? '<span class="fi num">' + f.n + "</span>" : '<span class="fi">•</span>';
-      out += '<li class="' + cls.trim() + '">' + dot + '<span class="ft">' + f.icon + " " + f.t + "</span></li>";
-    });
-    ffEl.innerHTML = out;
-  }
 
   /* ---------- Theme toggle ---------- */
   var root = document.documentElement, tb = document.getElementById("themeBtn");
