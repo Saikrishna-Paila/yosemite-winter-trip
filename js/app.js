@@ -110,6 +110,15 @@
       if (v.walk) { L.polyline([[s.lat, s.lng], [s.lat + 0.004, s.lng + 0.004]], { color: color, weight: 2, opacity: .85, dashArray: "2 5" }).addTo(map); }
     });
 
+    // Mariposa Grove — OPTIONAL winter snowshoe (grove road + shuttle closed; ~4 mi round trip on foot)
+    var mgLL = [37.5145, -119.6005];
+    var mgM = L.marker(mgLL, { icon: L.divIcon({ className: "", html: '<div class="emj opt">🌲</div>', iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(map);
+    mgM.bindTooltip("🌲 Mariposa Grove (optional · ~4 mi snowshoe)", { direction: "top", className: "maplbl" });
+    mgM.bindPopup('<div class="pop"><div class="pb"><span class="pt">Optional · Sunday swap</span><h4>🌲 Mariposa Grove of Giant Sequoias</h4><p>Right at the South Entrance on Hwy 41. In winter the grove road &amp; shuttle are closed, so it\'s reachable on foot only: ~2 mi each way (~4 mi round trip, ~500 ft). Do this <b>instead of</b> the Valley trek if weather &amp; energy allow. Glacier Point &amp; Sentinel Dome are closed all winter.</p></div></div>');
+    markers["mariposa"] = mgM;
+    bounds.push(mgLL);
+    L.polyline([mgLL, [mgLL[0] + 0.004, mgLL[1] + 0.004]], { color: RED, weight: 2, opacity: .85, dashArray: "2 5" }).addTo(map);
+
     // Legend — numbered, blue = Sat / red = Sun, 🥾 = walk
     var legEl = document.getElementById("maplegend");
     if (legEl) {
@@ -117,7 +126,8 @@
         var s = byId(v.id), color = v.day === "sun" ? RED : BLUE;
         return '<li><span class="lnum" style="background:' + color + '">' + v.n + "</span>" +
           '<a href="#" data-jump="' + v.id + '">' + s.name + (v.walk ? " 🥾" : "") + (v.day === "sun" ? " · Sun" : "") + "</a></li>";
-      }).join("");
+      }).join("") +
+        '<li><span class="lnum opt">🌲</span><a href="#" data-jump="mariposa">Mariposa Grove · optional snowshoe (Sun)</a></li>';
     }
 
     // Saturday route (BLUE) — home → pitstop → entrance → valley stops → hotel
@@ -186,6 +196,7 @@
         { t: "~8:15–9:45 AM", d: "<b>Drive back into the Valley</b>", s: "Up Hwy 41 over Chinquapin — ~1h to Tunnel View, ~1h20 to the Valley floor. Carry chains.", jump: "tunnel-view", dist: "~1h–1h20" },
         { t: "~9:45–10:15 AM", d: "<b>Second Tunnel View (optional)</b>", s: "Morning light — a different look from Saturday. Quick stop on the way in.", jump: "tunnel-view", walk: "no walk · viewpoint" },
         { t: "~10:15 AM–12:30 PM", d: "<b>⑩ / ⑪ TREK — pick one</b>", s: "Mirror Lake (easy) or the Vernal Fall footbridge (the real hike). Be off the trail by ~12:30 so you can drive home.", jump: "mirror-lake", walk: "⑩ Mirror Lake 2 mi RT · flat, easy  —or—  ⑪ Vernal footbridge 1.6 mi RT · 400 ft · moderate · microspikes" },
+        { t: "Optional swap", d: "<b>🌲 Mariposa Grove — instead of the Valley trek</b>", s: "Giant sequoias right at the South Entrance on Hwy 41 (~25 min from the hotel, on the way in). Winter: grove road + shuttle closed, so it's a snowshoe/hike. Do this OR the Valley trek — not both. (Glacier Point &amp; Sentinel Dome stay closed all winter.)", jump: "mariposa", walk: "~4 mi round trip · ~2.5–3 hr · 500 ft · snowshoe" },
         { t: "~12:30–1:30 PM", d: "<b>Leave the park</b>", s: "Fuel in Oakhurst / Oakdale on the way out (no gas in the Valley).", dist: "~170 mi home" },
         { t: "~5:00–6:00 PM", d: "<b>Home in Fremont</b>", s: "Easy evening, ready for Monday's meeting.", dist: "~4–4.5 hr drive" }
       ]
