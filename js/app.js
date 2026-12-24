@@ -162,31 +162,32 @@
   var DAYS = {
     sat: {
       title: "Saturday Dec 26", tag: "Drive in · Tunnel View first · sunset",
-      note: "Leave Fremont at 6 AM. Drive straight to Tunnel View as your first stop (the iconic welcome), then work down the Valley floor and finish at Sentinel Bridge for sunset.",
+      note: "Leave Fremont at 6 AM via Hwy 120, enter at Big Oak Flat, drive straight up to Tunnel View, then work down the Valley floor and finish at Sentinel Bridge for sunset.",
       items: [
-        { t: "6:00 AM", d: "<b>Depart Fremont</b>", s: "I-580 → I-205 → Hwy 120 E (Manteca → Oakdale → Groveland) to Big Oak Flat — the fastest way in. Carry chains (Priest Grade can be chain-controlled).", dist: "~165 mi · ~3h10" },
-        { t: "~7:45–8:30 AM", d: "<b>Coffee + breakfast + fuel</b>", s: "Oakdale on Hwy 120 — last easy food/gas town (also Groveland, closer to the park). No gas in the Valley.", dist: "fuel here" },
-        { t: "~9:50–10:15 AM", d: "<b>Big Oak Flat entrance ($35) → down to the Valley, up to Tunnel View</b>", s: "Enter from the NW. Carry chains — they can be required any time.", dist: "arrive ~9:50" },
-        { t: "~11:00–11:45 AM", d: "<b>① FIRST STOP — Tunnel View ☀️</b>", s: "The iconic welcome: El Capitan, Half Dome & Bridalveil in one frame. Midday light is still gorgeous and winter crowds are light.", jump: "tunnel-view", dist: "first stop" },
-        { t: "~11:45 AM–12:15", d: "<b>Bridalveil Fall</b>", s: "Right below Tunnel View. 0.5 mi walk RT, icy — wear traction.", jump: "bridalveil", dist: "~2 mi · 6 min" },
-        { t: "~12:15–1:15 PM", d: "<b>Lunch — Valley Lodge</b>", s: "Base Camp Eatery / Mountain Room, open year-round.", jump: "lodge", dist: "~5 mi · 12 min" },
-        { t: "~1:15–2:00 PM", d: "<b>El Capitan Meadow</b>", s: "Roadside — the 3,000 ft face of El Cap.", jump: "el-capitan", dist: "~3 mi · 8 min" },
-        { t: "~2:00–3:00 PM", d: "<b>Cook's Meadow + Lower Yosemite Fall</b>", s: "Two flat easy loops — Yosemite Falls + Half Dome.", jump: "cooks-meadow", dist: "~2 mi · 6 min" },
-        { t: "~3:00–3:45 PM", d: "<b>Chapel + Swinging Bridge</b>", s: "Short walk on Southside Dr.", jump: "chapel", dist: "~1 mi · 4 min" },
-        { t: "~3:45–4:55 PM", d: "<b>Sentinel Bridge at sunset 📸</b>", s: "Half Dome reflection in the Merced — best in winter.", jump: "sentinel", dist: "~1.5 mi · 5 min" },
-        { t: "~5:00–6:20 PM", d: "<b>Drive to Hampton Inn, Oakhurst — check in</b>", s: "Up Wawona Rd past Tunnel View, over Chinquapin, down Hwy 41 to Oakhurst (~1h20, dark — drive slow). Dinner in Oakhurst. Optional: Curry Village ice rink first, but that means a later dark drive.", jump: "ice-rink", dist: "~1h20 to hotel" }
+        { t: "6:00 AM", d: "<b>Depart Fremont</b>", s: "I-580 → I-205 → Hwy 120 E (Manteca → Oakdale → Groveland) to Big Oak Flat — the fastest way in. Carry chains (Priest Grade can be chain-controlled).", dist: "~165 mi · ~3h10 drive" },
+        { t: "~7:45–8:30 AM", d: "<b>Pitstop — coffee + breakfast + fuel</b>", s: "Oakdale on Hwy 120 — last easy food/gas town (Groveland too, closer to the park). Fill the tank: there's no gas in the Valley.", dist: "fuel stop" },
+        { t: "~9:50 AM", d: "<b>Big Oak Flat entrance ($35)</b>", s: "Enter from the NW, descend into the Valley, then head up Wawona Rd to Tunnel View. Carry chains — they can be required any time.", dist: "arrive the park" },
+        { t: "~11:00–11:45 AM", d: "<b>① Tunnel View ☀️</b>", s: "Park and walk 2 min to the stone wall — the iconic wide frame of El Capitan, Half Dome & Bridalveil. Midday winter light is still gorgeous and crowds are light.", jump: "tunnel-view", walk: "no walk · viewpoint" },
+        { t: "~11:45 AM–12:15", d: "<b>② Bridalveil Fall</b>", s: "Right below Tunnel View. Paved path to the base viewpoint; slick/icy in winter — wear microspikes.", jump: "bridalveil", walk: "0.5 mi round trip · ~20 min · 80 ft", dist: "~2 mi drive" },
+        { t: "~12:15–1:00 PM", d: "<b>③ El Capitan Meadow</b>", s: "Roadside pullout — look straight up El Cap's 3,000 ft granite face (climbers sometimes visible). No walk needed.", jump: "el-capitan", walk: "roadside · no walk", dist: "~3 mi drive" },
+        { t: "~1:00–1:45 PM", d: "<b>④ Lunch — Valley Lodge</b>", s: "Base Camp Eatery food court + Starbucks, or the Mountain Room. Warm up and refuel — open year-round.", jump: "lodge", dist: "~3 mi drive" },
+        { t: "~1:45–2:30 PM", d: "<b>⑤ Cook's Meadow Loop</b>", s: "Flat boardwalk loop with wide views of Yosemite Falls, Half Dome and Sentinel Rock.", jump: "cooks-meadow", walk: "1 mi loop · ~30 min · flat" },
+        { t: "~2:30–3:15 PM", d: "<b>⑥ Lower Yosemite Fall</b>", s: "Easy paved loop to the base of the falls — often framed in ice in winter. Flow is modest in late Dec.", jump: "lower-yosemite", walk: "1 mi loop · ~30 min · flat", dist: "~1 mi drive" },
+        { t: "~3:15–3:45 PM", d: "<b>⑦ Chapel + Swinging Bridge</b>", s: "The little 1879 chapel under the cliffs, plus quiet Merced River views at Swinging Bridge.", jump: "chapel", walk: "short · ~5 min each", dist: "~1 mi drive" },
+        { t: "~3:45–4:55 PM", d: "<b>⑧ Sentinel Bridge — sunset 📸</b>", s: "Drive-up; 2-min walk onto the bridge. Half Dome reflected in the Merced — best at sunset with low, still winter water.", jump: "sentinel", walk: "drive-up · 2 min", dist: "~1.5 mi drive" },
+        { t: "~5:00–6:20 PM", d: "<b>Drive to Hampton Inn, Oakhurst</b>", s: "Up Wawona Rd past Tunnel View, over Chinquapin, down Hwy 41 to Oakhurst (dark — drive slow). Check in + dinner. Optional first: ⑨ Curry Village ice rink, but it means a later dark drive.", jump: "ice-rink", dist: "~1h20 to hotel" }
       ]
     },
     sun: {
-      title: "Sunday Dec 27", tag: "Hotel breakfast → rest of Yosemite → home",
-      note: "Free breakfast at the Hampton Inn, then back up into the Valley for the stops you didn't finish Saturday, and an easy drive home.",
+      title: "Sunday Dec 27", tag: "Hotel breakfast → trek → home",
+      note: "Free breakfast at the hotel, back up into the Valley for the trek, then an easy drive home with buffer for Monday.",
       items: [
-        { t: "~7:30–8:30 AM", d: "<b>Free breakfast at Hampton Inn</b>", s: "Hot breakfast included — fuel up for the day. Top off the gas tank in Oakhurst.", dist: "Oakhurst" },
-        { t: "~8:30–9:45 AM", d: "<b>Drive back into Yosemite</b>", s: "Hwy 41 over Chinquapin — ~1h to Tunnel View, ~1h20 to the Valley floor.", jump: "tunnel-view", dist: "~1h–1h20" },
-        { t: "~9:45–10:15 AM", d: "<b>Second Tunnel View (optional)</b>", s: "Morning light, different look from Saturday — quick stop on the way in.", jump: "tunnel-view", dist: "on the way in" },
-        { t: "~10:15 AM–12:30 PM", d: "<b>Finish the Valley</b>", s: "Mirror Lake walk, Vernal Fall footbridge, or re-shoot anything you missed Saturday.", jump: "mirror-lake", dist: "pick your stops" },
-        { t: "~12:30–1:30 PM", d: "<b>Leave the park</b>", s: "Fuel in Oakhurst on the way out (no gas in the Valley).", dist: "~170 mi home" },
-        { t: "~5:00–6:00 PM", d: "<b>Home in Fremont</b>", s: "Easy evening, ready for Monday's meeting.", dist: "~4–4.5 hr" }
+        { t: "~7:30–8:15 AM", d: "<b>Breakfast at hotel + check out</b>", s: "Free hot breakfast at the Hampton Inn. Load the car, check out, and top off the gas tank in Oakhurst.", dist: "Oakhurst" },
+        { t: "~8:15–9:45 AM", d: "<b>Drive back into the Valley</b>", s: "Up Hwy 41 over Chinquapin — ~1h to Tunnel View, ~1h20 to the Valley floor. Carry chains.", jump: "tunnel-view", dist: "~1h–1h20" },
+        { t: "~9:45–10:15 AM", d: "<b>Second Tunnel View (optional)</b>", s: "Morning light — a different look from Saturday. Quick stop on the way in.", jump: "tunnel-view", walk: "no walk · viewpoint" },
+        { t: "~10:15 AM–12:30 PM", d: "<b>⑩ / ⑪ TREK — pick one</b>", s: "Mirror Lake (easy) or the Vernal Fall footbridge (the real hike). Be off the trail by ~12:30 so you can drive home.", jump: "mirror-lake", walk: "⑩ Mirror Lake 2 mi RT · flat, easy  —or—  ⑪ Vernal footbridge 1.6 mi RT · 400 ft · moderate · microspikes" },
+        { t: "~12:30–1:30 PM", d: "<b>Leave the park</b>", s: "Fuel in Oakhurst / Oakdale on the way out (no gas in the Valley).", dist: "~170 mi home" },
+        { t: "~5:00–6:00 PM", d: "<b>Home in Fremont</b>", s: "Easy evening, ready for Monday's meeting.", dist: "~4–4.5 hr drive" }
       ]
     }
   };
@@ -201,11 +202,12 @@
       D.items.map(function (it) {
         var star = /★|☀|📸/.test(it.d) ? " star" : "";
         var st = it.jump ? STOP_BY_ID[it.jump] : null;
+        var walk = it.walk ? '<span class="dist walk">🥾 ' + it.walk + "</span>" : "";
         var dist = it.dist ? '<span class="dist">📏 ' + it.dist + "</span>" : "";
         var jump = it.jump ? '<a class="jump" href="#" data-jump="' + it.jump + '">📍 Show on map</a>' : "";
         var thumb = st ? '<img class="thumb" src="' + imgPath(st) + '" alt="' + st.name + '" loading="lazy" data-img="' + imgPath(st) + '" data-cap="' + st.name + '">' : "";
         return '<li class="' + star + '"><span class="t">' + it.t + "</span>" +
-          '<div class="row"><div class="d">' + it.d + (it.s ? "<small>" + it.s + "</small>" : "") + dist + jump + "</div>" + thumb + "</div></li>";
+          '<div class="row"><div class="d">' + it.d + (it.s ? "<small>" + it.s + "</small>" : "") + walk + dist + jump + "</div>" + thumb + "</div></li>";
       }).join("") + "</ol>";
     tlEl.innerHTML = html;
   }
