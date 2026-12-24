@@ -19,10 +19,10 @@
   /* ---------- Stops ---------- */
   // days: which day filters a stop belongs to. img: file in /images.
   var STOPS = [
-    { id: "oakhurst", name: "Yosemite Southgate Hotel", time: "Fri night base", days: ["drive"], lat: 37.3344, lng: -119.6460, img: "valley-winter.jpg",
-      blurb: "Your Oakhurst base. Sleep here Friday so Saturday is just a short dawn drive in.", walk: "Fuel up here — no gas in the Valley." },
-    { id: "south-entrance", name: "South Entrance (Hwy 41)", time: "~6:30 AM Sat", days: ["drive"], lat: 37.5109, lng: -119.6333, img: "valley-winter.jpg",
-      blurb: "Pay the $35 entrance fee here. Chain controls are most likely on this stretch.", walk: "Drive-through. Chinquapin climb is the icy high point." },
+    { id: "oakhurst", wp: true, name: "Hampton Inn, Oakhurst", time: "hotel", days: ["drive"], lat: 37.3344, lng: -119.6460, img: "valley-winter.jpg",
+      blurb: "Your Oakhurst hotel. Drive down here after sunset each day.", walk: "Fuel up here — no gas in the Valley." },
+    { id: "south-entrance", wp: true, name: "South Entrance (Hwy 41)", time: "Sunday route", days: ["drive"], lat: 37.5109, lng: -119.6333, img: "valley-winter.jpg",
+      blurb: "Used Sunday, driving up from the Oakhurst hotel. (Saturday you enter via Big Oak Flat.)", walk: "Chinquapin climb." },
     { id: "tunnel-view", name: "Tunnel View", time: "~6:45–7:00 AM Sat ★", days: ["sat", "sun"], lat: 37.7155, lng: -119.6773, img: "tunnel-view.jpg",
       blurb: "The iconic first-light shot — El Capitan, Half Dome and Bridalveil Fall all in one frame. Be parked before the glow.", walk: "No hiking. Small lot — arrive early." },
     { id: "bridalveil", name: "Bridalveil Fall", time: "~7:45–8:30 AM Sat", days: ["sat"], lat: 37.7166, lng: -119.6509, img: "bridalveil.jpg",
@@ -70,16 +70,18 @@
       });
     }
 
-    STOPS.forEach(function (s, idx) {
-      var num = idx + 1;
+    var nCount = 0;
+    STOPS.forEach(function (s) {
+      if (s.wp) { s.num = null; return; }  // skip waypoints (hotel / south entrance) on the valley map
+      nCount++;
+      s.num = nCount;
       var star = /★/.test(s.time);
-      s.num = num;
-      var m = L.marker([s.lat, s.lng], { icon: pin(num, star) }).addTo(map);
-      m.bindTooltip(num + ". " + s.name, { direction: "top", offset: [0, -12], className: "maplbl" });
+      var m = L.marker([s.lat, s.lng], { icon: pin(nCount, star) }).addTo(map);
+      m.bindTooltip(nCount + ". " + s.name, { direction: "top", offset: [0, -12], className: "maplbl" });
       var html =
         '<div class="pop"><img src="' + imgPath(s) + '" alt="' + s.name + '" loading="lazy">' +
         '<div class="pb"><span class="pt">' + s.time + "</span>" +
-        "<h4>" + num + ". " + s.name + "</h4><p>" + s.blurb + "</p>" +
+        "<h4>" + nCount + ". " + s.name + "</h4><p>" + s.blurb + "</p>" +
         '<div class="plinks"><a href="' + gmaps(s) + '" target="_blank" rel="noopener">Google Maps</a>' +
         '<a href="' + amaps(s) + '" target="_blank" rel="noopener">Apple Maps</a></div></div></div>';
       m.bindPopup(html);
@@ -93,7 +95,7 @@
     // Numbered legend below the map (number ↔ name, always readable)
     var legEl = document.getElementById("maplegend");
     if (legEl) {
-      legEl.innerHTML = STOPS.map(function (s) {
+      legEl.innerHTML = STOPS.filter(function (s) { return !s.wp; }).map(function (s) {
         return '<li><span class="lnum' + (/★/.test(s.time) ? " star" : "") + '">' + s.num + "</span>" +
           '<a href="#" data-jump="' + s.id + '">' + s.name + "</a></li>";
       }).join("");
@@ -127,8 +129,9 @@
         var day = btn.getAttribute("data-day");
         filterEl.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
         STOPS.forEach(function (s) {
-          var show = day === "all" || s.days.indexOf(day) > -1;
           var m = markers[s.id];
+          if (!m) return;
+          var show = day === "all" || s.days.indexOf(day) > -1;
           if (show) { m.addTo(map); } else { map.removeLayer(m); }
         });
         var showDrive = (day === "all" || day === "drive"), showSat = (day === "all" || day === "sat");
@@ -171,7 +174,7 @@
       note: "Free breakfast at the Hampton Inn, then back up into the Valley for the stops you didn't finish Saturday, and an easy drive home.",
       items: [
         { t: "~7:30–8:30 AM", d: "<b>Free breakfast at Hampton Inn</b>", s: "Hot breakfast included — fuel up for the day. Top off the gas tank in Oakhurst.", dist: "Oakhurst" },
-        { t: "~8:30–9:45 AM", d: "<b>Drive back into Yosemite</b>", s: "Hwy 41 over Chinquapin — ~1h to Tunnel View, ~1h20 to the Valley floor.", jump: "south-entrance", dist: "~1h–1h20" },
+        { t: "~8:30–9:45 AM", d: "<b>Drive back into Yosemite</b>", s: "Hwy 41 over Chinquapin — ~1h to Tunnel View, ~1h20 to the Valley floor.", jump: "tunnel-view", dist: "~1h–1h20" },
         { t: "~9:45–10:15 AM", d: "<b>Second Tunnel View (optional)</b>", s: "Morning light, different look from Saturday — quick stop on the way in.", jump: "tunnel-view", dist: "on the way in" },
         { t: "~10:15 AM–12:30 PM", d: "<b>Finish the Valley</b>", s: "Mirror Lake walk, Vernal Fall footbridge, or re-shoot anything you missed Saturday.", jump: "mirror-lake", dist: "pick your stops" },
         { t: "~12:30–1:30 PM", d: "<b>Leave the park</b>", s: "Fuel in Oakhurst on the way out (no gas in the Valley).", dist: "~170 mi home" },
