@@ -161,6 +161,7 @@ section { padding-block: 2.4rem; }
 .fullflow::before { content: ""; position: absolute; left: 13px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
 .fullflow li { position: relative; display: flex; align-items: flex-start; gap: .7rem; padding: .3rem 0 .3rem 0; }
 .fullflow .fi { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 15px; z-index: 1; }
+.fullflow .fi.num { background: var(--accent); border-color: var(--accent); color: #fff; font-family: var(--f-mono); font-weight: 600; font-size: .8rem; }
 .fullflow li.trek .fi { border-color: var(--warn); }
 .fullflow li.sun .fi { border-color: var(--accent); }
 .fullflow .ft { font-size: .92rem; padding-top: .25rem; }
