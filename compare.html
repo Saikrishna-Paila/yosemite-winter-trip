@@ -81,9 +81,9 @@ var hotels=[
  {name:"Yosemite Bug",town:"Midpines · Hwy 140",color:"#2f9e6f",lat:37.5255,lng:-119.9205,price:"~$100–150",fromHome:"~150 mi · ~3h",toValley:"~50 min"},
  {name:"Mariposa Lodge",town:"Mariposa · Hwy 140",color:"#2f9e6f",lat:37.4857,lng:-119.9660,price:"~$80–120",fromHome:"~145 mi · ~2h50",toValley:"~1h10"},
  {name:"Mother Lode Lodge",town:"Mariposa · Hwy 140",color:"#2f9e6f",lat:37.4840,lng:-119.9690,price:"~$75–110",fromHome:"~145 mi · ~2h50",toValley:"~1h10"},
- {name:"Hampton Inn Oakhurst",town:"Oakhurst · Hwy 41",color:"#f5b301",lat:37.3300,lng:-119.6410,price:"$153 · breakfast",fromHome:"~170 mi · ~3h40",toValley:"~1h20",hi:1,live:1,bf:1,pp:"$153",note:"⭐ BEST VALUE + breakfast · 8.8★ · pool"},
- {name:"Fairfield Inn & Suites",town:"Oakhurst · Hwy 41 · by Marriott",color:"#e24d8f",lat:37.3350,lng:-119.6350,price:"$185 · breakfast",fromHome:"~170 mi · ~3h40",toValley:"~1h20",hi:1,live:1,bf:1,pp:"$185",note:"Marriott · hot breakfast · few rooms left"},
- {name:"Yosemite Southgate",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3390,lng:-119.6475,price:"$133 fully refundable",fromHome:"~170 mi · ~3h40",toValley:"~1h20",hi:1,live:1,pp:"$133",note:"Now $133 · pool + spa · 3.5★ · no breakfast"},
+ {name:"Yosemite Southgate",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3345,lng:-119.6430,ay:40,price:"$133 fully refundable",fromHome:"~170 mi · ~3h40",toValley:"~1h20",hi:1,live:1,pp:"$133",note:"Now $133 · pool + spa · 3.5★ · no breakfast"},
+ {name:"Hampton Inn Oakhurst",town:"Oakhurst · Hwy 41",color:"#f5b301",lat:37.3345,lng:-119.6430,ay:12,price:"$153 · breakfast",fromHome:"~170 mi · ~3h40",toValley:"~1h20",hi:1,live:1,bf:1,pp:"$153",note:"⭐ BEST VALUE + breakfast · 8.8★ · pool"},
+ {name:"Fairfield Inn & Suites",town:"Oakhurst · Hwy 41 · by Marriott",color:"#e24d8f",lat:37.3345,lng:-119.6430,ay:-16,price:"$185 · breakfast",fromHome:"~170 mi · ~3h40",toValley:"~1h20",hi:1,live:1,bf:1,pp:"$185",note:"Marriott · hot breakfast · few rooms left"},
  {name:"Oakhurst Lodge",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3265,lng:-119.6505,price:"~$110–160",fromHome:"~170 mi · ~3h40",toValley:"~1h20"},
  {name:"Yosemite Sierra Inn",town:"Oakhurst · Hwy 41",color:"#e07a3c",lat:37.3235,lng:-119.6470,price:"~$100–150",fromHome:"~170 mi · ~3h40",toValley:"~1h20"}
 ];
@@ -115,7 +115,7 @@ L.marker([dayEnd.lat,dayEnd.lng],{icon:L.divIcon({className:'',html:'<div class=
 
 hotels.forEach(function(h){
  var icon = h.hi
-   ? L.divIcon({className:'',html:'<div class="pill" style="background:'+h.color+'">'+h.pp+'</div>',iconSize:[48,24],iconAnchor:[24,12]})
+   ? L.divIcon({className:'',html:'<div class="pill" style="background:'+h.color+'">'+h.pp+'</div>',iconSize:[48,24],iconAnchor:[24,(h.ay!=null?h.ay:12)]})
    : L.divIcon({className:'',html:'<div class="hdot" style="background:'+h.color+'"></div>',iconSize:[15,15],iconAnchor:[8,8]});
  L.marker([h.lat,h.lng],{icon:icon,zIndexOffset:h.hi?1000:0}).bindTooltip(h.name+' — '+h.price,{direction:'top'})
    .bindPopup('<b>'+h.name+'</b><br>'+h.town+'<br>'+h.price+'<br>→ Valley: '+h.toValley+'<br><a href="'+bookLink(h)+'" target="_blank" rel="noopener" style="color:#0f6e8c;font-weight:700">Book / View →</a>').addTo(L_hotels);
