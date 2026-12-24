@@ -148,20 +148,20 @@
   /* ---------- Timeline ---------- */
   var DAYS = {
     sat: {
-      title: "Saturday Dec 26", tag: "Drive in · afternoon loop · sunset",
-      note: "Leave Fremont at 6 AM via Hwy 140 (lowest-snow route in). Arrive midday, loop the Valley floor, finish at Tunnel View + Sentinel Bridge for sunset.",
+      title: "Saturday Dec 26", tag: "Drive in · Tunnel View first · sunset",
+      note: "Leave Fremont at 6 AM. Drive straight to Tunnel View as your first stop (the iconic welcome), then work down the Valley floor and finish at Sentinel Bridge for sunset.",
       items: [
-        { t: "6:00 AM", d: "<b>Depart Fremont</b>", s: "I-580 → I-205 → CA-99 S → CA-140 E (Merced → Mariposa → El Portal). Lowest-elevation, least chain-prone way in.", dist: "~165 mi · ~4 hr" },
-        { t: "~8:00–8:30 AM", d: "<b>Coffee + breakfast stop</b>", s: "Merced or Mariposa on Hwy 140 — last easy food, and fuel up (no gas in the Valley).", dist: "fuel here" },
-        { t: "~10:30–11:00 AM", d: "<b>Enter Yosemite Valley ($35)</b>", s: "Arch Rock entrance on Hwy 140. Carry chains — they can be required any time.", jump: "el-capitan", dist: "arrive — start exploring" },
-        { t: "~11:00 AM–12:00", d: "<b>El Capitan Meadow</b>", s: "Roadside — the 3,000 ft face of El Cap. Great first stop.", jump: "el-capitan", dist: "valley floor" },
-        { t: "~12:00–1:00 PM", d: "<b>Lunch — Valley Lodge</b>", s: "Base Camp Eatery / Mountain Room, open year-round.", jump: "lodge", dist: "~2 mi · 6 min" },
-        { t: "~1:00–2:00 PM", d: "<b>Cook's Meadow + Lower Yosemite Fall</b>", s: "Two flat easy loops — Yosemite Falls + Half Dome views.", jump: "cooks-meadow", dist: "~1 mi · 4 min" },
-        { t: "~2:00–3:00 PM", d: "<b>Chapel + Swinging Bridge</b>", s: "Short walk on Southside Dr.", jump: "chapel", dist: "~1.5 mi · 5 min" },
-        { t: "~3:00–3:45 PM", d: "<b>Bridalveil Fall</b>", s: "0.5 mi walk RT. Icy — wear traction.", jump: "bridalveil", dist: "~2.5 mi · 7 min" },
-        { t: "~3:45–4:30 PM", d: "<b>Tunnel View — golden hour ☀️</b>", s: "El Capitan, Half Dome and Bridalveil in one frame.", jump: "tunnel-view", dist: "~2 mi · 6 min" },
-        { t: "~4:30–4:55 PM", d: "<b>Sentinel Bridge at sunset 📸</b>", s: "Half Dome reflection in the Merced — best in winter.", jump: "sentinel", dist: "~2 mi · 6 min" },
-        { t: "Evening", d: "<b>Check in + optional ice rink</b>", s: "Drive to your Hwy 140 hotel. Curry Village rink (Half Dome view) if you still have energy.", jump: "ice-rink", dist: "~30–45 min to hotel" }
+        { t: "6:00 AM", d: "<b>Depart Fremont</b>", s: "Take Hwy 140 (Merced → Mariposa → El Portal) — the lowest-elevation, least chain-prone way in.", dist: "~165 mi · ~4 hr" },
+        { t: "~8:00–8:30 AM", d: "<b>Coffee + breakfast + fuel</b>", s: "Merced or Mariposa — last easy food and gas (no gas in the Valley).", dist: "fuel here" },
+        { t: "~10:45–11:00 AM", d: "<b>Enter Yosemite ($35)</b>", s: "Carry chains — they can be required any time.", dist: "arrive" },
+        { t: "~11:00–11:45 AM", d: "<b>① FIRST STOP — Tunnel View ☀️</b>", s: "The iconic welcome: El Capitan, Half Dome & Bridalveil in one frame. Midday light is still gorgeous and winter crowds are light.", jump: "tunnel-view", dist: "first stop" },
+        { t: "~11:45 AM–12:15", d: "<b>Bridalveil Fall</b>", s: "Right below Tunnel View. 0.5 mi walk RT, icy — wear traction.", jump: "bridalveil", dist: "~2 mi · 6 min" },
+        { t: "~12:15–1:15 PM", d: "<b>Lunch — Valley Lodge</b>", s: "Base Camp Eatery / Mountain Room, open year-round.", jump: "lodge", dist: "~5 mi · 12 min" },
+        { t: "~1:15–2:00 PM", d: "<b>El Capitan Meadow</b>", s: "Roadside — the 3,000 ft face of El Cap.", jump: "el-capitan", dist: "~3 mi · 8 min" },
+        { t: "~2:00–3:00 PM", d: "<b>Cook's Meadow + Lower Yosemite Fall</b>", s: "Two flat easy loops — Yosemite Falls + Half Dome.", jump: "cooks-meadow", dist: "~2 mi · 6 min" },
+        { t: "~3:00–3:45 PM", d: "<b>Chapel + Swinging Bridge</b>", s: "Short walk on Southside Dr.", jump: "chapel", dist: "~1 mi · 4 min" },
+        { t: "~3:45–4:55 PM", d: "<b>Sentinel Bridge at sunset 📸</b>", s: "Half Dome reflection in the Merced — best in winter.", jump: "sentinel", dist: "~1.5 mi · 5 min" },
+        { t: "Evening", d: "<b>Check in + optional ice rink</b>", s: "Drive to your hotel. Curry Village rink (Half Dome view) if you still have energy.", jump: "ice-rink", dist: "~30–75 min to hotel" }
       ]
     },
     sun: {
