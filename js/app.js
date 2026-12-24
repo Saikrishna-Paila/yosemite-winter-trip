@@ -62,24 +62,24 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
-    var teal = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#0f6e8c";
-    function dot(star) {
+    function pin(num, star) {
       return L.divIcon({
         className: "",
-        html: '<div style="width:' + (star ? 20 : 15) + "px;height:" + (star ? 20 : 15) +
-          'px;border-radius:50%;background:' + teal + ';border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)' +
-          (star ? ";outline:3px solid " + teal + "33" : "") + '"></div>',
-        iconSize: [star ? 20 : 15, star ? 20 : 15], iconAnchor: [star ? 10 : 7, star ? 10 : 7]
+        html: '<div class="np' + (star ? " star" : "") + '">' + num + "</div>",
+        iconSize: [28, 28], iconAnchor: [14, 14]
       });
     }
 
-    STOPS.forEach(function (s) {
+    STOPS.forEach(function (s, idx) {
+      var num = idx + 1;
       var star = /★/.test(s.time);
-      var m = L.marker([s.lat, s.lng], { icon: dot(star) }).addTo(map);
+      s.num = num;
+      var m = L.marker([s.lat, s.lng], { icon: pin(num, star) }).addTo(map);
+      m.bindTooltip(num + ". " + s.name, { permanent: true, direction: "right", offset: [12, 0], className: "maplbl" });
       var html =
         '<div class="pop"><img src="' + imgPath(s) + '" alt="' + s.name + '" loading="lazy">' +
         '<div class="pb"><span class="pt">' + s.time + "</span>" +
-        "<h4>" + s.name + "</h4><p>" + s.blurb + "</p>" +
+        "<h4>" + num + ". " + s.name + "</h4><p>" + s.blurb + "</p>" +
         '<div class="plinks"><a href="' + gmaps(s) + '" target="_blank" rel="noopener">Google Maps</a>' +
         '<a href="' + amaps(s) + '" target="_blank" rel="noopener">Apple Maps</a></div></div></div>';
       m.bindPopup(html);
