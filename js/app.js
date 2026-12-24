@@ -62,10 +62,11 @@
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
 
-    function pin(num, star) {
+    var ICONS = { "tunnel-view": "📷", "bridalveil": "💧", "el-capitan": "🏔️", "chapel": "⛪", "cooks-meadow": "🌲", "lower-yosemite": "💦", "lodge": "🍴", "mirror-lake": "🪞", "vernal": "🥾", "sentinel": "📸", "ice-rink": "⛸️" };
+    function pin(em, star) {
       return L.divIcon({
         className: "",
-        html: '<div class="np' + (star ? " star" : "") + '">' + num + "</div>",
+        html: '<div class="emj' + (star ? " star" : "") + '">' + em + "</div>",
         iconSize: [28, 28], iconAnchor: [14, 14]
       });
     }
@@ -76,12 +77,13 @@
       nCount++;
       s.num = nCount;
       var star = /★/.test(s.time);
-      var m = L.marker([s.lat, s.lng], { icon: pin(nCount, star) }).addTo(map);
-      m.bindTooltip(nCount + ". " + s.name, { direction: "top", offset: [0, -12], className: "maplbl" });
+      var em = ICONS[s.id] || "📍";
+      var m = L.marker([s.lat, s.lng], { icon: pin(em, star) }).addTo(map);
+      m.bindTooltip(nCount + ". " + em + " " + s.name, { direction: "top", offset: [0, -14], className: "maplbl" });
       var html =
         '<div class="pop"><img src="' + imgPath(s) + '" alt="' + s.name + '" loading="lazy">' +
         '<div class="pb"><span class="pt">' + s.time + "</span>" +
-        "<h4>" + nCount + ". " + s.name + "</h4><p>" + s.blurb + "</p>" +
+        "<h4>" + nCount + ". " + em + " " + s.name + "</h4><p>" + s.blurb + "</p>" +
         '<div class="plinks"><a href="' + gmaps(s) + '" target="_blank" rel="noopener">Google Maps</a>' +
         '<a href="' + amaps(s) + '" target="_blank" rel="noopener">Apple Maps</a></div></div></div>';
       m.bindPopup(html);
@@ -97,7 +99,7 @@
     if (legEl) {
       legEl.innerHTML = STOPS.filter(function (s) { return !s.wp; }).map(function (s) {
         return '<li><span class="lnum' + (/★/.test(s.time) ? " star" : "") + '">' + s.num + "</span>" +
-          '<a href="#" data-jump="' + s.id + '">' + s.name + "</a></li>";
+          '<a href="#" data-jump="' + s.id + '">' + (ICONS[s.id] || "") + " " + s.name + "</a></li>";
       }).join("");
     }
 
