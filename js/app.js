@@ -158,8 +158,8 @@
     function updSegZoom() { if (map.getZoom() >= 12) { if (!map.hasLayer(satLblValley)) satLblValley.addTo(map); } else if (map.hasLayer(satLblValley)) { map.removeLayer(satLblValley); } }
     map.on("zoomend", updSegZoom); setTimeout(updSegZoom, 120);
 
-    // Sunday route (RED) — hotel → Valley → trek → home
-    var sunLine = L.polyline([W.hotel, ll("tunnel-view"), ll("mirror-lake"), ll("vernal"), W.home], { color: RED, weight: 4, opacity: .9 }).addTo(map);
+    // Sunday route (RED) — hotel → straight to the trek → home (drives past Tunnel View, no stop)
+    var sunLine = L.polyline([W.hotel, ll("vernal"), ll("mirror-lake"), W.home], { color: RED, weight: 4, opacity: .9 }).addTo(map);
 
     if (L.polylineDecorator && L.Symbol && L.Symbol.arrowHead) {
       L.polylineDecorator(satLine, { patterns: [{ offset: 18, repeat: 60, symbol: L.Symbol.arrowHead({ pixelSize: 11, polygon: true, pathOptions: { stroke: false, fillColor: BLUE, fillOpacity: 1 } }) }] }).addTo(map);
@@ -220,8 +220,7 @@
       note: "Free breakfast at the hotel, back up into the Valley for the trek, then an easy drive home with buffer for Monday.",
       items: [
         { t: "~7:30–8:15 AM", d: "<b>Breakfast at hotel + check out</b>", s: "Free hot breakfast at the Hampton Inn. Load the car, check out, and top off the gas tank in Oakhurst.", dist: "Oakhurst" },
-        { t: "~8:15–9:45 AM", d: "<b>Drive back into the Valley</b>", s: "Up Hwy 41 over Chinquapin — ~1h to Tunnel View, ~1h20 to the Valley floor. Carry chains.", jump: "tunnel-view", dist: "~1h–1h20" },
-        { t: "~9:45–10:15 AM", d: "<b>Second Tunnel View (optional)</b>", s: "Morning light — a different look from Saturday. Quick stop on the way in.", jump: "tunnel-view", walk: "no walk · viewpoint" },
+        { t: "~8:15–9:45 AM", d: "<b>Drive straight to the trailhead</b>", s: "Up Hwy 41 over Chinquapin into the Valley (~1h20). You pass Tunnel View on the way in — no need to stop again, head straight to the trek. Carry chains.", jump: "vernal", dist: "~1h20" },
         { t: "~10:15 AM–12:30 PM", d: "<b>⑩ / ⑪ TREK — pick one</b>", s: "Mirror Lake (easy) or the Vernal Fall footbridge (the real hike). Be off the trail by ~12:30 so you can drive home.", jump: "mirror-lake", walk: "⑩ Mirror Lake 2 mi RT · flat, easy  —or—  ⑪ Vernal footbridge 1.6 mi RT · 400 ft · moderate · microspikes" },
         { t: "Optional swap", d: "<b>🌲 Mariposa Grove — instead of the Valley trek</b>", s: "Giant sequoias right at the South Entrance on Hwy 41 (~25 min from the hotel, on the way in). Winter: grove road + shuttle closed, so it's a snowshoe/hike. Do this OR the Valley trek — not both. (Glacier Point &amp; Sentinel Dome stay closed all winter.)", jump: "mariposa", walk: "~4 mi round trip · ~2.5–3 hr · 500 ft · snowshoe" },
         { t: "~12:30–1:30 PM", d: "<b>Leave the park</b>", s: "Fuel in Oakhurst / Oakdale on the way out (no gas in the Valley).", dist: "~170 mi home" },
