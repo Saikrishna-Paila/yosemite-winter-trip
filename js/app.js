@@ -50,7 +50,9 @@
     { id: "sentinel", name: "Sentinel Bridge (sunset)", time: "~3:30–4:55 PM Sat ★", days: ["sat"], lat: 37.7449, lng: -119.5869, img: "half-dome.jpg",
       blurb: "The classic Half Dome reflection in the Merced — best in winter when the water is low and still, lit by sunset.", walk: "Drive-up. Small lot on Sentinel Dr." },
     { id: "ice-rink", name: "Curry Village Ice Rink", time: "Sat evening (optional)", days: ["sat"], lat: 37.7380, lng: -119.5728, img: "valley-winter.jpg",
-      blurb: "Outdoor skating with a Half Dome view and a fire pit. A fun way to close the day before driving back to Oakhurst.", walk: "Sessions incl. 7:00–9:30 PM. Call (209) 372-8210." }
+      blurb: "Outdoor skating with a Half Dome view and a fire pit. A fun way to close the day before driving back to Oakhurst.", walk: "Sessions incl. 7:00–9:30 PM. Call (209) 372-8210." },
+    { id: "mariposa", name: "Mariposa Grove (Giant Sequoias)", time: "Sun option", days: ["sun"], lat: 37.5145, lng: -119.6005, img: "valley-winter.jpg",
+      blurb: "The giant sequoias — Fallen Monarch, Bachelor & Three Graces, and the Grizzly Giant (the biggest tree here). At the South Entrance on Hwy 41. In winter the grove road + shuttle are closed, so you snowshoe/hike in.", walk: "~4 mi round trip, ~500 ft. Snowshoe/hike — grove road closed in winter." }
   ];
 
   // Winter photos (Wikimedia Commons, CC / public domain) bundled locally in /images.
@@ -118,13 +120,13 @@
       if (v.walk) { L.polyline([[s.lat, s.lng], [s.lat + 0.004, s.lng + 0.004]], { color: color, weight: 2, opacity: .85, dashArray: "2 5" }).addTo(map); }
     });
 
-    // Optional — Mirror Lake, the easier flat alternative to the Vernal Fall trek (not numbered)
-    ["mirror-lake"].forEach(function (id) {
-      var s = byId(id);
-      var m = L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: '<div class="emj opt">🥾</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(map);
-      m.bindTooltip("Optional · " + s.name + " (easier alt)", { direction: "top", className: "maplbl" });
-      m.bindPopup('<div class="pop"><img src="' + imgPath(s) + '" alt="' + s.name + '" loading="lazy"><div class="pb"><span class="pt">Optional · easier alternative to Vernal</span><h4>🥾 ' + s.name + '</h4><p>' + s.blurb + '</p></div></div>');
-      markers[id] = m; bounds.push([s.lat, s.lng]);
+    // Optional Sunday choices (instead of the Vernal Fall trek) — not numbered
+    [["mirror-lake", "🥾", "Easier · flat"], ["mariposa", "🌲", "Giant sequoias · ~4 mi snowshoe"]].forEach(function (o) {
+      var s = byId(o[0]);
+      var m = L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: '<div class="emj opt">' + o[1] + "</div>", iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(map);
+      m.bindTooltip("Optional Sunday · " + s.name, { direction: "top", className: "maplbl" });
+      m.bindPopup('<div class="pop"><img src="' + imgPath(s) + '" alt="' + s.name + '" loading="lazy"><div class="pb"><span class="pt">Optional Sunday choice · ' + o[2] + '</span><h4>' + o[1] + " " + s.name + '</h4><p>' + s.blurb + '</p></div></div>');
+      markers[o[0]] = m; bounds.push([s.lat, s.lng]);
     });
 
     // Legend — numbered, blue = Sat / red = Sun, 🥾 = walk
@@ -135,7 +137,8 @@
         return '<li><span class="lnum" style="background:' + color + '">' + v.n + "</span>" +
           '<a href="#" data-jump="' + v.id + '">' + s.name + (v.walk ? " 🥾" : "") + (v.day === "sun" ? " · Sun" : "") + "</a></li>";
       }).join("") +
-        '<li><span class="lnum opt">🥾</span><a href="#" data-jump="mirror-lake">Mirror Lake · easier alternative</a></li>';
+        '<li><span class="lnum opt">🥾</span><a href="#" data-jump="mirror-lake">Mirror Lake · easier Sun option</a></li>' +
+        '<li><span class="lnum opt">🌲</span><a href="#" data-jump="mariposa">Mariposa Grove · sequoias Sun option</a></li>';
     }
 
     // Saturday route (BLUE) — home → pitstop → entrance → valley stops → hotel
@@ -231,14 +234,15 @@
     },
     sun: {
       title: "Sunday Dec 27", tag: "Hotel breakfast → Vernal Fall trek → home",
-      note: "Free breakfast at the hotel, back up into the Valley for the Vernal Fall footbridge hike — the one real trek of the trip — then an easy drive home with buffer for Monday.",
+      note: "Free breakfast at the hotel, then pick your Sunday adventure — the Vernal Fall footbridge is the plan, but you can swap for easy Mirror Lake or the Mariposa Grove giant sequoias — then an easy drive home.",
       items: [
         { t: "~7:30–8:15 AM", d: "<b>Breakfast at hotel + check out</b>", s: "Free hot breakfast at the Hampton Inn. Load the car, check out, and top off the gas tank in Oakhurst.", dist: "Oakhurst" },
         { t: "~8:15–9:45 AM", d: "<b>Drive back into the Valley</b>", s: "Up Hwy 41 over Chinquapin — ~1h to Tunnel View, ~1h20 to the Valley floor. Carry chains.", jump: "tunnel-view", dist: "~1h–1h20" },
         { t: "~10:00 AM–12:00 PM", d: "<b>⑬ Vernal Fall Footbridge 🥾</b>", s: "The one real hike of the trip — a moderate climb from Happy Isles to the footbridge view of Vernal Fall. The Mist Trail steps above close in winter, so the footbridge is the turnaround. Park at Curry Village.", jump: "vernal", walk: "1.6 mi round trip · ~1.5–2 hr · 400 ft · microspikes" },
         { t: "~12:00–12:45 PM", d: "<b>Lunch + leave the park</b>", s: "Fuel + a quick lunch in Oakhurst on the way out (no gas in the Valley).", dist: "~170 mi home" },
         { t: "~5:00–5:30 PM", d: "<b>Home in Fremont</b>", s: "Home with buffer for Monday's meeting.", dist: "~4–4.5 hr drive" },
-        { t: "Easier option", d: "<b>Swap: Mirror Lake instead</b>", s: "Want something flatter? Do Mirror Lake (2 mi, flat, easy) instead of Vernal — a gentle walk to the lake below Half Dome. (Or, for giant sequoias, Mariposa Grove at the South Entrance is a ~4 mi winter snowshoe.)", jump: "mirror-lake", walk: "Mirror Lake 2 mi RT · flat, easy" }
+        { t: "Or — easier", d: "<b>Swap A: Mirror Lake 🥾</b>", s: "Prefer something flatter than Vernal? Mirror Lake is a gentle 2 mi walk to the lake below Half Dome.", jump: "mirror-lake", walk: "2 mi RT · flat, easy" },
+        { t: "Or — big trees", d: "<b>Swap B: Mariposa Grove sequoias 🌲</b>", s: "Want giant sequoias instead? Mariposa Grove is at the South Entrance on Hwy 41 (~30 min from the hotel, on the way out). Winter: grove road + shuttle closed, so it's a ~4 mi snowshoe. Pick just one Sunday activity — there's no time for more than one.", jump: "mariposa", walk: "~4 mi RT · ~2.5–3 hr · 500 ft · snowshoe" }
       ]
     }
   };
