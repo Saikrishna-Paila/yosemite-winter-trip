@@ -227,6 +227,12 @@ ol.tl .thumb { flex: 0 0 auto; width: 84px; height: 84px; object-fit: cover; bor
 @media (max-width: 420px) { ol.tl .thumb { width: 66px; height: 66px; } }
 ol.tl .dist { display: inline-flex; align-items: center; font-family: var(--f-mono); font-size: .72rem; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: .15rem .55rem; margin-top: .35rem; margin-right: .5rem; }
 ol.tl .dist.walk { color: #1f7a4d; background: rgba(31,122,77,.13); font-weight: 600; }
+/* "About this place" toggle */
+ol.tl .aboutbtn { font-family: var(--f-mono); font-size: .74rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border: 1px solid transparent; border-radius: 999px; padding: .2rem .7rem; margin-top: .35rem; cursor: pointer; display: inline-block; transition: background .15s, border-color .15s; }
+ol.tl .aboutbtn:hover { border-color: var(--accent); }
+ol.tl .about { margin-top: .5rem; padding: .7rem .85rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; font-size: .86rem; line-height: 1.5; color: var(--text); }
+ol.tl .about[hidden] { display: none; }
+ol.tl .about b { color: var(--accent); }
 
 /* ===== GALLERY ===== */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem; }

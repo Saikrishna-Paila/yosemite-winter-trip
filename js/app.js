@@ -259,6 +259,25 @@
       ]
     }
   };
+  // "About this place" — what's unique / why it matters / something interesting
+  var FACTS = {
+    "tunnel-view": "The single most famous view in Yosemite — the one that stunned Ansel Adams and fills the posters. It's the <b>only</b> spot where El Capitan, Bridalveil Fall and Half Dome all line up in one frame. It sits just east of the 1933 Wawona Tunnel, the longest road tunnel in California when it was built.",
+    "bridalveil": "At <b>620 ft</b> it's often the first waterfall you see entering the Valley, and unlike the seasonal falls it flows <b>year-round</b>. The Ahwahneechee called it <i>Pohono</i> — 'spirit of the puffing wind' — because afternoon breezes blow the water sideways into a drifting veil.",
+    "el-capitan": "The <b>largest exposed granite monolith on Earth</b> — about 3,000 ft of sheer vertical rock, roughly twice the height of the Empire State Building. It's the world's most famous big-wall climb; Alex Honnold's 2017 ropeless free solo of it became the Oscar-winning film <i>Free Solo</i>.",
+    "cathedral-beach": "A quiet sandy bend of the Merced River that gives a near-perfect <b>mirror reflection of El Capitan</b> in still winter water. Photographers love it — and it's far calmer than the roadside pullouts.",
+    "lodge": "Yosemite Valley Lodge sits right at the base of <b>Yosemite Falls — the tallest waterfall in North America at 2,425 ft</b>. It's the Valley's main year-round hub for a warm meal in winter.",
+    "heritage-center": "The <b>LeConte Memorial Lodge (1903)</b> was Yosemite's first public visitor center, built by the Sierra Club to honor geologist Joseph LeConte. Its Tudor-granite design is now a National Historic Landmark — but it's seasonal, so in winter you'll admire it from outside.",
+    "cooks-meadow": "The classic open-meadow view: from the boardwalk you get <b>Yosemite Falls on one side and Half Dome on the other</b>. The lone 'Cook's Meadow Elm' standing here is one of the most-photographed trees in the entire park.",
+    "lower-yosemite": "The short loop reaches the base of the <b>320-ft lower drop of Yosemite Falls</b>. In deep winter spray builds a growing <b>cone of ice</b> at the base, and on cold, clear full-moon nights a rare <i>moonbow</i> (lunar rainbow) can appear.",
+    "chapel": "The <b>Yosemite Valley Chapel (1879) is the oldest building still in use in the park</b> — a tiny wooden church under the granite walls. Beside it, Swinging Bridge offers a quiet, classic reflection of the Valley in the Merced.",
+    "sentinel": "The postcard spot for <b>Half Dome reflected in the Merced River</b>, and a prime sunset perch — last light turns Half Dome's face gold. In winter the low, still water gives the clearest reflections of the whole year.",
+    "ice-rink": "Curry Village's outdoor rink has run since <b>1928</b> — you skate directly beneath Half Dome and Glacier Point, one of the only places in the U.S. where you glide under a 3,000-ft cliff.",
+    "mirror-lake": "A seasonal pool at the foot of Half Dome famous for <b>flawless reflections</b> when still. It's slowly filling with sediment and turning back into a meadow — a living, textbook example of how glacial lakes vanish over time.",
+    "vernal": "The footbridge is the reward of the <b>Mist Trail</b>, with a view straight up to 317-ft Vernal Fall. The granite Mist Trail steps just above it <b>close in winter</b> because of ice, so the bridge is the safe cold-season turnaround.",
+    "happy-isles": "Where the Merced River braids around small wooded islands at the head of the Valley — the <b>launch point of the John Muir Trail</b>. A massive 1996 rockfall reshaped this spot and the scar is still visible.",
+    "mariposa": "Yosemite's largest sequoia grove — about <b>500 giant sequoias</b>, including the ~1,800-year-old Grizzly Giant and the walk-through <b>California Tunnel Tree</b> (cut in 1895). Giant sequoias are the <b>largest living things on Earth by volume</b>."
+  };
+
   var STOP_BY_ID = {};
   STOPS.forEach(function (s) { STOP_BY_ID[s.id] = s; });
 
@@ -273,9 +292,12 @@
         var walk = it.walk ? '<span class="dist walk">🥾 ' + it.walk + "</span>" : "";
         var dist = it.dist ? '<span class="dist">📏 ' + it.dist + "</span>" : "";
         var jump = it.jump ? '<a class="jump" href="#" data-jump="' + it.jump + '">📍 Show on map</a>' : "";
+        var fact = (it.jump && FACTS[it.jump]) ? FACTS[it.jump] : "";
+        var aboutId = day + "-" + it.jump;
+        var about = fact ? '<button type="button" class="aboutbtn" data-about="' + aboutId + '" aria-expanded="false">ℹ️ About this place</button><div class="about" id="about-' + aboutId + '" hidden>' + fact + "</div>" : "";
         var thumb = st ? '<img class="thumb" src="' + imgPath(st) + '" alt="' + st.name + '" loading="lazy" data-img="' + imgPath(st) + '" data-cap="' + st.name + '">' : "";
         return '<li class="' + star + '"><span class="t">' + it.t + "</span>" +
-          '<div class="row"><div class="d">' + it.d + (it.s ? "<small>" + it.s + "</small>" : "") + walk + dist + jump + "</div>" + thumb + "</div></li>";
+          '<div class="row"><div class="d">' + it.d + (it.s ? "<small>" + it.s + "</small>" : "") + walk + dist + jump + about + "</div>" + thumb + "</div></li>";
       }).join("") + "</ol>";
     tlEl.innerHTML = html;
   }
@@ -298,6 +320,20 @@
   document.addEventListener("click", function (e) {
     var j = e.target.closest("[data-jump]");
     if (j) { e.preventDefault(); flyTo(j.getAttribute("data-jump")); }
+  });
+
+  // "About this place" toggles — delegated on document
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-about]");
+    if (!b) return;
+    e.preventDefault();
+    var panel = document.getElementById("about-" + b.getAttribute("data-about"));
+    if (!panel) return;
+    if (panel.hasAttribute("hidden")) {
+      panel.removeAttribute("hidden"); b.textContent = "✕ Hide details"; b.setAttribute("aria-expanded", "true");
+    } else {
+      panel.setAttribute("hidden", ""); b.textContent = "ℹ️ About this place"; b.setAttribute("aria-expanded", "false");
+    }
   });
 
   /* ---------- Gallery + lightbox ---------- */
