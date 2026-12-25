@@ -51,8 +51,8 @@
       blurb: "The classic Half Dome reflection in the Merced — best in winter when the water is low and still, lit by sunset.", walk: "Drive-up. Small lot on Sentinel Dr." },
     { id: "ice-rink", name: "Curry Village Ice Rink", time: "Sat evening (optional)", days: ["sat"], lat: 37.7380, lng: -119.5728, img: "valley-winter.jpg",
       blurb: "Outdoor skating with a Half Dome view and a fire pit. A fun way to close the day before driving back to Oakhurst.", walk: "Sessions incl. 7:00–9:30 PM. Call (209) 372-8210." },
-    { id: "mariposa", name: "Mariposa Grove (Giant Sequoias)", time: "Sun option", days: ["sun"], lat: 37.5145, lng: -119.6005, img: "valley-winter.jpg",
-      blurb: "The giant sequoias — Fallen Monarch, Bachelor & Three Graces, and the Grizzly Giant (the biggest tree here). At the South Entrance on Hwy 41. In winter the grove road + shuttle are closed, so you snowshoe/hike in.", walk: "~4 mi round trip, ~500 ft. Snowshoe/hike — grove road closed in winter." }
+    { id: "mariposa", name: "Mariposa Grove (Giant Sequoias)", time: "Sun morning", days: ["sun"], lat: 37.5145, lng: -119.6005, img: "valley-winter.jpg",
+      blurb: "The giant sequoias — Fallen Monarch, Bachelor & Three Graces, and the Grizzly Giant (the biggest tree here). Right at the South Entrance on Hwy 41. In winter the grove road + shuttle are closed, so you snowshoe/hike in.", walk: "~4 mi round trip, ~500 ft. Snowshoe/hike — grove road closed in winter." }
   ];
 
   // Winter photos (Wikimedia Commons, CC / public domain) bundled locally in /images.
@@ -102,7 +102,7 @@
       { id: "chapel", n: 10, day: "sat" },
       { id: "sentinel", n: 11, day: "sat", star: true },
       { id: "ice-rink", n: 12, day: "sat" },
-      { id: "vernal", n: 13, day: "sun", walk: true }
+      { id: "mariposa", n: 13, day: "sun", walk: true }
     ];
     function numIcon(n, color, star) {
       return L.divIcon({ className: "", html: '<div class="np" style="background:' + color + ';border-color:#fff;' + (star ? "box-shadow:0 0 0 3px " + color + "66,0 1px 4px rgba(0,0,0,.5);width:32px;height:32px;" : "") + '">' + n + "</div>", iconSize: star ? [32, 32] : [28, 28], iconAnchor: star ? [16, 16] : [14, 14] });
@@ -120,13 +120,13 @@
       if (v.walk) { L.polyline([[s.lat, s.lng], [s.lat + 0.004, s.lng + 0.004]], { color: color, weight: 2, opacity: .85, dashArray: "2 5" }).addTo(map); }
     });
 
-    // Optional Sunday choices (instead of the Vernal Fall trek) — not numbered
-    [["mirror-lake", "🥾", "Easier · flat"], ["mariposa", "🌲", "Giant sequoias · ~4 mi snowshoe"]].forEach(function (o) {
-      var s = byId(o[0]);
-      var m = L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: '<div class="emj opt">' + o[1] + "</div>", iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(map);
-      m.bindTooltip("Optional Sunday · " + s.name, { direction: "top", className: "maplbl" });
-      m.bindPopup('<div class="pop"><img src="' + imgPath(s) + '" alt="' + s.name + '" loading="lazy"><div class="pb"><span class="pt">Optional Sunday choice · ' + o[2] + '</span><h4>' + o[1] + " " + s.name + '</h4><p>' + s.blurb + '</p></div></div>');
-      markers[o[0]] = m; bounds.push([s.lat, s.lng]);
+    // Optional Valley alternatives — do these instead of Mariposa if you'd rather hike in the Valley (not numbered)
+    ["mirror-lake", "vernal"].forEach(function (id) {
+      var s = byId(id);
+      var m = L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: '<div class="emj opt">🥾</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(map);
+      m.bindTooltip("Optional Valley alt · " + s.name, { direction: "top", className: "maplbl" });
+      m.bindPopup('<div class="pop"><img src="' + imgPath(s) + '" alt="' + s.name + '" loading="lazy"><div class="pb"><span class="pt">Optional · instead of Mariposa</span><h4>🥾 ' + s.name + '</h4><p>' + s.blurb + '</p></div></div>');
+      markers[id] = m; bounds.push([s.lat, s.lng]);
     });
 
     // Legend — numbered, blue = Sat / red = Sun, 🥾 = walk
@@ -137,8 +137,8 @@
         return '<li><span class="lnum" style="background:' + color + '">' + v.n + "</span>" +
           '<a href="#" data-jump="' + v.id + '">' + s.name + (v.walk ? " 🥾" : "") + (v.day === "sun" ? " · Sun" : "") + "</a></li>";
       }).join("") +
-        '<li><span class="lnum opt">🥾</span><a href="#" data-jump="mirror-lake">Mirror Lake · easier Sun option</a></li>' +
-        '<li><span class="lnum opt">🌲</span><a href="#" data-jump="mariposa">Mariposa Grove · sequoias Sun option</a></li>';
+        '<li><span class="lnum opt">🥾</span><a href="#" data-jump="mirror-lake">Mirror Lake · optional Valley alt</a></li>' +
+        '<li><span class="lnum opt">🥾</span><a href="#" data-jump="vernal">Vernal Fall · optional Valley alt</a></li>';
     }
 
     // Saturday route (BLUE) — home → pitstop → entrance → valley stops → hotel
@@ -172,8 +172,8 @@
     function updSegZoom() { if (map.getZoom() >= 12) { if (!map.hasLayer(satLblValley)) satLblValley.addTo(map); } else if (map.hasLayer(satLblValley)) { map.removeLayer(satLblValley); } }
     map.on("zoomend", updSegZoom); setTimeout(updSegZoom, 120);
 
-    // Sunday route (RED) — hotel → Valley → Vernal Fall footbridge → home
-    var sunLine = L.polyline([W.hotel, ll("tunnel-view"), ll("vernal"), W.home], { color: RED, weight: 4, opacity: .9 }).addTo(map);
+    // Sunday route (RED) — hotel → Mariposa Grove (sequoias) → home
+    var sunLine = L.polyline([W.hotel, ll("mariposa"), W.home], { color: RED, weight: 4, opacity: .9 }).addTo(map);
 
     if (L.polylineDecorator && L.Symbol && L.Symbol.arrowHead) {
       L.polylineDecorator(satLine, { patterns: [{ offset: 18, repeat: 60, symbol: L.Symbol.arrowHead({ pixelSize: 11, polygon: true, pathOptions: { stroke: false, fillColor: BLUE, fillOpacity: 1 } }) }] }).addTo(map);
@@ -233,16 +233,15 @@
       ]
     },
     sun: {
-      title: "Sunday Dec 27", tag: "Hotel breakfast → Vernal Fall trek → home",
-      note: "Free breakfast at the hotel, then pick your Sunday adventure — the Vernal Fall footbridge is the plan, but you can swap for easy Mirror Lake or the Mariposa Grove giant sequoias — then an easy drive home.",
+      title: "Sunday Dec 27", tag: "Hotel breakfast → giant sequoias → home",
+      note: "Free breakfast at the hotel, then the Mariposa Grove of Giant Sequoias — right at the South Entrance on your way out — before an easy drive home. (Saturday already covers the whole Valley.)",
       items: [
-        { t: "~7:30–8:15 AM", d: "<b>Breakfast at hotel + check out</b>", s: "Free hot breakfast at the Hampton Inn. Load the car, check out, and top off the gas tank in Oakhurst.", dist: "Oakhurst" },
-        { t: "~8:15–9:45 AM", d: "<b>Drive back into the Valley</b>", s: "Up Hwy 41 over Chinquapin — ~1h to Tunnel View, ~1h20 to the Valley floor. Carry chains.", jump: "tunnel-view", dist: "~1h–1h20" },
-        { t: "~10:00 AM–12:00 PM", d: "<b>⑬ Vernal Fall Footbridge 🥾</b>", s: "The one real hike of the trip — a moderate climb from Happy Isles to the footbridge view of Vernal Fall. The Mist Trail steps above close in winter, so the footbridge is the turnaround. Park at Curry Village.", jump: "vernal", walk: "1.6 mi round trip · ~1.5–2 hr · 400 ft · microspikes" },
-        { t: "~12:00–12:45 PM", d: "<b>Lunch + leave the park</b>", s: "Fuel + a quick lunch in Oakhurst on the way out (no gas in the Valley).", dist: "~170 mi home" },
-        { t: "~5:00–5:30 PM", d: "<b>Home in Fremont</b>", s: "Home with buffer for Monday's meeting.", dist: "~4–4.5 hr drive" },
-        { t: "Or — easier", d: "<b>Swap A: Mirror Lake 🥾</b>", s: "Prefer something flatter than Vernal? Mirror Lake is a gentle 2 mi walk to the lake below Half Dome.", jump: "mirror-lake", walk: "2 mi RT · flat, easy" },
-        { t: "Or — big trees", d: "<b>Swap B: Mariposa Grove sequoias 🌲</b>", s: "Want giant sequoias instead? Mariposa Grove is at the South Entrance on Hwy 41 (~30 min from the hotel, on the way out). Winter: grove road + shuttle closed, so it's a ~4 mi snowshoe. Pick just one Sunday activity — there's no time for more than one.", jump: "mariposa", walk: "~4 mi RT · ~2.5–3 hr · 500 ft · snowshoe" }
+        { t: "~7:30–8:00 AM", d: "<b>Breakfast at hotel + check out</b>", s: "Free hot breakfast at the Hampton Inn. Load the car, check out, and top off the gas tank in Oakhurst.", dist: "Oakhurst" },
+        { t: "~8:00–8:30 AM", d: "<b>Drive to Mariposa Grove</b>", s: "Up Hwy 41 to the South Entrance — the grove is right there. Park near the South Entrance / Welcome Plaza. Carry chains.", jump: "mariposa", dist: "~17 mi · ~30 min" },
+        { t: "~8:45 AM–12:00 PM", d: "<b>⑬ Mariposa Grove — Giant Sequoias 🌲</b>", s: "Winter: the grove road + shuttle are closed, so you snowshoe/hike in on the Washburn Trail / grove road. You'll reach the Fallen Monarch, Bachelor & Three Graces, and the Grizzly Giant — the biggest tree in the grove.", jump: "mariposa", walk: "~4 mi round trip · ~2.5–3 hr · 500 ft · snowshoe" },
+        { t: "~12:00–12:45 PM", d: "<b>Lunch + leave the park</b>", s: "Quick lunch in Oakhurst on the way out, then point the car home.", dist: "~170 mi home" },
+        { t: "~4:30–5:00 PM", d: "<b>Home in Fremont</b>", s: "Home with plenty of buffer for Monday's meeting.", dist: "~4 hr drive" },
+        { t: "Prefer the Valley?", d: "<b>Optional: Valley trek instead of Mariposa</b>", s: "If the weather's bad or you'd rather hike in the Valley, drive up into Yosemite Valley and do Mirror Lake (easy) or the Vernal Fall footbridge — but then skip Mariposa (there's no time for both).", jump: "mirror-lake", walk: "Mirror Lake 2 mi RT · flat  —or—  Vernal footbridge 1.6 mi RT · 400 ft" }
       ]
     }
   };
