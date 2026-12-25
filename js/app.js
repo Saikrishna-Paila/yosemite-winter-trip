@@ -19,8 +19,8 @@
   /* ---------- Stops ---------- */
   // days: which day filters a stop belongs to. img: file in /images.
   var STOPS = [
-    { id: "oakhurst", wp: true, name: "Hampton Inn, Oakhurst", time: "hotel", days: ["drive"], lat: 37.3344, lng: -119.6460, img: "valley-winter.jpg",
-      blurb: "Your Oakhurst hotel. Drive down here after sunset each day.", walk: "Fuel up here — no gas in the Valley." },
+    { id: "oakhurst", wp: true, name: "Hampton Inn Oakhurst-Yosemite", time: "hotel · booked", days: ["drive"], lat: 37.3395, lng: -119.6446, img: "valley-winter.jpg",
+      blurb: "40740 Highway 41, Oakhurst, CA 93644. Booked: Sat Dec 26 → Sun Dec 27 (1 night), 2-Queen room, 4 adults, $162.35. Free hot breakfast. Drive down here after sunset.", walk: "Fuel up here — no gas in the Valley." },
     { id: "south-entrance", wp: true, name: "South Entrance (Hwy 41)", time: "Sunday route", days: ["drive"], lat: 37.5109, lng: -119.6333, img: "valley-winter.jpg",
       blurb: "Used Sunday, driving up from the Oakhurst hotel. (Saturday you enter via Big Oak Flat.)", walk: "Chinquapin climb." },
     { id: "tunnel-view", name: "Tunnel View", time: "~6:45–7:00 AM Sat ★", days: ["sat", "sun"], lat: 37.7155, lng: -119.6773, img: "tunnel-view.jpg",
@@ -68,12 +68,12 @@
     var bounds = [];
 
     // Waypoint LOGOS (home, pitstop, entrance, hotel) — icons, not numbered
-    var W = { home: [37.5205, -121.9340], oakdale: [37.7666, -120.8470], bigoakflat: [37.8017, -119.8730], hotel: [37.3344, -119.6460] };
+    var W = { home: [37.5205, -121.9340], oakdale: [37.7666, -120.8470], bigoakflat: [37.8017, -119.8730], hotel: [37.3395, -119.6446] };
     [
       { ll: W.home, em: "🏠", name: "Home — Fremont (leave 6 AM)" },
       { ll: W.oakdale, em: "⛽", name: "Pitstop — Oakdale (fuel + breakfast)" },
       { ll: W.bigoakflat, em: "🚪", name: "Big Oak Flat entrance ($35)" },
-      { ll: W.hotel, em: "🏨", name: "Hampton Inn, Oakhurst (sleep)" }
+      { ll: W.hotel, em: "🏨", name: "Hampton Inn Oakhurst-Yosemite · 40740 Hwy 41 (sleep)" }
     ].forEach(function (w) {
       L.marker(w.ll, { icon: L.divIcon({ className: "", html: '<div class="emj">' + w.em + "</div>", iconSize: [28, 28], iconAnchor: [14, 14] }) })
         .addTo(map).bindTooltip(w.name, { direction: "top", className: "maplbl" });
@@ -330,7 +330,7 @@
     var jm = L.map("journeymap", { scrollWheelZoom: false });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 14, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(jm);
     var teal2 = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#0f6e8c";
-    var J = { fremont: [37.5205, -121.9340], oakdale: [37.7666, -120.8470], groveland: [37.8375, -120.2335], bigoakflat: [37.8017, -119.8730], archrock: [37.6830, -119.7320], south: [37.5109, -119.6333], oakhurst: [37.3277, -119.6457], tunnel: [37.7155, -119.6773] };
+    var J = { fremont: [37.5205, -121.9340], oakdale: [37.7666, -120.8470], groveland: [37.8375, -120.2335], bigoakflat: [37.8017, -119.8730], archrock: [37.6830, -119.7320], south: [37.5109, -119.6333], oakhurst: [37.3395, -119.6446], tunnel: [37.7155, -119.6773] };
     function jmark(ll, emoji, label, dir) {
       L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="emj">' + emoji + "</div>", iconSize: [26, 26], iconAnchor: [13, 13] }) })
         .addTo(jm).bindTooltip(label, { permanent: true, direction: dir || "right", className: "maplbl" });
@@ -342,7 +342,7 @@
     jmark(J.archrock, "🚪", "Arch Rock · Hwy 140 — ~4 hr (snow backup)", "right");
     jmark(J.south, "🚪", "South · Hwy 41 (hotel side / night)", "right");
     jmark(J.tunnel, "📷", "Tunnel View → then the Valley", "top");
-    jmark(J.oakhurst, "🏨", "Oakhurst — our hotel (sleep)", "bottom");
+    jmark(J.oakhurst, "🏨", "Hampton Inn Oakhurst-Yosemite — 40740 Hwy 41 (sleep)", "bottom");
     // Day-1 route: Fremont → Hwy 140 → Arch Rock → up to Tunnel View → down to Oakhurst
     var jline = L.polyline([J.fremont, J.oakdale, J.groveland, J.bigoakflat, J.tunnel, J.oakhurst], { color: teal2, weight: 4, opacity: .85, dashArray: "6 9" }).addTo(jm);
     if (L.polylineDecorator && L.Symbol && L.Symbol.arrowHead) {
