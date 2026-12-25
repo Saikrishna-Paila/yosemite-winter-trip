@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Yosemite Winter Run" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Yosemite Winter Run — Dec 26–27, 2026</name>
+    <desc>4-person winter weekend. Base: Hampton Inn Oakhurst-Yosemite. In via Big Oak Flat (Hwy 120). Saturday = Yosemite Valley; Sunday = pick one trek (Vernal / Mirror Lake) or Mariposa Grove sequoias, then home.</desc>
+  </metadata>
+
+  <wpt lat="37.7666" lon="-120.8470"><name>Pitstop — Oakdale (fuel + breakfast)</name><desc>Hwy 120, ~7:45–8:30 AM Sat. Last easy food/gas — no gas in the Valley.</desc><sym>Gas Station</sym></wpt>
+  <wpt lat="37.8017" lon="-119.8730"><name>Big Oak Flat entrance ($35)</name><desc>Saturday entry (Hwy 120, NW) — arrive ~9:50 AM. Carry chains.</desc><sym>Tunnel</sym></wpt>
+  <wpt lat="37.3395" lon="-119.6446"><name>Hampton Inn Oakhurst-Yosemite (base)</name><desc>40740 Highway 41, Oakhurst, CA 93644. Booked Dec 26 to 27 (1 night), 2-Queen, 4 adults, $162.35. Free hot breakfast.</desc><sym>Lodging</sym></wpt>
+  <wpt lat="37.5109" lon="-119.6333"><name>South Entrance (Hwy 41)</name><desc>Sunday route up from Oakhurst; also the road to Mariposa Grove. Chinquapin climb — chains.</desc><sym>Tunnel</sym></wpt>
+
+  <wpt lat="37.7155" lon="-119.6773"><name>1 ★ Tunnel View</name><desc>Sat ~11:00–11:30 AM. El Capitan, Half Dome, Bridalveil in one frame. Drive-up, no walk.</desc><sym>Scenic Area</sym></wpt>
+  <wpt lat="37.7166" lon="-119.6509"><name>2 Bridalveil Fall</name><desc>Sat ~11:30–12:00. 0.5 mi RT paved — icy, wear microspikes.</desc><sym>Waterfall</sym></wpt>
+  <wpt lat="37.7225" lon="-119.6200"><name>3 El Capitan Meadow</name><desc>Sat ~12:15–1:00 PM. Roadside — El Cap's 3,000 ft face. No walk.</desc><sym>Scenic Area</sym></wpt>
+  <wpt lat="37.7441" lon="-119.5987"><name>4 Lunch — Valley Lodge</name><desc>Sat ~1:00–1:45 PM. Base Camp Eatery + Starbucks / Mountain Room.</desc><sym>Restaurant</sym></wpt>
+  <wpt lat="37.7462" lon="-119.5905"><name>5 Cook's Meadow Loop</name><desc>Sat ~1:45–2:30 PM. 1 mi flat boardwalk loop — Yosemite Falls + Half Dome.</desc><sym>Trailhead</sym></wpt>
+  <wpt lat="37.7566" lon="-119.5967"><name>6 Lower Yosemite Fall</name><desc>Sat ~2:30–3:15 PM. 1 mi easy loop to the base of the falls.</desc><sym>Waterfall</sym></wpt>
+  <wpt lat="37.7389" lon="-119.5936"><name>7 Chapel &amp; Swinging Bridge</name><desc>Sat ~3:15–3:45 PM. 1879 chapel + quiet Merced River views. Short walk.</desc><sym>Scenic Area</sym></wpt>
+  <wpt lat="37.7449" lon="-119.5869"><name>8 ★ Sentinel Bridge (sunset)</name><desc>Sat ~3:45–4:55 PM. Half Dome reflection in the Merced — best at sunset. Drive-up.</desc><sym>Scenic Area</sym></wpt>
+  <wpt lat="37.7380" lon="-119.5728"><name>9 Curry Village Ice Rink (optional)</name><desc>Sat evening, optional. Outdoor skating with a Half Dome view.</desc><sym>Flag</sym></wpt>
+
+  <wpt lat="37.7497" lon="-119.5560"><name>10 Mirror Lake (easy)</name><desc>Sun ~10:00 AM–12:00. ~2 mi flat paved walk below Half Dome. Easier option.</desc><sym>Trailhead</sym></wpt>
+  <wpt lat="37.7276" lon="-119.5490"><name>11 Vernal Fall Footbridge</name><desc>Sun ~10:00 AM–12:00. 1.6 mi RT, 400 ft, microspikes. Park at Curry Village. The one real hike.</desc><sym>Waterfall</sym></wpt>
+  <wpt lat="37.5145" lon="-119.6005"><name>Mariposa Grove — Giant Sequoias (optional)</name><desc>Sun option, South Entrance (~30 min from hotel). Winter: road + shuttle closed — ~4 mi RT snowshoe to the Grizzly Giant.</desc><sym>Forest</sym></wpt>
+
+  <rte>
+    <name>Saturday route (Big Oak Flat → Valley → hotel)</name>
+    <rtept lat="37.8017" lon="-119.8730"><name>Big Oak Flat entrance</name></rtept>
+    <rtept lat="37.7155" lon="-119.6773"><name>1 Tunnel View</name></rtept>
+    <rtept lat="37.7166" lon="-119.6509"><name>2 Bridalveil Fall</name></rtept>
+    <rtept lat="37.7225" lon="-119.6200"><name>3 El Capitan Meadow</name></rtept>
+    <rtept lat="37.7441" lon="-119.5987"><name>4 Valley Lodge (lunch)</name></rtept>
+    <rtept lat="37.7462" lon="-119.5905"><name>5 Cook's Meadow</name></rtept>
+    <rtept lat="37.7566" lon="-119.5967"><name>6 Lower Yosemite Fall</name></rtept>
+    <rtept lat="37.7389" lon="-119.5936"><name>7 Chapel</name></rtept>
+    <rtept lat="37.7449" lon="-119.5869"><name>8 Sentinel Bridge</name></rtept>
+    <rtept lat="37.7380" lon="-119.5728"><name>9 Curry Village</name></rtept>
+    <rtept lat="37.3395" lon="-119.6446"><name>Hampton Inn (hotel)</name></rtept>
+  </rte>
+</gpx>
