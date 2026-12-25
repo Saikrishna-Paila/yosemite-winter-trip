@@ -22,7 +22,11 @@
 
   <wpt lat="37.7497" lon="-119.5560"><name>10 Mirror Lake (easy)</name><desc>Sun ~10:00 AM–12:00. ~2 mi flat paved walk below Half Dome. Easier option.</desc><sym>Trailhead</sym></wpt>
   <wpt lat="37.7276" lon="-119.5490"><name>11 Vernal Fall Footbridge</name><desc>Sun ~10:00 AM–12:00. 1.6 mi RT, 400 ft, microspikes. Park at Curry Village. The one real hike.</desc><sym>Waterfall</sym></wpt>
-  <wpt lat="37.5145" lon="-119.6005"><name>Mariposa Grove — Giant Sequoias (optional)</name><desc>Sun option, South Entrance (~30 min from hotel). Winter: road + shuttle closed — ~4 mi RT snowshoe to the Grizzly Giant.</desc><sym>Forest</sym></wpt>
+  <wpt lat="37.5145" lon="-119.6005"><name>Mariposa Grove — Giant Sequoias (optional)</name><desc>Sun option, South Entrance (~30 min from hotel). Winter: road + shuttle closed — ~4 mi RT snowshoe to the Grizzly Giant; walk-through California Tunnel Tree is deeper in (~6-7 mi RT).</desc><sym>Forest</sym></wpt>
+
+  <wpt lat="37.7190" lon="-119.6365"><name>Cathedral Beach (optional)</name><desc>Sat option, Southside Dr. ~0.5 mi RT — El Capitan reflection in the Merced.</desc><sym>Scenic Area</sym></wpt>
+  <wpt lat="37.7405" lon="-119.5790"><name>Conservation Heritage Center (optional)</name><desc>Sat option — 1903 LeConte Memorial Lodge. Normally closed in late Dec; exterior views only.</desc><sym>Building</sym></wpt>
+  <wpt lat="37.7320" lon="-119.5585"><name>Happy Isles (optional)</name><desc>Sun option — passed on the Mirror Lake / Vernal footbridge walk. ~1 mi in.</desc><sym>Trailhead</sym></wpt>
 
   <rte>
     <name>Saturday route (Big Oak Flat → Valley → hotel)</name>

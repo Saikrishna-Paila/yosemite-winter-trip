@@ -30,7 +30,13 @@
   <Folder><name>Sunday — pick one</name>
   <Placemark><name>10 Mirror Lake (easy)</name><description>Sun ~10:00 AM–12:00. ~2 mi flat paved walk below Half Dome. Easier option.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.5560,37.7497,0</coordinates></Point></Placemark>
   <Placemark><name>11 Vernal Fall Footbridge</name><description>Sun ~10:00 AM–12:00. 1.6 mi RT, 400 ft climb, microspikes. Park at Curry Village. The one real hike.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.5490,37.7276,0</coordinates></Point></Placemark>
-  <Placemark><name>🌲 Mariposa Grove — Giant Sequoias (optional)</name><description>Sun option, South Entrance (~30 min from hotel, on the way out). Winter: grove road + shuttle closed — ~4 mi round trip snowshoe to the Grizzly Giant.</description><styleUrl>#key</styleUrl><Point><coordinates>-119.6005,37.5145,0</coordinates></Point></Placemark>
+  <Placemark><name>🌲 Mariposa Grove — Giant Sequoias (optional)</name><description>Sun option, South Entrance (~30 min from hotel, on the way out). Winter: grove road + shuttle closed — ~4 mi round trip snowshoe to the Grizzly Giant; the walk-through California Tunnel Tree is deeper in (~6-7 mi RT).</description><styleUrl>#key</styleUrl><Point><coordinates>-119.6005,37.5145,0</coordinates></Point></Placemark>
+  </Folder>
+
+  <Folder><name>Bonus photo spots (optional)</name>
+  <Placemark><name>📷 Cathedral Beach (optional)</name><description>Sat option, Southside Dr. ~0.5 mi RT — El Capitan reflected in the Merced. Classic easy winter shot.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.6365,37.7190,0</coordinates></Point></Placemark>
+  <Placemark><name>📷 Conservation Heritage Center (optional)</name><description>Sat option — historic 1903 LeConte Memorial Lodge near Housekeeping Camp. Seasonal: normally CLOSED in late Dec (exterior views only).</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.5790,37.7405,0</coordinates></Point></Placemark>
+  <Placemark><name>📷 Happy Isles (optional)</name><description>Sun option — bridge + river islands at the head of the Valley; passed on the Mirror Lake / Vernal footbridge walk. ~1 mi in.</description><styleUrl>#stop</styleUrl><Point><coordinates>-119.5585,37.7320,0</coordinates></Point></Placemark>
   </Folder>
 
   <Placemark><name>Saturday route (Big Oak Flat → Valley → hotel)</name><styleUrl>#route</styleUrl><LineString><tessellate>1</tessellate><coordinates>

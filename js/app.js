@@ -114,10 +114,30 @@
     var mgLL = [37.5145, -119.6005];
     var mgM = L.marker(mgLL, { icon: L.divIcon({ className: "", html: '<div class="emj opt">🌲</div>', iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(map);
     mgM.bindTooltip("🌲 Mariposa Grove (optional · ~4 mi snowshoe)", { direction: "top", className: "maplbl" });
-    mgM.bindPopup('<div class="pop"><div class="pb"><span class="pt">Optional · Sunday swap</span><h4>🌲 Mariposa Grove of Giant Sequoias</h4><p>Right at the South Entrance on Hwy 41. In winter the grove road &amp; shuttle are closed, so it\'s reachable on foot only: ~2 mi each way (~4 mi round trip, ~500 ft). Do this <b>instead of</b> the Valley trek if weather &amp; energy allow. Glacier Point &amp; Sentinel Dome are closed all winter.</p></div></div>');
+    mgM.bindPopup('<div class="pop"><div class="pb"><span class="pt">Optional · Sunday swap</span><h4>🌲 Mariposa Grove of Giant Sequoias</h4><p>Right at the South Entrance on Hwy 41. In winter the grove road &amp; shuttle are closed, so it\'s reachable on foot only: ~2 mi each way to the Grizzly Giant (~4 mi round trip, ~500 ft); the famous California Tunnel Tree (the walk-through sequoia) sits a bit deeper in — roughly 6–7 mi round trip in winter with the road closed. Do this <b>instead of</b> the Valley trek if weather &amp; energy allow. Glacier Point &amp; Sentinel Dome are closed all winter.</p></div></div>');
     markers["mariposa"] = mgM;
     bounds.push(mgLL);
     L.polyline([mgLL, [mgLL[0] + 0.004, mgLL[1] + 0.004]], { color: RED, weight: 2, opacity: .85, dashArray: "2 5" }).addTo(map);
+
+    // Bonus winter photo spots (OPTIONAL) — not numbered, so the main 1–11 plan stays clean
+    var EXTRAS = [
+      { id: "cathedral-beach", day: "sat", ll: [37.7190, -119.6365], name: "Cathedral Beach", time: "Optional · Sat — El Capitan reflection",
+        blurb: "Quiet Merced River beach off Southside Dr with El Capitan mirrored in the water — a classic winter shot. Short walk from the picnic-area pullout.", walk: true },
+      { id: "heritage-center", day: "sat", ll: [37.7405, -119.5790], name: "Conservation Heritage Center", time: "Optional · Sat — likely CLOSED in winter",
+        blurb: "The historic 1903 stone LeConte Memorial Lodge near Housekeeping Camp. Photogenic from outside, but it's a seasonal building — normally <b>closed in late December</b>, so expect exterior views only.", walk: false },
+      { id: "happy-isles", day: "sun", ll: [37.7320, -119.5585], name: "Happy Isles", time: "Optional · Sun — on the Mirror/Vernal walk",
+        blurb: "The bridge and river islands at the head of the Valley. You pass this on the way to Mirror Lake or the Vernal Fall footbridge, so it's a free bonus. ~1 mi in from the Valley parking.", walk: true }
+    ];
+    EXTRAS.forEach(function (x) {
+      var color = x.day === "sun" ? RED : BLUE;
+      var m = L.marker(x.ll, { icon: L.divIcon({ className: "", html: '<div class="emj opt">📷</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(map);
+      m.bindTooltip("📷 " + x.name + " (optional)" + (x.walk ? " 🥾" : ""), { direction: "top", className: "maplbl" });
+      m.bindPopup('<div class="pop"><div class="pb"><span class="pt">' + x.time + '</span><h4>📷 ' + x.name + '</h4><p>' + x.blurb + '</p><div class="plinks"><a href="https://www.google.com/maps/dir/?api=1&destination=' + x.ll[0] + ',' + x.ll[1] + '" target="_blank" rel="noopener">Google Maps</a><a href="https://maps.apple.com/?daddr=' + x.ll[0] + ',' + x.ll[1] + '&dirflg=d" target="_blank" rel="noopener">Apple Maps</a></div></div></div>');
+      m._day = x.day;
+      markers[x.id] = m;
+      bounds.push(x.ll);
+      if (x.walk) { L.polyline([x.ll, [x.ll[0] + 0.004, x.ll[1] + 0.004]], { color: color, weight: 2, opacity: .7, dashArray: "1 5" }).addTo(map); }
+    });
 
     // Legend — numbered, blue = Sat / red = Sun, 🥾 = walk
     var legEl = document.getElementById("maplegend");
@@ -127,7 +147,10 @@
         return '<li><span class="lnum" style="background:' + color + '">' + v.n + "</span>" +
           '<a href="#" data-jump="' + v.id + '">' + s.name + (v.walk ? " 🥾" : "") + (v.day === "sun" ? " · Sun" : "") + "</a></li>";
       }).join("") +
-        '<li><span class="lnum opt">🌲</span><a href="#" data-jump="mariposa">Mariposa Grove · optional snowshoe (Sun)</a></li>';
+        '<li><span class="lnum opt">🌲</span><a href="#" data-jump="mariposa">Mariposa Grove · optional snowshoe (Sun)</a></li>' +
+        EXTRAS.map(function (x) {
+          return '<li><span class="lnum opt">📷</span><a href="#" data-jump="' + x.id + '">' + x.name + ' · optional' + (x.day === "sun" ? " (Sun)" : "") + (x.walk ? " 🥾" : "") + "</a></li>";
+        }).join("");
     }
 
     // Saturday route (BLUE) — home → pitstop → entrance → valley stops → hotel
@@ -180,6 +203,11 @@
           var show = (day === "all" || day === "drive" || v.day === day);
           if (show) { m.addTo(map); } else { map.removeLayer(m); }
         });
+        EXTRAS.forEach(function (x) {
+          var m = markers[x.id]; if (!m) return;
+          var show = (day === "all" || day === "drive" || x.day === day);
+          if (show) { m.addTo(map); } else { map.removeLayer(m); }
+        });
         var showSat = (day === "all" || day === "drive" || day === "sat"), showSun = (day === "all" || day === "sun");
         satLine.setStyle({ opacity: showSat ? .9 : 0 });
         sunLine.setStyle({ opacity: showSun ? .9 : 0 });
@@ -207,7 +235,9 @@
         { t: "~11:00–11:45 AM", d: "<b>① Tunnel View ☀️</b>", s: "Park and walk 2 min to the stone wall — the iconic wide frame of El Capitan, Half Dome & Bridalveil. Midday winter light is still gorgeous and crowds are light.", jump: "tunnel-view", walk: "no walk · viewpoint" },
         { t: "~11:45 AM–12:15", d: "<b>② Bridalveil Fall</b>", s: "Right below Tunnel View. Paved path to the base viewpoint; slick/icy in winter — wear microspikes.", jump: "bridalveil", walk: "0.5 mi round trip · ~20 min · 80 ft", dist: "~2 mi drive" },
         { t: "~12:15–1:00 PM", d: "<b>③ El Capitan Meadow</b>", s: "Roadside pullout — look straight up El Cap's 3,000 ft granite face (climbers sometimes visible). No walk needed.", jump: "el-capitan", walk: "roadside · no walk", dist: "~3 mi drive" },
+        { t: "optional", d: "<b>📷 Cathedral Beach (optional)</b>", s: "Quick detour off Southside Dr — a quiet Merced beach with El Capitan reflected in the water. One of the best easy winter shots in the Valley.", jump: "cathedral-beach", walk: "~0.5 mi round trip · easy" },
         { t: "~1:00–1:45 PM", d: "<b>④ Lunch — Valley Lodge</b>", s: "Base Camp Eatery food court + Starbucks, or the Mountain Room. Warm up and refuel — open year-round.", jump: "lodge", dist: "~3 mi drive" },
+        { t: "optional", d: "<b>📷 Conservation Heritage Center (optional)</b>", s: "The historic 1903 stone LeConte Memorial Lodge near Housekeeping Camp. Nice exterior shot — but it's a seasonal building, normally <b>closed in late December</b>, so don't count on getting inside.", jump: "heritage-center", walk: "drive-up / short walk" },
         { t: "~1:45–2:30 PM", d: "<b>⑤ Cook's Meadow Loop</b>", s: "Flat boardwalk loop with wide views of Yosemite Falls, Half Dome and Sentinel Rock.", jump: "cooks-meadow", walk: "1 mi loop · ~30 min · flat" },
         { t: "~2:30–3:15 PM", d: "<b>⑥ Lower Yosemite Fall</b>", s: "Easy paved loop to the base of the falls — often framed in ice in winter. Flow is modest in late Dec.", jump: "lower-yosemite", walk: "1 mi loop · ~30 min · flat", dist: "~1 mi drive" },
         { t: "~3:15–3:45 PM", d: "<b>⑦ Chapel + Swinging Bridge</b>", s: "The little 1879 chapel under the cliffs, plus quiet Merced River views at Swinging Bridge.", jump: "chapel", walk: "short · ~5 min each", dist: "~1 mi drive" },
@@ -222,7 +252,8 @@
         { t: "~7:30–8:15 AM", d: "<b>Breakfast at hotel + check out</b>", s: "Free hot breakfast at the Hampton Inn. Load the car, check out, and top off the gas tank in Oakhurst.", dist: "Oakhurst" },
         { t: "~8:15–9:45 AM", d: "<b>Drive straight to the trailhead</b>", s: "Up Hwy 41 over Chinquapin into the Valley (~1h20). You pass Tunnel View on the way in — no need to stop again, head straight to the trek. Carry chains.", jump: "vernal", dist: "~1h20" },
         { t: "~10:15 AM–12:30 PM", d: "<b>⑩ / ⑪ TREK — pick one</b>", s: "Mirror Lake (easy) or the Vernal Fall footbridge (the real hike). Be off the trail by ~12:30 so you can drive home.", jump: "mirror-lake", walk: "⑩ Mirror Lake 2 mi RT · flat, easy  —or—  ⑪ Vernal footbridge 1.6 mi RT · 400 ft · moderate · microspikes" },
-        { t: "Optional swap", d: "<b>🌲 Mariposa Grove — instead of the Valley trek</b>", s: "Giant sequoias right at the South Entrance on Hwy 41 (~25 min from the hotel, on the way in). Winter: grove road + shuttle closed, so it's a snowshoe/hike. Do this OR the Valley trek — not both. (Glacier Point &amp; Sentinel Dome stay closed all winter.)", jump: "mariposa", walk: "~4 mi round trip · ~2.5–3 hr · 500 ft · snowshoe" },
+        { t: "on the walk", d: "<b>📷 Happy Isles (optional)</b>", s: "The bridge and river islands at the head of the Valley — you pass it on the way to Mirror Lake or the Vernal footbridge, so it's a free bonus view. No extra detour.", jump: "happy-isles", walk: "~1 mi in · passed en route" },
+        { t: "Optional swap", d: "<b>🌲 Mariposa Grove — instead of the Valley trek</b>", s: "Giant sequoias right at the South Entrance on Hwy 41 (~25 min from the hotel, on the way in). Winter: grove road + shuttle closed, so it's a snowshoe/hike to the Grizzly Giant (~4 mi RT); the walk-through California Tunnel Tree is deeper in (~6–7 mi RT). Do this OR the Valley trek — not both. (Glacier Point &amp; Sentinel Dome stay closed all winter.)", jump: "mariposa", walk: "~4 mi round trip · ~2.5–3 hr · 500 ft · snowshoe" },
         { t: "~12:30–1:30 PM", d: "<b>Leave the park</b>", s: "Fuel in Oakhurst / Oakdale on the way out (no gas in the Valley).", dist: "~170 mi home" },
         { t: "~5:00–6:00 PM", d: "<b>Home in Fremont</b>", s: "Easy evening, ready for Monday's meeting.", dist: "~4–4.5 hr drive" }
       ]
