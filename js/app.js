@@ -29,12 +29,6 @@
       blurb: "Nearly always flowing. Quick walk to the base, right after you drop into the Valley.", walk: "0.5 mi round trip. 'Icy and very slick' — wear traction." },
     { id: "el-capitan", name: "El Capitan Meadow", time: "~8:30–9:15 AM Sat", days: ["sat"], lat: 37.7225, lng: -119.6200, img: "el-capitan.jpg",
       blurb: "Roadside pullouts with morning light on El Cap's 3,000-foot face.", walk: "Roadside on Northside Dr. No walk needed." },
-    { id: "valley-view", name: "Valley View", time: "~12:00 PM Sat", days: ["sat"], lat: 37.7166, lng: -119.6667, img: "tunnel-view.jpg",
-      blurb: "Roadside classic on Northside Dr — El Capitan, Bridalveil Fall and the Merced River in one frame, with reflections when the water is still.", walk: "Drive-up pullout. No walk." },
-    { id: "yosemite-village", name: "Yosemite Village", time: "~2:40 PM Sat", days: ["sat"], lat: 37.7484, lng: -119.5873, img: "valley-winter.jpg",
-      blurb: "Visitor Center, Yosemite Museum and the Ansel Adams Gallery — indoor history and photography, a good warm-up if it's cold or snowing.", walk: "Indoor. Short walk between buildings." },
-    { id: "ahwahnee", name: "The Ahwahnee Hotel", time: "~3:10 PM Sat", days: ["sat"], lat: 37.7460, lng: -119.5730, img: "valley-winter.jpg",
-      blurb: "The grand 1927 lodge — soaring Great Lounge, huge fireplaces and Half Dome views. A warm refuge for coffee or lunch; wander the lobby even if you don't dine.", walk: "Indoor. Park and walk in." },
     { id: "chapel", name: "Chapel & Swinging Bridge", time: "~9:15–10:00 AM Sat", days: ["sat"], lat: 37.7389, lng: -119.5936, img: "chapel.jpg",
       blurb: "The little 1879 chapel under the granite walls, plus the quiet Merced River views at Swinging Bridge.", walk: "Drive-up / very short walk on Southside Dr." },
     { id: "cooks-meadow", name: "Cook's Meadow Loop", time: "~10:00–11:00 AM Sat", days: ["sat"], lat: 37.7462, lng: -119.5905, img: "yosemite-falls.jpg",
@@ -50,9 +44,7 @@
     { id: "sentinel", name: "Sentinel Bridge (sunset)", time: "~3:30–4:55 PM Sat ★", days: ["sat"], lat: 37.7449, lng: -119.5869, img: "half-dome.jpg",
       blurb: "The classic Half Dome reflection in the Merced — best in winter when the water is low and still, lit by sunset.", walk: "Drive-up. Small lot on Sentinel Dr." },
     { id: "ice-rink", name: "Curry Village Ice Rink", time: "Sat evening (optional)", days: ["sat"], lat: 37.7380, lng: -119.5728, img: "valley-winter.jpg",
-      blurb: "Outdoor skating with a Half Dome view and a fire pit. A fun way to close the day before driving back to Oakhurst.", walk: "Sessions incl. 7:00–9:30 PM. Call (209) 372-8210." },
-    { id: "mariposa", name: "Mariposa Grove (Giant Sequoias)", time: "Sun morning", days: ["sun"], lat: 37.5145, lng: -119.6005, img: "valley-winter.jpg",
-      blurb: "The giant sequoias — Fallen Monarch, Bachelor & Three Graces, and the Grizzly Giant (the biggest tree here). Right at the South Entrance on Hwy 41. In winter the grove road + shuttle are closed, so you snowshoe/hike in.", walk: "~4 mi round trip, ~500 ft. Snowshoe/hike — grove road closed in winter." }
+      blurb: "Outdoor skating with a Half Dome view and a fire pit. A fun way to close the day before driving back to Oakhurst.", walk: "Sessions incl. 7:00–9:30 PM. Call (209) 372-8210." }
   ];
 
   // Winter photos (Wikimedia Commons, CC / public domain) bundled locally in /images.
@@ -92,17 +84,15 @@
     var VALLEY = [
       { id: "tunnel-view", n: 1, day: "sat", star: true },
       { id: "bridalveil", n: 2, day: "sat", walk: true },
-      { id: "valley-view", n: 3, day: "sat" },
-      { id: "el-capitan", n: 4, day: "sat" },
-      { id: "lodge", n: 5, day: "sat" },
-      { id: "cooks-meadow", n: 6, day: "sat", walk: true },
-      { id: "lower-yosemite", n: 7, day: "sat", walk: true },
-      { id: "yosemite-village", n: 8, day: "sat" },
-      { id: "ahwahnee", n: 9, day: "sat" },
-      { id: "chapel", n: 10, day: "sat" },
-      { id: "sentinel", n: 11, day: "sat", star: true },
-      { id: "ice-rink", n: 12, day: "sat" },
-      { id: "mariposa", n: 13, day: "sun", walk: true }
+      { id: "el-capitan", n: 3, day: "sat" },
+      { id: "lodge", n: 4, day: "sat" },
+      { id: "cooks-meadow", n: 5, day: "sat", walk: true },
+      { id: "lower-yosemite", n: 6, day: "sat", walk: true },
+      { id: "chapel", n: 7, day: "sat" },
+      { id: "sentinel", n: 8, day: "sat", star: true },
+      { id: "ice-rink", n: 9, day: "sat" },
+      { id: "mirror-lake", n: 10, day: "sun", walk: true },
+      { id: "vernal", n: 11, day: "sun", walk: true }
     ];
     function numIcon(n, color, star) {
       return L.divIcon({ className: "", html: '<div class="np" style="background:' + color + ';border-color:#fff;' + (star ? "box-shadow:0 0 0 3px " + color + "66,0 1px 4px rgba(0,0,0,.5);width:32px;height:32px;" : "") + '">' + n + "</div>", iconSize: star ? [32, 32] : [28, 28], iconAnchor: star ? [16, 16] : [14, 14] });
@@ -120,14 +110,14 @@
       if (v.walk) { L.polyline([[s.lat, s.lng], [s.lat + 0.004, s.lng + 0.004]], { color: color, weight: 2, opacity: .85, dashArray: "2 5" }).addTo(map); }
     });
 
-    // Optional Valley alternatives — do these instead of Mariposa if you'd rather hike in the Valley (not numbered)
-    ["mirror-lake", "vernal"].forEach(function (id) {
-      var s = byId(id);
-      var m = L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: '<div class="emj opt">🥾</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(map);
-      m.bindTooltip("Optional Valley alt · " + s.name, { direction: "top", className: "maplbl" });
-      m.bindPopup('<div class="pop"><img src="' + imgPath(s) + '" alt="' + s.name + '" loading="lazy"><div class="pb"><span class="pt">Optional · instead of Mariposa</span><h4>🥾 ' + s.name + '</h4><p>' + s.blurb + '</p></div></div>');
-      markers[id] = m; bounds.push([s.lat, s.lng]);
-    });
+    // Mariposa Grove — OPTIONAL winter snowshoe (grove road + shuttle closed; ~4 mi round trip on foot)
+    var mgLL = [37.5145, -119.6005];
+    var mgM = L.marker(mgLL, { icon: L.divIcon({ className: "", html: '<div class="emj opt">🌲</div>', iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(map);
+    mgM.bindTooltip("🌲 Mariposa Grove (optional · ~4 mi snowshoe)", { direction: "top", className: "maplbl" });
+    mgM.bindPopup('<div class="pop"><div class="pb"><span class="pt">Optional · Sunday swap</span><h4>🌲 Mariposa Grove of Giant Sequoias</h4><p>Right at the South Entrance on Hwy 41. In winter the grove road &amp; shuttle are closed, so it\'s reachable on foot only: ~2 mi each way (~4 mi round trip, ~500 ft). Do this <b>instead of</b> the Valley trek if weather &amp; energy allow. Glacier Point &amp; Sentinel Dome are closed all winter.</p></div></div>');
+    markers["mariposa"] = mgM;
+    bounds.push(mgLL);
+    L.polyline([mgLL, [mgLL[0] + 0.004, mgLL[1] + 0.004]], { color: RED, weight: 2, opacity: .85, dashArray: "2 5" }).addTo(map);
 
     // Legend — numbered, blue = Sat / red = Sun, 🥾 = walk
     var legEl = document.getElementById("maplegend");
@@ -137,12 +127,11 @@
         return '<li><span class="lnum" style="background:' + color + '">' + v.n + "</span>" +
           '<a href="#" data-jump="' + v.id + '">' + s.name + (v.walk ? " 🥾" : "") + (v.day === "sun" ? " · Sun" : "") + "</a></li>";
       }).join("") +
-        '<li><span class="lnum opt">🥾</span><a href="#" data-jump="mirror-lake">Mirror Lake · optional Valley alt</a></li>' +
-        '<li><span class="lnum opt">🥾</span><a href="#" data-jump="vernal">Vernal Fall · optional Valley alt</a></li>';
+        '<li><span class="lnum opt">🌲</span><a href="#" data-jump="mariposa">Mariposa Grove · optional snowshoe (Sun)</a></li>';
     }
 
     // Saturday route (BLUE) — home → pitstop → entrance → valley stops → hotel
-    var satLine = L.polyline([W.home, W.oakdale, W.bigoakflat, ll("tunnel-view"), ll("bridalveil"), ll("valley-view"), ll("el-capitan"), ll("lodge"), ll("cooks-meadow"), ll("lower-yosemite"), ll("yosemite-village"), ll("ahwahnee"), ll("chapel"), ll("sentinel"), ll("ice-rink"), W.hotel], { color: BLUE, weight: 4, opacity: .9 }).addTo(map);
+    var satLine = L.polyline([W.home, W.oakdale, W.bigoakflat, ll("tunnel-view"), ll("bridalveil"), ll("el-capitan"), ll("lodge"), ll("cooks-meadow"), ll("lower-yosemite"), ll("chapel"), ll("sentinel"), ll("ice-rink"), W.hotel], { color: BLUE, weight: 4, opacity: .9 }).addTo(map);
 
     // Distance + time label on each blue segment (4th field = valley leg, shown only when zoomed in)
     var SAT_LEGS = [
@@ -150,16 +139,13 @@
       [W.oakdale, W.bigoakflat, "~45 mi · 1h15"],
       [W.bigoakflat, ll("tunnel-view"), "~24 mi · 50 min"],
       [ll("tunnel-view"), ll("bridalveil"), "~2 mi · 6 min", 1],
-      [ll("bridalveil"), ll("valley-view"), "~1 mi · 4 min", 1],
-      [ll("valley-view"), ll("el-capitan"), "~2.5 mi · 7 min", 1],
+      [ll("bridalveil"), ll("el-capitan"), "~3 mi · 7 min", 1],
       [ll("el-capitan"), ll("lodge"), "~3 mi · 8 min", 1],
-      [ll("lodge"), ll("cooks-meadow"), "~0.7 mi · 3 min", 1],
-      [ll("cooks-meadow"), ll("lower-yosemite"), "~0.6 mi · 3 min", 1],
-      [ll("lower-yosemite"), ll("yosemite-village"), "~0.8 mi · 3 min", 1],
-      [ll("yosemite-village"), ll("ahwahnee"), "~0.9 mi · 4 min", 1],
-      [ll("ahwahnee"), ll("chapel"), "~1.3 mi · 5 min", 1],
-      [ll("chapel"), ll("sentinel"), "~0.8 mi · 3 min", 1],
-      [ll("sentinel"), ll("ice-rink"), "~1.5 mi · 6 min", 1],
+      [ll("lodge"), ll("cooks-meadow"), "~1 mi · 4 min", 1],
+      [ll("cooks-meadow"), ll("lower-yosemite"), "~0.5 mi · 3 min", 1],
+      [ll("lower-yosemite"), ll("chapel"), "~1.5 mi · 5 min", 1],
+      [ll("chapel"), ll("sentinel"), "~1 mi · 4 min", 1],
+      [ll("sentinel"), ll("ice-rink"), "~2 mi · 7 min", 1],
       [ll("ice-rink"), W.hotel, "~45 mi · 1h20"]
     ];
     var satLblMajor = L.layerGroup(), satLblValley = L.layerGroup();
@@ -172,8 +158,8 @@
     function updSegZoom() { if (map.getZoom() >= 12) { if (!map.hasLayer(satLblValley)) satLblValley.addTo(map); } else if (map.hasLayer(satLblValley)) { map.removeLayer(satLblValley); } }
     map.on("zoomend", updSegZoom); setTimeout(updSegZoom, 120);
 
-    // Sunday route (RED) — hotel → Mariposa Grove (sequoias) → home
-    var sunLine = L.polyline([W.hotel, ll("mariposa"), W.home], { color: RED, weight: 4, opacity: .9 }).addTo(map);
+    // Sunday route (RED) — hotel → Valley → trek → home
+    var sunLine = L.polyline([W.hotel, ll("tunnel-view"), ll("mirror-lake"), ll("vernal"), W.home], { color: RED, weight: 4, opacity: .9 }).addTo(map);
 
     if (L.polylineDecorator && L.Symbol && L.Symbol.arrowHead) {
       L.polylineDecorator(satLine, { patterns: [{ offset: 18, repeat: 60, symbol: L.Symbol.arrowHead({ pixelSize: 11, polygon: true, pathOptions: { stroke: false, fillColor: BLUE, fillOpacity: 1 } }) }] }).addTo(map);
@@ -218,30 +204,28 @@
         { t: "6:00 AM", d: "<b>Depart Fremont</b>", s: "I-580 → I-205 → Hwy 120 E (Manteca → Oakdale → Groveland) to Big Oak Flat — the fastest way in. Carry chains (Priest Grade can be chain-controlled).", dist: "~165 mi · ~3h10 drive" },
         { t: "~7:45–8:30 AM", d: "<b>Pitstop — coffee + breakfast + fuel</b>", s: "Oakdale on Hwy 120 — last easy food/gas town (Groveland too, closer to the park). Fill the tank: there's no gas in the Valley.", dist: "fuel stop" },
         { t: "~9:50 AM", d: "<b>Big Oak Flat entrance ($35)</b>", s: "Enter from the NW, descend into the Valley, then head up Wawona Rd to Tunnel View. Carry chains — they can be required any time.", dist: "arrive the park" },
-        { t: "~11:00–11:30 AM", d: "<b>① Tunnel View ☀️</b>", s: "Park and walk 2 min to the stone wall — the iconic wide frame of El Capitan, Half Dome & Bridalveil. Midday winter light is still gorgeous and crowds are light.", jump: "tunnel-view", walk: "no walk · viewpoint" },
-        { t: "~11:30 AM–12:00", d: "<b>② Bridalveil Fall</b>", s: "Right below Tunnel View. Paved path to the base viewpoint; slick/icy in winter — wear microspikes.", jump: "bridalveil", walk: "0.5 mi round trip · ~20 min · 80 ft", dist: "~2 mi drive" },
-        { t: "~12:00–12:15 PM", d: "<b>③ Valley View</b>", s: "Quick roadside pull-over on Northside Dr — El Capitan, Bridalveil Fall and the Merced River in one frame, with reflections when the water is still.", jump: "valley-view", walk: "roadside · no walk", dist: "~1 mi drive" },
-        { t: "~12:15–12:45 PM", d: "<b>④ El Capitan Meadow</b>", s: "Roadside pullout — look straight up El Cap's 3,000 ft granite face (climbers sometimes visible). No walk needed.", jump: "el-capitan", walk: "roadside · no walk", dist: "~2.5 mi drive" },
-        { t: "~12:45–1:30 PM", d: "<b>⑤ Lunch — Valley Lodge</b>", s: "Base Camp Eatery food court + Starbucks, or the Mountain Room. Warm up and refuel — open year-round.", jump: "lodge", dist: "~3 mi drive" },
-        { t: "~1:30–2:00 PM", d: "<b>⑥ Cook's Meadow Loop</b>", s: "Flat boardwalk loop with wide views of Yosemite Falls, Half Dome and Sentinel Rock.", jump: "cooks-meadow", walk: "1 mi loop · ~30 min · flat" },
-        { t: "~2:00–2:40 PM", d: "<b>⑦ Lower Yosemite Fall</b>", s: "Easy paved loop to the base of the falls — often framed in ice in winter. Flow is modest in late Dec.", jump: "lower-yosemite", walk: "1 mi loop · ~30 min · flat", dist: "~1 mi drive" },
-        { t: "~2:40–3:10 PM", d: "<b>⑧ Yosemite Village (if time)</b>", s: "Visitor Center, Yosemite Museum & the Ansel Adams Gallery — indoor history & photography, and a good warm-up if it's cold or snowing.", jump: "yosemite-village", walk: "indoor · short walk", dist: "~1 mi drive" },
-        { t: "~3:10–3:40 PM", d: "<b>⑨ The Ahwahnee Hotel</b>", s: "Warm up in the grand 1927 lodge — the Great Lounge, big fireplaces and Half Dome views. Coffee/snack or just wander the lobby, even if you don't dine.", jump: "ahwahnee", walk: "indoor · park & walk in", dist: "~1 mi drive" },
-        { t: "~3:40–4:00 PM", d: "<b>⑩ Chapel + Swinging Bridge</b>", s: "The little 1879 chapel under the cliffs, plus quiet Merced River views at Swinging Bridge.", jump: "chapel", walk: "short · ~5 min each", dist: "~1 mi drive" },
-        { t: "~4:00–4:55 PM", d: "<b>⑪ Sentinel Bridge — sunset 📸</b>", s: "Drive-up; 2-min walk onto the bridge. Half Dome reflected in the Merced — best at sunset with low, still winter water.", jump: "sentinel", walk: "drive-up · 2 min", dist: "~1 mi drive" },
-        { t: "~5:00–6:20 PM", d: "<b>Drive to Hampton Inn, Oakhurst</b>", s: "Up Wawona Rd past Tunnel View, over Chinquapin, down Hwy 41 to Oakhurst (dark — drive slow). Check in + dinner. Optional first: ⑫ Curry Village ice rink, but it means a later dark drive.", jump: "ice-rink", dist: "~1h20 to hotel" }
+        { t: "~11:00–11:45 AM", d: "<b>① Tunnel View ☀️</b>", s: "Park and walk 2 min to the stone wall — the iconic wide frame of El Capitan, Half Dome & Bridalveil. Midday winter light is still gorgeous and crowds are light.", jump: "tunnel-view", walk: "no walk · viewpoint" },
+        { t: "~11:45 AM–12:15", d: "<b>② Bridalveil Fall</b>", s: "Right below Tunnel View. Paved path to the base viewpoint; slick/icy in winter — wear microspikes.", jump: "bridalveil", walk: "0.5 mi round trip · ~20 min · 80 ft", dist: "~2 mi drive" },
+        { t: "~12:15–1:00 PM", d: "<b>③ El Capitan Meadow</b>", s: "Roadside pullout — look straight up El Cap's 3,000 ft granite face (climbers sometimes visible). No walk needed.", jump: "el-capitan", walk: "roadside · no walk", dist: "~3 mi drive" },
+        { t: "~1:00–1:45 PM", d: "<b>④ Lunch — Valley Lodge</b>", s: "Base Camp Eatery food court + Starbucks, or the Mountain Room. Warm up and refuel — open year-round.", jump: "lodge", dist: "~3 mi drive" },
+        { t: "~1:45–2:30 PM", d: "<b>⑤ Cook's Meadow Loop</b>", s: "Flat boardwalk loop with wide views of Yosemite Falls, Half Dome and Sentinel Rock.", jump: "cooks-meadow", walk: "1 mi loop · ~30 min · flat" },
+        { t: "~2:30–3:15 PM", d: "<b>⑥ Lower Yosemite Fall</b>", s: "Easy paved loop to the base of the falls — often framed in ice in winter. Flow is modest in late Dec.", jump: "lower-yosemite", walk: "1 mi loop · ~30 min · flat", dist: "~1 mi drive" },
+        { t: "~3:15–3:45 PM", d: "<b>⑦ Chapel + Swinging Bridge</b>", s: "The little 1879 chapel under the cliffs, plus quiet Merced River views at Swinging Bridge.", jump: "chapel", walk: "short · ~5 min each", dist: "~1 mi drive" },
+        { t: "~3:45–4:55 PM", d: "<b>⑧ Sentinel Bridge — sunset 📸</b>", s: "Drive-up; 2-min walk onto the bridge. Half Dome reflected in the Merced — best at sunset with low, still winter water.", jump: "sentinel", walk: "drive-up · 2 min", dist: "~1.5 mi drive" },
+        { t: "~5:00–6:20 PM", d: "<b>Drive to Hampton Inn, Oakhurst</b>", s: "Up Wawona Rd past Tunnel View, over Chinquapin, down Hwy 41 to Oakhurst (dark — drive slow). Check in + dinner. Optional first: ⑨ Curry Village ice rink, but it means a later dark drive.", jump: "ice-rink", dist: "~1h20 to hotel" }
       ]
     },
     sun: {
-      title: "Sunday Dec 27", tag: "Hotel breakfast → giant sequoias → home",
-      note: "Free breakfast at the hotel, then the Mariposa Grove of Giant Sequoias — right at the South Entrance on your way out — before an easy drive home. (Saturday already covers the whole Valley.)",
+      title: "Sunday Dec 27", tag: "Hotel breakfast → trek → home",
+      note: "Free breakfast at the hotel, back up into the Valley for the trek, then an easy drive home with buffer for Monday.",
       items: [
-        { t: "~7:30–8:00 AM", d: "<b>Breakfast at hotel + check out</b>", s: "Free hot breakfast at the Hampton Inn. Load the car, check out, and top off the gas tank in Oakhurst.", dist: "Oakhurst" },
-        { t: "~8:00–8:30 AM", d: "<b>Drive to Mariposa Grove</b>", s: "Up Hwy 41 to the South Entrance — the grove is right there. Park near the South Entrance / Welcome Plaza. Carry chains.", jump: "mariposa", dist: "~17 mi · ~30 min" },
-        { t: "~8:45 AM–12:00 PM", d: "<b>⑬ Mariposa Grove — Giant Sequoias 🌲</b>", s: "Winter: the grove road + shuttle are closed, so you snowshoe/hike in on the Washburn Trail / grove road. You'll reach the Fallen Monarch, Bachelor & Three Graces, and the Grizzly Giant — the biggest tree in the grove.", jump: "mariposa", walk: "~4 mi round trip · ~2.5–3 hr · 500 ft · snowshoe" },
-        { t: "~12:00–12:45 PM", d: "<b>Lunch + leave the park</b>", s: "Quick lunch in Oakhurst on the way out, then point the car home.", dist: "~170 mi home" },
-        { t: "~4:30–5:00 PM", d: "<b>Home in Fremont</b>", s: "Home with plenty of buffer for Monday's meeting.", dist: "~4 hr drive" },
-        { t: "Prefer the Valley?", d: "<b>Optional: Valley trek instead of Mariposa</b>", s: "If the weather's bad or you'd rather hike in the Valley, drive up into Yosemite Valley and do Mirror Lake (easy) or the Vernal Fall footbridge — but then skip Mariposa (there's no time for both).", jump: "mirror-lake", walk: "Mirror Lake 2 mi RT · flat  —or—  Vernal footbridge 1.6 mi RT · 400 ft" }
+        { t: "~7:30–8:15 AM", d: "<b>Breakfast at hotel + check out</b>", s: "Free hot breakfast at the Hampton Inn. Load the car, check out, and top off the gas tank in Oakhurst.", dist: "Oakhurst" },
+        { t: "~8:15–9:45 AM", d: "<b>Drive back into the Valley</b>", s: "Up Hwy 41 over Chinquapin — ~1h to Tunnel View, ~1h20 to the Valley floor. Carry chains.", jump: "tunnel-view", dist: "~1h–1h20" },
+        { t: "~9:45–10:15 AM", d: "<b>Second Tunnel View (optional)</b>", s: "Morning light — a different look from Saturday. Quick stop on the way in.", jump: "tunnel-view", walk: "no walk · viewpoint" },
+        { t: "~10:15 AM–12:30 PM", d: "<b>⑩ / ⑪ TREK — pick one</b>", s: "Mirror Lake (easy) or the Vernal Fall footbridge (the real hike). Be off the trail by ~12:30 so you can drive home.", jump: "mirror-lake", walk: "⑩ Mirror Lake 2 mi RT · flat, easy  —or—  ⑪ Vernal footbridge 1.6 mi RT · 400 ft · moderate · microspikes" },
+        { t: "Optional swap", d: "<b>🌲 Mariposa Grove — instead of the Valley trek</b>", s: "Giant sequoias right at the South Entrance on Hwy 41 (~25 min from the hotel, on the way in). Winter: grove road + shuttle closed, so it's a snowshoe/hike. Do this OR the Valley trek — not both. (Glacier Point &amp; Sentinel Dome stay closed all winter.)", jump: "mariposa", walk: "~4 mi round trip · ~2.5–3 hr · 500 ft · snowshoe" },
+        { t: "~12:30–1:30 PM", d: "<b>Leave the park</b>", s: "Fuel in Oakhurst / Oakdale on the way out (no gas in the Valley).", dist: "~170 mi home" },
+        { t: "~5:00–6:00 PM", d: "<b>Home in Fremont</b>", s: "Easy evening, ready for Monday's meeting.", dist: "~4–4.5 hr drive" }
       ]
     }
   };
